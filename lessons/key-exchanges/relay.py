@@ -38,6 +38,7 @@ Fixed (SIGNED=1):
 import os
 import socket
 import sys
+import time
 
 from common import (
     aes_gcm_decrypt,
@@ -55,6 +56,21 @@ LISTEN_PORT = int(os.environ.get("LISTEN_PORT", "5000"))
 UPSTREAM_HOST = os.environ.get("UPSTREAM_HOST", "bob")
 UPSTREAM_PORT = int(os.environ.get("UPSTREAM_PORT", "5000"))
 SIGNED = os.environ.get("SIGNED", "").strip() == "1"
+
+CONNECT_RETRIES = 60
+CONNECT_RETRY_DELAY_S = 0.5
+
+
+def connect_to_bob() -> socket.socket:
+    """Connect onward to Bob, retrying because Bob may still be starting."""
+    last_exc = None
+    for _ in range(CONNECT_RETRIES):
+        try:
+            return socket.create_connection((UPSTREAM_HOST, UPSTREAM_PORT))
+        except OSError as exc:
+            last_exc = exc
+            time.sleep(CONNECT_RETRY_DELAY_S)
+    raise ConnectionError(f"could not connect to {UPSTREAM_HOST}:{UPSTREAM_PORT}: {last_exc}")
 
 
 # ---------------------------------------------------------------------------
@@ -83,8 +99,7 @@ def handle_mitm_signed(alice_conn: socket.socket) -> None:
     print("RELAY: (fixed mode) attempted DH substitution with Alice (posing as Bob)", flush=True)
 
     # --- Relay <-> Bob, with Relay pretending to be Alice. ---
-    bob_conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    bob_conn.connect((UPSTREAM_HOST, UPSTREAM_PORT))
+    bob_conn = connect_to_bob()
 
     relay_key_for_bob = params.generate_private_key()
     relay_pub_for_bob = int_to_bytes(relay_key_for_bob.public_key().public_numbers().y)
@@ -125,8 +140,7 @@ def handle_mitm(alice_conn: socket.socket) -> None:
     print("RELAY: completed independent DH handshake with Alice (posing as Bob)", flush=True)
 
     # --- Handshake #2: Relay <-> Bob, with Relay pretending to be Alice. ---
-    bob_conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    bob_conn.connect((UPSTREAM_HOST, UPSTREAM_PORT))
+    bob_conn = connect_to_bob()
 
     relay_key_for_bob = params.generate_private_key()
     relay_pub_for_bob = int_to_bytes(relay_key_for_bob.public_key().public_numbers().y)
