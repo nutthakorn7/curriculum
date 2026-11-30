@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" width="760" height="285" role="img" aria-label="Three lab steps. A1: ask the CBC server on port 8098 with a changed letter; the answer is 200 or 403 depending on where. A2: run the helper script and read the secret without the key. A3: ask the GCM server on port 8099; it answers 403 every time. Then hand in Wk06 student ID PDF at learn.zcr.ai/submit by Sunday 13 December 23:59.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" width="760" height="285" role="img" aria-label="Three lab steps. A1: ask the CBC server on port 8098 with a changed letter; the answer is 200 or 403 depending on where. A2: run the helper script and read the secret without the key. A3: ask the GCM server on port 8099; it answers 403 every time. Then hand in Wk06 student ID PDF at learn.zcr.ai/submit by Sunday 20 December 23:59.">
   <title>Today's lab flow</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -58,5 +58,5 @@
   <text class="t" x="500" y="285">Then: save your evidence in the answer sheet for your form</text>
   <rect class="bg" x="150" y="300" width="700" height="56" rx="10"/>
   <text class="tm" x="500" y="323">Wk06_&lt;StudentID&gt;.pdf  →  learn.zcr.ai/submit</text>
-  <text class="ts" x="500" y="345">by Sunday 13 Dec, 23:59  ·  odd ID: Conventional  ·  even ID: AIR-Sec</text>
+  <text class="ts" x="500" y="345">by Sunday 20 Dec, 23:59  ·  odd ID: Conventional  ·  even ID: AIR-Sec</text>
 </svg>
