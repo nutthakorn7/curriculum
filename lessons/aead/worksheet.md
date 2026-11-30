@@ -26,7 +26,7 @@
 - Then do **only your own form (40 marks)**. Look at the last digit of your student ID: **odd = Conventional (Part 2)**, **even = AIR-Sec (Parts 3–4)** (0 counts as even). Write your form in the Group box.
 - You may answer in English or Thai. Short and clear is enough.
 - **Answer sheet:** in Classroom → Week 06, open the file for your form (`Wk06_Answer_Sheet_Conventional` or `Wk06_Answer_Sheet_AIR-Sec`), choose Open with → Google Docs, type in the grey boxes, then choose File → Download → PDF.
-- Submit one file named with your student ID, for example `Wk06_66990000.pdf` (do not type the `<` `>` signs), at `learn.zcr.ai/submit` with your Week 6 submission code from your KMITL email, by **Sunday 13 Dec, 23:59**.
+- Submit one file named with your student ID, for example `Wk06_66990000.pdf` (do not type the `<` `>` signs), at `learn.zcr.ai/submit` with your Week 6 submission code from your KMITL email, by **Sunday 20 Dec, 23:59**.
 - Items marked *optional* have no marks. You can skip them.
 
 | Part A | Marks | Steps to write in the answer sheet |
@@ -487,4 +487,4 @@ An instructor may ask any of these live, at random, to confirm you did the work 
 - Put your name, student ID and date in the answer sheet, and copy the commands and results from **your own** computer. Your flag may be the same as a friend's. This week there is no personal flag. Do not submit a friend's results as your own.
 - **Explain in your own words** (marks are given for the reasoning): for the fill-in-the-blank items that give you a word bank (Steps 3, 6, 8) you may use the words given. The short answer in Step 10 and the written part of your own form must be in your own words (why the CBC server's secret can be read, and why the GCM server leaks nothing). You do not need to write anything more than that.
 
-**Deadline and late submission:** Submit by 23:59 (Thai time) on **Sunday 13 Dec**. A late submission loses 10% of this worksheet's marks for each day late (a part day counts as a day), down to 0. Uploading or replacing a file after the deadline counts the whole submission as late. Submit the common 60 marks and **one** form of your own only; doing both forms gives no extra marks. The viva is used to check understanding and has no separate marks.
+**Deadline and late submission:** Submit by 23:59 (Thai time) on **Sunday 20 Dec**. A late submission loses 10% of this worksheet's marks for each day late (a part day counts as a day), down to 0. Uploading or replacing a file after the deadline counts the whole submission as late. Submit the common 60 marks and **one** form of your own only; doing both forms gives no extra marks. The viva is used to check understanding and has no separate marks.
