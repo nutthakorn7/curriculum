@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 405" width="760" height="308" role="img" aria-label="The attacker flips bits D in ciphertext block C1. Decrypting block 1 gives garbage. Block 2 is decrypted from the untouched C2 and then XORed with the changed C1, so P2 changes by exactly D, the change the attacker chose. The server shows no error because CBC has no check. The fix is to add a tag.">
+  <title>Problem 2, CBC: encryption without a check can be changed</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .bus{ stroke: #16191d; stroke-width: 1.8; fill: none }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a, .bus { stroke: #c9ced3 } .ao { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Problem 2 · CBC: encryption without a check can be changed</text>
+  <rect class="bo" x="100" y="60" width="300" height="75" rx="8"/>
+  <text class="tm" x="250" y="92">C1 ⊕ Δ</text>
+  <text class="ts" x="250" y="118">the attacker flips the bits Δ</text>
+  <rect class="b" x="600" y="60" width="300" height="75" rx="8"/>
+  <text class="tm" x="750" y="92">C2</text>
+  <text class="ts" x="750" y="118">untouched</text>
+  <rect class="br" x="100" y="240" width="300" height="75" rx="8"/>
+  <text class="tr" x="250" y="272">P1' = garbage</text>
+  <text class="ts" x="250" y="298">scrambled by the decryption</text>
+  <rect class="bo" x="600" y="240" width="300" height="75" rx="8"/>
+  <text class="to" x="750" y="272">P2' = P2 ⊕ Δ</text>
+  <text class="ts" x="750" y="298">exactly the change the attacker chose</text>
+  <path class="a" d="M250,135 V238"/>
+  <text class="ts" x="336" y="190" style="text-anchor:start">through D</text>
+  <path class="a" d="M400,98 H500 V278 H598"/>
+  <text class="ts" x="512" y="190" style="text-anchor:start">the XOR step: Δ lands</text>
+  <path class="a" d="M750,135 V238"/>
+  <text class="ts" x="762" y="190" style="text-anchor:start">through D</text>
+  <text class="tm" x="500" y="352">P2 = D(C2) ⊕ C1   ⇒   with C1 ⊕ Δ:   P2' = P2 ⊕ Δ</text>
+  <text class="tr" x="500" y="386">The server decrypts with no error: CBC has no check.  Fix: add a tag (Week 4: GCM)</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="760" height="304" role="img" aria-label="Alice sends A to a relay and Bob sends B to the relay. The relay runs two separate Diffie-Hellman exchanges, so Alice shares key K1 with the relay and the relay shares key K2 with Bob. It decrypts with K1, reads, and encrypts again with K2, and neither Alice nor Bob notices. The fix is a tag on each public value, made with a pre-shared AUTH_KEY that the relay does not have.">
+  <title>Problem 3, DH: a shared key, but with whom?</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .bus{ stroke: #16191d; stroke-width: 1.8; fill: none }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a, .bus { stroke: #c9ced3 } .ao { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Problem 3 · DH: a shared key, but with whom?</text>
+  <rect class="b" x="30" y="65" width="200" height="90" rx="8"/>
+  <text class="t" x="130" y="98">Alice</text>
+  <text class="tm" x="130" y="128">A = g^a mod p</text>
+  <rect class="bo" x="400" y="65" width="200" height="90" rx="8"/>
+  <text class="to" x="500" y="98">relay</text>
+  <text class="ts" x="500" y="128">in the middle</text>
+  <rect class="b" x="770" y="65" width="200" height="90" rx="8"/>
+  <text class="t" x="870" y="98">Bob</text>
+  <text class="tm" x="870" y="128">B = g^b mod p</text>
+  <path class="a" d="M230,95 H398"/>
+  <text class="tm" x="314" y="86">A</text>
+  <path class="a" d="M398,125 H232"/>
+  <text class="tm" x="314" y="146">R1</text>
+  <path class="a" d="M600,95 H768"/>
+  <text class="tm" x="684" y="86">R2</text>
+  <path class="a" d="M768,125 H602"/>
+  <text class="tm" x="684" y="146">B</text>
+  <rect class="bg" x="30" y="185" width="450" height="62" rx="8"/>
+  <text class="tm" x="255" y="212">Alice ↔ relay: K1 = g^(a·r1)</text>
+  <text class="ts" x="255" y="236">Alice believes this is Bob</text>
+  <rect class="bg" x="520" y="185" width="450" height="62" rx="8"/>
+  <text class="tm" x="745" y="212">relay ↔ Bob: K2 = g^(r2·b)</text>
+  <text class="ts" x="745" y="236">Bob believes this is Alice</text>
+  <rect class="br" x="30" y="267" width="940" height="48" rx="8"/>
+  <text class="tr" x="500" y="297">relay decrypts with K1, reads, re-encrypts with K2: nobody notices</text>
+  <rect class="bgr" x="30" y="335" width="940" height="55" rx="8"/>
+  <text class="tg" x="500" y="359">Fix: a tag on each public value:  tag = HMAC(AUTH_KEY, A)</text>
+  <text class="ts" x="500" y="380">the relay does not know AUTH_KEY, so it cannot make the tag, and both sides stop (AUTH FAILED)</text>
+</svg>

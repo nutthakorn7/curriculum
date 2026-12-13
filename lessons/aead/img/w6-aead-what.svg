@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="760" height="289" role="img" aria-label="The server receives the ciphertext and the tag. Rule 1: check the tag first, before decrypting anything. If it does not match, answer with one FAIL, always the same. If it matches, decrypt and use the data.">
-  <title>AEAD open: check the tag first</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="760" height="289" role="img" aria-label="seal takes a key K, a nonce N, a plaintext P and associated data A and returns a ciphertext C and a tag T. open takes K, N, A, C and T and returns either the plaintext P or FAIL.">
+  <title>AEAD: one operation to seal, one to open</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -16,13 +16,13 @@
     .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
     .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
     .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
-    .ad { stroke: #E35205; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; marker-end: url(#aro) }
+    .bus{ stroke: #16191d; stroke-width: 1.8; fill: none }
     @media (prefers-color-scheme: dark) {
       .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
       .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
       .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
       .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
-      .a  { stroke: #c9ced3 } .ao, .ad { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      .a, .bus { stroke: #c9ced3 } .ao { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
       [fill="#16191d"] { fill: #c9ced3 }
     }
   </style>
@@ -31,24 +31,30 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">AEAD open(): the two rules in one picture</text>
-  <rect class="b" x="40" y="100" width="240" height="70" rx="8"/>
-  <text class="tm" x="160.0" y="128.0">receive</text>
-  <text class="tm" x="160.0" y="152.0">(c, t)</text>
-  <path class="ab" d="M280,135 H340"/>
-  <rect class="bo" x="340" y="90" width="280" height="90" rx="8"/>
-  <text class="to" x="480.0" y="127.0">Rule 1: check the tag FIRST</text>
-  <text class="ts" x="480.0" y="153.0">t == tag(k, nonce, c) ?</text>
-  <path class="a" d="M620,115 H700"/>
-  <text class="tr" x="660" y="105">no</text>
-  <rect class="br" x="700" y="85" width="260" height="60" rx="8"/>
-  <text class="tr" x="830.0" y="110.0">FAIL</text>
-  <text class="ts" x="830.0" y="130.0">always the same answer</text>
-  <text class="tr" x="830" y="170">Rule 2: one FAIL for every failure</text>
-  <path class="a" d="M480,182 V240"/>
-  <text class="tg" x="500" y="215">yes</text>
-  <rect class="bgr" x="340" y="242" width="280" height="70" rx="8"/>
-  <text class="tg" x="480.0" y="272.0">decrypt, then use</text>
-  <text class="ts" x="480.0" y="292.0">p = dec(k, nonce, c)</text>
-  <text class="ts" x="500" y="350">AEAD = encryption + a check that nothing was changed, in one step</text>
+  <text class="t" x="500" y="28">AEAD = Authenticated Encryption with Associated Data</text>
+  <text class="ts" x="180" y="54">Sender</text>
+  <text class="ts" x="180" y="224">Receiver</text>
+  <rect class="bg" x="30" y="62" width="300" height="80" rx="8"/>
+  <text class="ts" x="180" y="96">key K · nonce N</text>
+  <text class="ts" x="180" y="122">plaintext P · associated data A</text>
+  <path class="ab" d="M330,102 H398"/>
+  <rect class="b" x="400" y="62" width="200" height="80" rx="8"/>
+  <text class="tb" x="500" y="108">seal()</text>
+  <path class="ab" d="M600,102 H668"/>
+  <rect class="bgr" x="670" y="62" width="300" height="80" rx="8"/>
+  <text class="ts" x="820" y="96">ciphertext C (the secret part)</text>
+  <text class="ts" x="820" y="122">tag T (the check value)</text>
+  <rect class="bg" x="30" y="232" width="300" height="80" rx="8"/>
+  <text class="ts" x="180" y="266">K · N · A</text>
+  <text class="ts" x="180" y="292">ciphertext C · tag T</text>
+  <path class="ab" d="M330,272 H398"/>
+  <rect class="b" x="400" y="232" width="200" height="80" rx="8"/>
+  <text class="tb" x="500" y="278">open()</text>
+  <rect class="bgr" x="670" y="214" width="300" height="48" rx="8"/>
+  <text class="tg" x="820" y="244">P — everything checks out</text>
+  <rect class="br" x="670" y="282" width="300" height="48" rx="8"/>
+  <text class="tr" x="820" y="312">FAIL — something was changed</text>
+  <path class="a" d="M600,246 H668"/>
+  <path class="a" d="M600,306 H668"/>
+  <text class="ts" x="500" y="358">seal gives secrecy and integrity together; open gives back P or one FAIL, never a damaged P</text>
 </svg>
