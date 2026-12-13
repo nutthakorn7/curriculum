@@ -50,7 +50,10 @@
 | padding oracle | An oracle that says whether the padding is right or wrong after decrypting |
 | HTTP 200 / 403 | Codes the server answers with. 200 = accepted (ok) · 403 = refused |
 | GCM | An encryption mode that attaches a **tag** to check whether the data was changed (learned in Week 4) |
-| AEAD | Authenticated Encryption with Associated Data: encrypts and checks that the data was not changed in one step (GCM is one AEAD) |
+| AEAD | Authenticated Encryption with Associated Data. One tool that does two jobs in one step: it **encrypts**, and it **checks that the data was not changed**. If anything was changed, it refuses and gives nothing back. GCM is one AEAD (ChaCha20-Poly1305 is another) |
+| associated data | Extra data, such as a message header or a message number, that is **not encrypted** but **is checked**. If anyone changes it, the AEAD refuses |
+| tag | A short check value that the AEAD attaches to the ciphertext. The receiver recomputes it. If it does not match, the data was changed |
+| nonce | A number used once. An AEAD needs a **new nonce for every message** under the same key, never a repeat. (In this lab it is fixed only because everyone uses the same demo message. A real system must never do this) |
 | flag | A prize message in the form `FLAG{...}`, which is proof that you succeeded |
 
 **Questions people often ask**
