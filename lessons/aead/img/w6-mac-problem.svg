@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="760" height="296" role="img" aria-label="Alice sends a message m with the tag H of k then m. The attacker knows m, the tag and the length of k but not k. The attacker restarts the hash from the tag, adds data x and forges a valid tag for m, padding and x. The fix is HMAC, where the inner hash is never shown.">
+  <title>Problem 1, MAC: a hash with the key in front can be extended</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .bus{ stroke: #16191d; stroke-width: 1.8; fill: none }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a, .bus { stroke: #c9ced3 } .ao { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Problem 1 · MAC: a hash with the key in front can be extended</text>
+  <rect class="bg" x="30" y="60" width="290" height="95" rx="8"/>
+  <text class="t" x="175" y="88">Alice sends</text>
+  <text class="tm" x="175" y="114">m, tag = H(k ‖ m)</text>
+  <text class="ts" x="175" y="138">k is her secret key</text>
+  <path class="a" d="M320,108 H380"/>
+  <rect class="bo" x="380" y="60" width="260" height="95" rx="8"/>
+  <text class="to" x="510" y="88">Attacker</text>
+  <text class="ts" x="510" y="114">knows m, tag and len(k)</text>
+  <text class="ts" x="510" y="138">does NOT know k</text>
+  <path class="a" d="M640,108 H700"/>
+  <rect class="br" x="700" y="60" width="270" height="95" rx="8"/>
+  <text class="tr" x="835" y="88">Forges a new message</text>
+  <text class="tm" x="835" y="114">m ‖ pad ‖ x</text>
+  <text class="tm" x="835" y="138">tag' = continue(tag, x)</text>
+  <rect class="bg" x="30" y="185" width="940" height="70" rx="8"/>
+  <text class="ts" x="500" y="212">The tag is the hash's internal state after reading k ‖ m. The attacker restarts the hash from that state,</text>
+  <text class="ts" x="500" y="236">adds data x, and gets a valid tag for k ‖ m ‖ pad ‖ x without ever knowing k (MD5, SHA-1, SHA-256 all do this).</text>
+  <path class="a" d="M500,255 V283"/>
+  <rect class="bgr" x="30" y="285" width="940" height="90" rx="8"/>
+  <text class="tg" x="500" y="312">Fix: HMAC</text>
+  <text class="tm" x="500" y="338">HMAC(k, m) = H( (k ⊕ opad) ‖ H( (k ⊕ ipad) ‖ m ) )</text>
+  <text class="ts" x="500" y="362">the inner hash is never shown, so there is nothing to restart from. A MAC still hides nothing and does not stop replay.</text>
+</svg>
