@@ -63,7 +63,6 @@ Write your answers on the **Local09 Answer Sheet** that Classroom copies for you
 **Turn in** on Local 09 (no PDF needed). AIR-Sec-arm students fill in Part 2: the 2a lab evidence
 plus the 2b answer. Conventional-arm students fill in Part 1 only.
 
-- **Due:** Mon 1 Mar 2027, 23:59 (Asia/Bangkok), as on the Classroom assignment.
-- **Late:** −10% of the score you earned for every 24 hours (or part) after the due time. Late
-  submissions close Mon 8 Mar 2027, 23:59 (Asia/Bangkok). Late work is marked only after a short
-  viva, arranged outside class if needed. Full rules in SUBMISSION.md.
+- **Due and close:** Mon 8 Mar 2027, 23:59 (Asia/Bangkok), as on the Classroom assignment.
+- **Late:** none. Submissions close at the due time, so hand in what you have before then.
+  Full rules in SUBMISSION.md.
