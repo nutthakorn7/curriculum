@@ -2,12 +2,22 @@
 marp: true
 theme: default
 paginate: true
-header: "Software Security 2 · 02005094 · Week 9 · Midterm practical"
+header: "Software Security 2 · 02005094 · Week 9 · Midterm practical — CANCELLED"
 ---
 
-# Week 9 — Midterm individual practical
+# Week 9 — Midterm individual practical — CANCELLED
 ## Software Security 2 (02005094)
-Paper exam · Tuesday 29 December 2026, 09:05–11:50 · our usual classroom
+
+**Cancelled 2026-12-13.** This separate hands-on practical sitting does not run. All midterm
+content, including the four stations below, is assessed in the single written exam instead — see
+[`slides/week08.md`](week08.md): **Tuesday 5 January 2027, 14:00–15:30**, worth 20% of the course.
+Everything after this slide is kept for reference only and does not reflect a scheduled event.
+
+---
+
+# (Archived) Week 9 — Midterm individual practical
+## Software Security 2 (02005094)
+Paper exam · formerly Tuesday 29 December 2026, 09:05–11:50 · our usual classroom
 
 <!-- Instructor: print the paper version (instructor/exams/kosen-02005094/week09-paper-form-B.md) and use its matching key. No computers in this exam. -->
 

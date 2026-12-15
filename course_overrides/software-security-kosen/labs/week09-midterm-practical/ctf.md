@@ -1,6 +1,10 @@
-# Week 9 midterm practical — what you will do
+# Week 9 midterm practical — what you will do — CANCELLED
 
-**02005094 · Week 9 · individual work · Tuesday 29 December 2026, 09:05–11:50, our usual classroom · 165 minutes:** 10 minutes of instructions, 145 minutes on the four stations (suggested times below add up to 130, which leaves 15 to check), 10 minutes to collect papers.
+**Cancelled 2026-12-13.** This sitting does not run; its topics are assessed in the single written
+midterm exam instead (`labs/week08-midterm-written/README.md`, Tuesday 5 January 2027,
+14:00–15:30, 20% of the course). The description below is kept for reference only.
+
+**02005094 · Week 9 · individual work · formerly Tuesday 29 December 2026, 09:05–11:50, our usual classroom · 165 minutes:** 10 minutes of instructions, 145 minutes on the four stations (suggested times below add up to 130, which leaves 15 to check), 10 minutes to collect papers.
 
 **Paper exam, closed book.** Bring your student ID card and a pen (blue or black). No computer, phone, notes or AI. Each station gives you printed code, results or a short description; you write your answers on the paper.
 

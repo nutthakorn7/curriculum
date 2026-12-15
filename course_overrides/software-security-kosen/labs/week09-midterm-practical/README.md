@@ -1,4 +1,12 @@
-# Week 9 — Midterm individual practical (on paper)
+# Week 9 — Midterm individual practical (on paper) — CANCELLED
+
+**Cancelled 2026-12-13.** This separate hands-on practical sitting does not run. All midterm content
+(including the four stations described below) is now assessed in the single written exam described
+in [`labs/week08-midterm-written/README.md`](../week08-midterm-written/README.md): **Tuesday 5
+January 2027, 14:00–15:30**, worth 20% of the course. Nothing below this notice is current — kept
+for reference only.
+
+---
 
 **Software Security 2 (02005094) · individual work · Tuesday 29 December 2026, 09:05–11:50, in our usual classroom.** 165 minutes in total: 10 minutes of instructions, 145 minutes on the tasks (about 130 on the four stations and 15 to check), 10 minutes to collect papers.
 
