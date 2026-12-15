@@ -12,16 +12,16 @@ CWE-778 (Insufficient Logging) adjacent / detective-control logic error — the 
 and runs, but its aggregation key silently excludes the real attack shape.
 
 ## This lesson — what to do
-1. **Week 17 class (100 min)** — use AWS Academy Module 6 slides and complete Lab 6.1 in your
-   own Learner Lab: 10 minutes briefing, about 75 minutes for the AWS lab, 15 minutes debrief.
+1. **Homework from Tue 23 Feb 2027 (there is no Week 17 class meeting)** — use AWS Academy
+   Module 6 slides and complete Lab 6.1 in your own Learner Lab (about 75 minutes).
    Record the event, rule, metric/alarm and notification evidence requested by the LMS. The
    AWS lab is assessed in AWS Academy, not in the Local 09 Answer Sheet.
-2. **Week 17 after class (45–60 min for Local 09)** — read the concept bridge below, then
+2. **After the AWS lab (45–60 min for Local 09)** — read the concept bridge below, then
    complete only the worksheet Part for your room. **C5R2 does Part 1** (written analysis,
    no Docker); **C5R1 does Part 2** (local Docker simulation). Students run the local target
    on their own machines; there is no instructor-hosted target or personal `.env`.
-3. **Submit by Mon 1 Mar 2027, 23:59** — fill in the **Local09 Answer Sheet** copy in Classroom
-   and click Turn in. Late submissions close Mon 8 Mar 2027, 23:59. See
+3. **Submit by Mon 8 Mar 2027, 23:59** — fill in the **Local09 Answer Sheet** copy in Classroom
+   and click Turn in. Submissions close at that time; there is no late window. See
    [SUBMISSION.md](../../SUBMISSION.md).
 
 ## Week 17 concept bridge — two detection paths

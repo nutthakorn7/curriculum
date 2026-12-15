@@ -18,7 +18,7 @@ category — this lesson is about correct KMS use, not a coding bug).
 2. **Week 16 (100-minute class)** — use the Week 15 observations in the local conceptual workshop.
    Complete only your assigned Part of the worksheet; the 45–60-minute analysis portion needs no
    Docker, local target, or AWS console.
-3. **Submit by Mon 22 Feb 2027, 23:59** — fill in your Classroom **Local08 Answer Sheet** copy and
+3. **Submit by Mon 1 Mar 2027, 23:59** — fill in your Classroom **Local08 Answer Sheet** copy and
    click Turn in. See [SUBMISSION.md](../../SUBMISSION.md).
 
 ## Get this lab onto your computer
