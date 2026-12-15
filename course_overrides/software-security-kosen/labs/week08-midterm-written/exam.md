@@ -1,53 +1,62 @@
-# Midterm written — current KOSEN specimen A
+# Midterm written — format guide and sample item
 
-**Course: Software Security 2 (02005094) · Week 8 · Tuesday 22 December 2026, 09:05–11:50 · 165-minute class slot: 10 minutes administration + 145 minutes working/checking + 10 minutes collection.**
+**Software Security 2 (02005094) · Midterm Exam · Tuesday 5 January 2027, 14:00–15:30 (90 minutes) · closed book · 20% of the course.** This page shows the **format** of the real paper and one **sample item** to practise on. The real paper is handed out at the exam. Its items are different from the sample below.
 
-**Raw 100: Basic 50 + Technical 50. Course weight: 8% (4 Basic + 4 Technical).** Covers Weeks 1–6.
+## What the paper looks like
 
-Name: __________________ Student ID: ______________ Date: ___________
+- **Cover page** (the KOSEN-KMITL midterm cover): write your name, surname and student ID in the boxes and read the instructions.
+- **5 items × 20 points = 100 points.** Each item gives you a short piece of Python/Flask code or a short scenario, a **Facts you may use** box, and four parts. Two parts are **Basic (B)** and two are **Technical (T)**: Basic 50 + Technical 50 overall.
+- **Write on the paper.** Every part has a ruled answer box under it. Write your name, surname and student ID at the top of **every** page. If you need more space, use the back of the page and label the part (for example **3c**).
+- **All written.** No multiple choice and no fill-in. Answer in **English or Thai** (you may mix them; keep code and technical names as they are).
+- **Time:** 90 minutes. Plan about **15 minutes per item**, then check your answers.
+- **Allowed:** student ID card and a blue or black pen. No notes, phone, calculator, computer or AI.
 
-This public specimen fixes scope and workload. The real exam paper is different and is handed out at the exam. Answer only the ten questions below. Each is 10 raw points, with a suggested 12 minutes (120 minutes total), then use 25 minutes to review within the 145-minute working window. Administrative time is not additional task time. This is a paper exam and closed book: write your answers in your own words on the paper. Bring your student ID card and a pen (blue or black); no notes, phone, calculator or computer. Precise mechanisms and tested-design reasoning matter more than memorized catalogue IDs.
+| Item | Topic | Weeks |
+|---|---|---|
+| 1 | Threat model (DFD, trust boundaries, STRIDE) and scanner triage (SAST, secret scanning, SCA) | 1–2 |
+| 2 | Cryptography used in code (Week 3 topics) | 3 |
+| 3 | Injection: SQL and OS command | 4 |
+| 4 | XSS and CSRF | 5 |
+| 5 | Authentication and access control: JWT verification and object ownership | 6 |
 
-![Current examination blueprint: 165-minute slot, 145 working minutes, Basic 50 Technical 50.](img/exam-blueprint.svg)
+## How answers are marked
 
-## 1. B1 · Basic — 10 points, about 12 minutes
+- A short answer that names the **mechanism** scores higher than a long general one: what the attacker controls, where it becomes code or identity, and why the check fails.
+- When you write code, clear Python or pseudocode is fine. Small syntax slips are not penalised; the security idea is.
+- Tests must be concrete: the request or input **and** the expected result.
+- You do not need to remember CWE numbers.
 
-Identify two trust boundaries in browser → application → database. State one confidentiality and one integrity threat; name the appropriate STRIDE classes.
+---
 
-## 2. B2 · Basic — 10 points, about 12 minutes
+## Sample item — Login query (20 points · about 15 minutes)
 
-Given an SQL concatenation finding, a leaked hard-coded token and an outdated dependency, choose SAST / secret scanning / SCA for each. Explain one blind spot of each scanner; distinguish a tool error from a clean result.
+*Practice only. This item is not on the real paper.*
 
-## 3. B3 · Basic — 10 points, about 12 minutes
+`login.py`:
 
-Explain hashing versus encryption versus encoding. For password storage, state why an unsalted fast hash is insufficient and how a successful legacy login can trigger migration.
+```python
+ 1  @app.post("/login")
+ 2  def login():
+ 3      name = request.form.get("name", "")
+ 4      pw = request.form.get("password", "")
+ 5      sql = "SELECT id FROM users WHERE name = '" + name + "' AND pwhash = '" + sha256(pw) + "'"
+ 6      row = db.execute(sql).fetchone()
+ 7      if row:
+ 8          session["uid"] = row[0]
+ 9          return "welcome"
+10      return "wrong name or password", 401
+```
 
-## 4. B4 · Basic — 10 points, about 12 minutes
+> **Facts you may use.** The database is SQLite through Python's `sqlite3`. `sha256(pw)` returns 64 hex characters. In SQL, `--` starts a comment that runs to the end of the line. The `users` table has a row for `admin`.
 
-Classify these defects and give a matching CWE number or name: SQL string concatenation, raw untrusted HTML text, disabled JWT verification, and missing order ownership checks. State the affected boundary for two.
+**Sa. (B, 5 points)** Explain, using the idea of **data versus code**, why line 5 is unsafe. Which value can the attacker use, and which one is much harder to use? Why?
 
-## 5. B5 · Basic — 10 points, about 12 minutes
+**Sb. (B, 5 points)** Name the weakness, the boundary where attacker data becomes code, and the worst realistic impact. Give the STRIDE class of logging in as `admin` without the password.
 
-Explain authentication versus authorization, least privilege and fail closed. Give one legitimate positive control and one negative control for an owner-only order endpoint.
+**Sc. (T, 5 points)** Give one `name` input that logs in as `admin` without the password, and write the SQL text that the database runs. Explain why the password check no longer matters.
 
-## 6. T1 · Technical — 10 points, about 12 minutes
+**Sd. (T, 5 points)** Rewrite lines 5–6 safely. Then give one legitimate test and one attack test (inputs and the expected response) that your version must pass. Name one further weakness in this login that your rewrite does **not** fix.
 
-A login uses SELECT id FROM users WHERE name='<input>' AND password='<hash>'. In this isolated teaching scenario, explain one boolean-bypass input and why it changes the query. Replace the query with placeholders and bound values; give one negative and one legitimate positive test.
+---
 
-## 7. T2 · Technical — 10 points, about 12 minutes
-
-A diagnostic route runs a shell command assembled from a user-supplied host. Write a design using an argv list, no shell, an IPv4 parser/allowlist and a timeout. Explain why filtering only semicolons is insufficient; give allowed and rejected inputs.
-
-## 8. T3 · Technical — 10 points, about 12 minutes
-
-A page returns <h1>Hello {name}</h1>. Show a correction for this HTML text context. Explain what an HttpOnly cookie changes and what it does not prevent. Give one normal-name test and one XSS-string test.
-
-## 9. T4 · Technical — 10 points, about 12 minutes
-
-A JWT is decoded with verify_signature=False, then its sub selects an order. Specify pinned algorithm/key, required claims, audience/expiry verification, and owner authorization. Give tests for an owner token, another user, and an invalid token.
-
-## 10. T5 · Technical — 10 points, about 12 minutes
-
-A legacy MD5 record is successfully checked at login. Show the Argon2id record update at that point and explain why a failed login must not change it. Describe a safe staged migration and a test showing that the next correct login still works.
-
-The earlier paper is archived in the course source for optional reference. Its former timings, sections and mark allocation do not apply to this specimen.
+Earlier specimens (the ten-question format) are archived in the course history for optional practice on scope only. Their timings and point split do not apply.

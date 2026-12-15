@@ -48,11 +48,11 @@ The practice checkpoints are not marked. Game, first-blood and House points are 
 
 ## Current examinations
 
-W8 written exam: Tuesday 22 December. W9 individual practical: Tuesday 29 December. Both are closed-book paper exams (8% + 12%).
+Midterm Exam: Tuesday 5 January 2027, 14:00–15:30. Written only, closed-book paper, worth 20%.
 
-Each midterm sitting: 165 minutes, 145 working minutes plus 20 administration.
+The individual practical sitting is cancelled; its points moved into this written exam (previously 8% written + 12% practical).
 
-Four practical stations; no hash-cracking or ECB requirement in current Software core.
+90 minutes total for the sitting; the written paper covers Weeks 1–6.
 
 <!-- W19 is 15%, not 25%. CTFd dynamic/flag scores do not replace the fixed academic rubric. -->
 
