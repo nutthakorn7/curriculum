@@ -15,7 +15,7 @@ schedule:
   - {slot: 6,  lesson: aead}
   - {slot: 7,  review: "Review (pre-Midterm)"}
   - {slot: 8,  exam: "Midterm: Written", phase: midterm}
-  - {slot: 9,  exam: "Midterm: CTF Practical", phase: midterm}
+  - {slot: 9,  exam: "Midterm: no session (practical cancelled)", phase: midterm}
   - {slot: 10, lesson: hybrid-encryption}
   - {slot: 11, lesson: signatures-zkp}
   - {slot: 12, lesson: secure-transport}
@@ -25,4 +25,4 @@ schedule:
   - {slot: 16, project: "Capstone Studio (CryptoVault build)"}
   - {slot: 17, review: "Review (pre-Final)"}
   - {slot: 18, exam: "Final: Written", phase: final}
-  - {slot: 19, exam: "Final: Capstone CTF", phase: final}
+  - {slot: 19, exam: "Midterm make-up (written)", phase: final}
