@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 545" role="img" aria-label="The fixed lab server runs these checks in order on every request. 1: is the algorithm on the allowed list, only HS256; alg none fails with 401. 2: does HMAC of header.payload with the secret equal the signature; tampered tokens and guessed secrets fail with 401. 3: are sub, exp and aud present; a missing claim fails with 401. 4: is exp still in the future; an expired token fails with 401. 5: does aud equal week06-lab; a token made for another app fails with 401. If all pass, Gate 1 is passed and user equals sub. Gate 2 then asks whether the order's owner equals the user; if not the answer is 403 forbidden, otherwise 200 with the order.">
+<title>What the fixed server checks on every request</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="545" fill="#ffffff"/>
+<text class="sub" x="10" y="26" text-anchor="start">Fixed server: jwt.decode(token, SECRET, algorithms=["HS256"], audience=AUD, options={"require": ["sub","exp","aud"]})</text>
+<rect class="box" x="10" y="44" width="520" height="50" rx="9"/>
+<text class="txb" x="26" y="65" text-anchor="start">1  Algorithm on the allowed list?</text>
+<text class="code" x="26" y="84" text-anchor="start">algorithms=["HS256"]</text>
+<line class="arro" x1="530" y1="69" x2="600" y2="69"/>
+<rect class="boxo" x="604" y="48" width="386" height="42" rx="9"/>
+<text class="or" x="620" y="75" text-anchor="start">alg:none, any other alg → 401</text>
+<line class="arrb" x1="270" y1="94" x2="270" y2="106"/>
+<rect class="box" x="10" y="106" width="520" height="50" rx="9"/>
+<text class="txb" x="26" y="127" text-anchor="start">2  Signature matches?</text>
+<text class="code" x="26" y="146" text-anchor="start">HMAC(secret, header.payload)</text>
+<line class="arro" x1="530" y1="131" x2="600" y2="131"/>
+<rect class="boxo" x="604" y="110" width="386" height="42" rx="9"/>
+<text class="or" x="620" y="137" text-anchor="start">edited payload, guessed secret → 401</text>
+<line class="arrb" x1="270" y1="156" x2="270" y2="168"/>
+<rect class="box" x="10" y="168" width="520" height="50" rx="9"/>
+<text class="txb" x="26" y="189" text-anchor="start">3  sub, exp and aud all present?</text>
+<text class="code" x="26" y="208" text-anchor="start">options={"require": […]}</text>
+<line class="arro" x1="530" y1="193" x2="600" y2="193"/>
+<rect class="boxo" x="604" y="172" width="386" height="42" rx="9"/>
+<text class="or" x="620" y="199" text-anchor="start">missing claim → 401</text>
+<line class="arrb" x1="270" y1="218" x2="270" y2="230"/>
+<rect class="box" x="10" y="230" width="520" height="50" rx="9"/>
+<text class="txb" x="26" y="251" text-anchor="start">4  exp still in the future?</text>
+<text class="code" x="26" y="270" text-anchor="start">exp = login time + 15 minutes</text>
+<line class="arro" x1="530" y1="255" x2="600" y2="255"/>
+<rect class="boxo" x="604" y="234" width="386" height="42" rx="9"/>
+<text class="or" x="620" y="261" text-anchor="start">expired token → 401</text>
+<line class="arrb" x1="270" y1="280" x2="270" y2="292"/>
+<rect class="box" x="10" y="292" width="520" height="50" rx="9"/>
+<text class="txb" x="26" y="313" text-anchor="start">5  aud is our app?</text>
+<text class="code" x="26" y="332" text-anchor="start">audience="week06-lab"</text>
+<line class="arro" x1="530" y1="317" x2="600" y2="317"/>
+<rect class="boxo" x="604" y="296" width="386" height="42" rx="9"/>
+<text class="or" x="620" y="323" text-anchor="start">token made for another app → 401</text>
+<line class="arrb" x1="270" y1="342" x2="270" y2="360"/>
+<rect class="boxb" x="10" y="360" width="520" height="44" rx="9"/>
+<text class="bl" x="270" y="388" text-anchor="middle">Gate 1 passed:  user = sub  (who you are)</text>
+<line class="arrb" x1="270" y1="404" x2="270" y2="422"/>
+<rect class="box" x="10" y="424" width="520" height="50" rx="9"/>
+<text class="txb" x="26" y="445" text-anchor="start">Gate 2:  does the order belong to this user?</text>
+<text class="code" x="26" y="464" text-anchor="start">order["owner"] == user</text>
+<line class="arro" x1="530" y1="449" x2="600" y2="449"/>
+<rect class="boxo" x="604" y="428" width="386" height="42" rx="9"/>
+<text class="or" x="620" y="455" text-anchor="start">someone else's order → 403 forbidden</text>
+<line class="arrb" x1="270" y1="474" x2="270" y2="492"/>
+<rect class="boxb" x="10" y="494" width="520" height="38" rx="9"/>
+<text class="bl" x="270" y="519" text-anchor="middle">200  and the order</text>
+</svg>
