@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" role="img" aria-label="Left, at login: the server takes header.payload and its secret key, runs HMAC-SHA256 and the result is the signature. Right, on every request: the server takes the received header.payload and the same secret, runs HMAC-SHA256 again and compares the new value with the signature in the token. If equal the token is accepted; if different the answer is 401 invalid token. Tamper test, real result from the lab server: an attacker changes the payload to sub bob but keeps the old signature, the recomputed value differs, and the server answers 401 invalid token. Without the secret the attacker cannot make the new signature.">
+<title>How a JWT signature is made and checked</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="530" fill="#ffffff"/>
+<rect class="box" x="10" y="10" width="470" height="350" rx="9"/>
+<text class="txb" x="26" y="40" text-anchor="start">At login: the server SIGNS</text>
+<rect class="box" x="520" y="10" width="470" height="350" rx="9"/>
+<text class="txb" x="536" y="40" text-anchor="start">On every request: the server VERIFIES</text>
+<rect class="boxg" x="30" y="58" width="430" height="42" rx="9"/>
+<text class="code" x="245" y="85" text-anchor="middle">header.payload</text>
+<rect class="boxo" x="30" y="116" width="430" height="42" rx="9"/>
+<text class="or" x="245" y="143" text-anchor="middle">secret key  (only the server has it)</text>
+<line class="arr" x1="245" y1="160" x2="245" y2="196"/>
+<rect class="boxb" x="30" y="198" width="430" height="42" rx="9"/>
+<text class="bl" x="245" y="225" text-anchor="middle">HMAC-SHA256</text>
+<line class="arr" x1="245" y1="242" x2="245" y2="276"/>
+<rect class="boxb" x="30" y="278" width="430" height="46" rx="9"/>
+<text class="codeb" x="245" y="306" text-anchor="middle">signature  =  c3brGQkxoi…</text>
+<rect class="boxg" x="540" y="58" width="430" height="42" rx="9"/>
+<text class="code" x="755" y="85" text-anchor="middle">received header.payload</text>
+<rect class="boxo" x="540" y="116" width="430" height="42" rx="9"/>
+<text class="or" x="755" y="143" text-anchor="middle">the same secret key</text>
+<line class="arr" x1="755" y1="160" x2="755" y2="196"/>
+<rect class="boxb" x="540" y="198" width="430" height="42" rx="9"/>
+<text class="bl" x="755" y="225" text-anchor="middle">HMAC-SHA256 again  →  new value</text>
+<line class="arr" x1="755" y1="242" x2="755" y2="266"/>
+<rect class="boxg" x="540" y="268" width="430" height="40" rx="9"/>
+<text class="txb" x="755" y="294" text-anchor="middle">new value  ==  signature in the token ?</text>
+<line class="arr" x1="660" y1="310" x2="660" y2="322"/>
+<line class="arr" x1="850" y1="310" x2="850" y2="322"/>
+<text class="bl" x="660" y="342" text-anchor="middle">yes → accept</text>
+<text class="or" x="850" y="342" text-anchor="middle">no → 401 invalid token</text>
+<rect class="boxo" x="10" y="374" width="980" height="146" rx="9"/>
+<text class="or" x="28" y="404" text-anchor="start">Tamper test (real result from the lab server)</text>
+<text class="tx" x="28" y="432" text-anchor="start">The attacker edits the payload to {"sub":"bob"} but keeps alice's old signature.</text>
+<text class="tx" x="28" y="458" text-anchor="start">The server recomputes HMAC(secret, header.payload). The bytes no longer match → 401 invalid token.</text>
+<text class="tx" x="28" y="484" text-anchor="start">To build a matching signature the attacker needs the secret. That is the whole security of the token.</text>
+</svg>

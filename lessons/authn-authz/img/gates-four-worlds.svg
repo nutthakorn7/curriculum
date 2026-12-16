@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-label="A grid of what happens when each of the two gates is broken or fixed, with real results from four versions of the lab server. Gate 1 broken and Gate 2 missing, the vulnerable app: alice's real token reads bob's order with 200, and a forged bob token also gets 200. Gate 1 broken and Gate 2 present: alice's real token gets 403, but a forged token with sub bob gets 200 because the ownership check trusts the forged name. Gate 1 fixed and Gate 2 missing: forged tokens get 401, but alice's real token still reads bob's order with 200. Both fixed, the solution app: alice's real token on order 2 gets 403, forged tokens get 401, and her own order gets 200. Fixing one gate does not fix the other, so test both.">
+<title>Two gates, four worlds</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="500" fill="#ffffff"/>
+<text class="txb" x="400.0" y="30" text-anchor="middle">Gate 2 MISSING (no ownership check)</text>
+<text class="txb" x="790.0" y="30" text-anchor="middle">Gate 2 PRESENT (owner == user)</text>
+<text class="txb" x="100" y="106" text-anchor="middle">Gate 1</text>
+<text class="txb" x="100" y="128" text-anchor="middle">BROKEN</text>
+<text class="sm" x="100" y="150" text-anchor="middle">(forgeable</text>
+<text class="sm" x="100" y="172" text-anchor="middle">token)</text>
+<text class="txb" x="100" y="308" text-anchor="middle">Gate 1</text>
+<text class="txb" x="100" y="330" text-anchor="middle">FIXED</text>
+<text class="sm" x="100" y="352" text-anchor="middle">(verify the</text>
+<text class="sm" x="100" y="374" text-anchor="middle">signature)</text>
+<rect class="boxo" x="210" y="44" width="380" height="190" rx="9"/>
+<text class="or" x="224" y="72" text-anchor="start">Vulnerable lab app</text>
+<text class="code" x="224" y="112" text-anchor="start">alice's real token → order 2:  200</text>
+<text class="code" x="224" y="156" text-anchor="start">forged bob token → order 2:  200</text>
+<text class="sm" x="224" y="200" text-anchor="start">Both attacks work.</text>
+<rect class="boxo" x="600" y="44" width="380" height="190" rx="9"/>
+<text class="or" x="614" y="72" text-anchor="start">Ownership check, forgeable token</text>
+<text class="code" x="614" y="112" text-anchor="start">alice's real token → order 2:  403</text>
+<text class="code" x="614" y="156" text-anchor="start">forged bob token → order 2:  200</text>
+<text class="sm" x="614" y="200" text-anchor="start">The check trusts the forged name.</text>
+<rect class="boxo" x="210" y="246" width="380" height="190" rx="9"/>
+<text class="or" x="224" y="274" text-anchor="start">Fixed token check, no ownership check</text>
+<text class="code" x="224" y="314" text-anchor="start">alice's real token → order 2:  200</text>
+<text class="code" x="224" y="358" text-anchor="start">forged bob token → order 2:  401</text>
+<text class="sm" x="224" y="402" text-anchor="start">IDOR is still there.</text>
+<rect class="boxb" x="600" y="246" width="380" height="190" rx="9"/>
+<text class="bl" x="614" y="274" text-anchor="start">Fixed lab app (both gates)</text>
+<text class="code" x="614" y="314" text-anchor="start">alice's real token → order 2:  403</text>
+<text class="code" x="614" y="358" text-anchor="start">forged bob token → order 2:  401</text>
+<text class="sm" x="614" y="402" text-anchor="start">alice's own order 1:  200</text>
+<text class="txb" x="500" y="478" text-anchor="middle">Fixing one gate does not fix the other. Test both.</text>
+</svg>
