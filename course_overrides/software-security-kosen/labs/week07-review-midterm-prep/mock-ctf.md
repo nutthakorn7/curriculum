@@ -1,6 +1,6 @@
 # Week 7 — Two practice checkpoints
 
-**02005094 · practice only · 70 minutes of the 150-minute review class (Tuesday 15 December, 09:05–11:50).** You redo the Week 4 and Week 6 patch tasks from a fresh, untouched copy. Nothing is submitted and nothing is marked. Your own Week 4 and Week 6 work stays exactly as it is.
+**02005094 · practice only · 70 minutes of the 150-minute review class (Tuesday 22 December, 09:05–11:50).** You redo the Week 4 and Week 6 patch tasks from a fresh, untouched copy. Nothing is submitted and nothing is marked. Your own Week 4 and Week 6 work stays exactly as it is.
 
 ## Before you start: make a practice copy
 
