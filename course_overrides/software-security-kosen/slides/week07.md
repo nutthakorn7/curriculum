@@ -8,7 +8,7 @@ header: "Software Security 2 · KOSEN 02005094 · Week 7"
 # Week 7 · Pre-midterm review
 ## Weeks 1–6
 
-**Tuesday 15 December 2026, 09:05–11:50 (150 minutes).** No new topics, nothing to submit.
+**Tuesday 22 December 2026, 09:05–11:50 (150 minutes).** No new topics, nothing to submit.
 
 <!-- Current 02005094 policy only. Do not use old 300-minute review or MFU session clocks. -->
 

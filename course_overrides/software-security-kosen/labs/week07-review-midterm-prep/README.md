@@ -1,6 +1,6 @@
 # Week 7 — Reflection and review
 
-**Software Security 2 (02005094) · Tuesday 15 December 2026, 09:05–11:50 · reviews Weeks 1–6 · 150 minutes.** No new topics this week, and nothing to submit.
+**Software Security 2 (02005094) · Tuesday 22 December 2026, 09:05–11:50 · reviews Weeks 1–6 · 150 minutes.** No new topics this week, and nothing to submit.
 
 | Minutes | Activity |
 |---|---|
