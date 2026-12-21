@@ -16,13 +16,13 @@ header: "Software Security 2 · KOSEN 02005094 · Week 7"
 
 ## Today: 150 minutes
 
-- 0–30: cumulative review quiz on learn.zcr.ai (code given in class)
-- 30–50: selected Jeopardy clues and reasoning
-- 50–120: two practice checkpoints (redo Week 4 and Week 6 patches), 35 minutes each
-- 120–145: correction, explanation and revision
-- 145–150: save personal next steps
+- 0–10: paper handed out, exam-day rules
+- 10–100: practice midterm, 90 minutes, on paper, closed book
+- 100–125: check your own paper against the answer outline
+- 125–145: the items most people missed; your personal revision list
+- 145–150: hand in and finish
 
-<!-- Preserve the whole session budget. Selected mocks, not the complete historical challenge bank. -->
+<!-- Changed 2026-12-21 (owner): the 150 minutes now run one full practice midterm (90 min, 5 items x 20, same format as the real exam) instead of the review quiz, Jeopardy and two checkpoints. -->
 
 ---
 
@@ -32,17 +32,15 @@ header: "Software Security 2 · KOSEN 02005094 · Week 7"
 
 ---
 
-## 70-minute mock: evidence and control
+## Practice midterm: how to use it
 
-Checkpoint 1 (35 min): Week 4 bound SQL and validated IPv4 argv, with ordinary and attack controls.
+Treat it as the real exam: about 15 minutes per item, then use the rest to check.
 
-Checkpoint 2 (35 min): Week 6 pinned JWT and server-side order ownership, with owner/cross-user/invalid-token controls.
+Basic (B) parts show what you understand; Technical (T) parts show whether you can read and fix code.
 
-For each: root cause → student correction → legitimate and negative controls → reproducible evidence → limits.
+Afterwards compare with the answer outline and mark where you lost points. The paper is not marked for the course.
 
-Debrief: Week 3 rehash only after correct login; Week 2 scanner error is not a clean result.
-
-The practice checkpoints are not marked. Game, first-blood and House points are just for fun.
+Optional at home: redo the Week 4 and Week 6 lab checkpoints (see the mock guide).
 
 ---
 
@@ -62,8 +60,7 @@ The individual practical sitting is cancelled; its points moved into this writte
 
 - Review your own results and write a short revision sheet.
 - Bring your student ID card and a pen (blue or black). No computer, phone, notes or AI.
-- Verify Docker before class for today's checkpoints; use only your own lab copies.
 - Practise writing the Week 4 and Week 6 fixes by hand.
-- Quiz category unchanged; drop the lowest one regular weekly quiz.
+- Use today's practice paper to decide what to revise before 5 January.
 
-[Current mock commands](../labs/week07-review-midterm-prep/mock-ctf.md) · [Review guide](../labs/week07-review-midterm-prep/README.md)
+[Optional lab checkpoints](../labs/week07-review-midterm-prep/mock-ctf.md) · [Review guide](../labs/week07-review-midterm-prep/README.md)
