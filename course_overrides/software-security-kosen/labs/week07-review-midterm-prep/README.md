@@ -4,12 +4,12 @@
 
 | Minutes | Activity |
 |---|---|
-| 0–30 | Cumulative review quiz on `learn.zcr.ai/quiz` (code given in class). Practice: [Quiz 1 practice questions](../../quizzes/quiz1.md) |
-| 30–50 | Selected Security Jeopardy clues; explain the reasoning |
-| 50–120 | Two practice checkpoints (redo the Week 4 and Week 6 patches), 35 minutes each |
-| 120–145 | Compare controls, correct misunderstandings, plan revision |
-| 145–150 | Save evidence and a personal revision list |
+| 0–10 | Paper handed out; the rules are the same as on exam day |
+| 10–100 | **Practice midterm, 90 minutes, on paper, closed book** (5 items × 20 points, the same format as the real exam) |
+| 100–125 | Check your own paper against the answer outline |
+| 125–145 | Go through the items most people missed; write your personal revision list |
+| 145–150 | Hand in your paper and finish |
 
-The review quiz counts in the quiz category; there is no extra worksheet or exam mark this week. The real review quiz uses different questions from the practice page. The lowest one regular weekly quiz is dropped. The practice checkpoints and the game are practice only: leaderboard, first-blood and House points are just for fun.
+There is no quiz, no worksheet and no mark this week. The practice midterm is practice only: it is not marked for the course, and the real exam uses different items. Bring a pen (blue or black) and your student ID card; no computer, phone, notes or AI, exactly as on exam day.
 
-Today's 70-minute practice: [mock-ctf.md](mock-ctf.md). **Midterm Exam (written only, closed-book paper): Tuesday 5 January 2027, 14:00–15:30.** There is no separate individual practical sitting — it is cancelled, and its weight is now part of this one written exam (20% of the course). Bring your student ID card and a pen; no computer, phone, notes or AI. Practise writing the Week 4 and Week 6 fixes on paper as well.
+Optional practice at home before the exam: the two lab checkpoints in [mock-ctf.md](mock-ctf.md) (Week 4 and Week 6 patches). **Midterm Exam (written only, closed-book paper): Tuesday 5 January 2027, 14:00–15:30.** There is no separate individual practical sitting — it is cancelled, and its weight is now part of this one written exam (20% of the course). Bring your student ID card and a pen; no computer, phone, notes or AI. Practise writing the Week 4 and Week 6 fixes on paper as well.
