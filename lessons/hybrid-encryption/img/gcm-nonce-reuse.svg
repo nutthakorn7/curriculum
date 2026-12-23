@@ -42,7 +42,7 @@
   </defs>
 
   <rect class="z" x="10" y="10" width="980" height="210" rx="8"/>
-  <text class="zl" x="18" y="30">Bob's session — one AES-256 key, one nonce, reused for every message</text>
+  <text class="zl" x="18" y="30">Bob — one key, one nonce, used twice</text>
 
   <rect class="blocked" x="40" y="70" width="170" height="52"/>
   <text class="bls" x="125" y="92">🔒 session key</text>
@@ -55,12 +55,12 @@
   <text class="bls" x="325" y="110">KS = f(key, nonce)</text>
 
   <path class="e" d="M400 96 L470 56"/>
-  <text class="comp" x="435" y="68">⊕ message 1</text>
+  <text class="comp" x="408" y="60">⊕ message 1</text>
 
   <path class="e" d="M400 96 L470 138"/>
-  <text class="comp" x="435" y="130">⊕ message 2</text>
+  <text class="comp" x="408" y="146">⊕ message 2</text>
 
-  <text class="x" x="660" y="100">← same KS both times — that's the bug</text>
+  <text class="x" x="670" y="100">← same KS both times — that's the bug</text>
 
   <rect class="bdigest" x="470" y="30" width="170" height="52"/>
   <text class="bl" x="555" y="52">ciphertext 1</text>
@@ -73,9 +73,9 @@
   <text class="cap" x="18" y="195">ciphertext = message ⊕ KS — correct each time. The bug: KS repeats.</text>
 
   <rect class="z" x="10" y="235" width="980" height="225" rx="8"/>
-  <text class="zl" x="18" y="255">The eavesdropper — never sees the zone above, only ciphertext 1 and ciphertext 2 crossing the boundary</text>
+  <text class="zl" x="18" y="255">Eve — sees only the two ciphertexts</text>
 
-  <path class="eattack" d="M540 82 L540 298"/>
+  <path class="eattack" d="M640 56 L652 56 L652 180 L540 180 L540 298"/>
   <path class="eattack" d="M570 164 L570 298"/>
 
   <circle class="opnode" cx="555" cy="320" r="22"/>

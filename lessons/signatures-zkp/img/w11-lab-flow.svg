@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" width="760" height="285" role="img" aria-label="Three lab steps. A1: ask the vulnerable bank on port 8102 for a signature and see its twin. A2: pay with the original signature, which gets 200, send it again, which gets 409, then pay with the twin, which gets 200 and a total of 200 with a flag. A3: on the fixed bank on port 8103 the twin gets 403. Then hand in Wk11 student ID PDF at learn.zcr.ai/submit by Sunday 17 January 2027, 23:59.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" width="760" height="285" role="img" aria-label="Three lab steps. A1: ask the vulnerable bank on port 8102 for a signature and see its twin. A2: pay with the original signature, which gets 200, send it again, which gets 409, then pay with the twin, which gets 200 and a total of 200 with a flag. A3: on the fixed bank on port 8103 the twin gets 403. Then hand in Wk11 student ID PDF at learn.zcr.ai/submit by Sunday 24 January 2027, 23:59.">
   <title>Today's lab flow</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -58,5 +58,5 @@
   <text class="t" x="500" y="285">Then: save your evidence in the answer sheet for your form</text>
   <rect class="bg" x="150" y="300" width="700" height="56" rx="10"/>
   <text class="tm" x="500" y="323">Wk11_&lt;StudentID&gt;.pdf  →  learn.zcr.ai/submit</text>
-  <text class="ts" x="500" y="345">by Sunday 17 Jan 2027, 23:59  ·  odd ID: AIR-Sec  ·  even ID: Conventional</text>
+  <text class="ts" x="500" y="345">by Sunday 24 Jan 2027, 23:59  ·  odd ID: AIR-Sec  ·  even ID: Conventional</text>
 </svg>

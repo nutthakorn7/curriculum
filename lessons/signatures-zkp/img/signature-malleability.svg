@@ -42,7 +42,7 @@
   <text class="bls" x="155" y="96">(r, s)</text>
 
   <path class="eattack" d="M250 83 L400 83"/>
-  <text class="comp" x="325" y="70">n − s  (public curve order n — no key needed)</text>
+  <text class="comp" x="325" y="70">s → n − s, no key</text>
 
   <rect class="battack" x="400" y="55" width="190" height="56"/>
   <text class="bl" x="495" y="78">twin sig</text>
@@ -51,7 +51,7 @@
   <text class="el" x="750" y="83">both verify(msg, pubkey) == True</text>
 
   <rect class="z" x="10" y="160" width="980" height="250" rx="8"/>
-  <text class="zl" x="18" y="180">The bank — dedups by hash(r, s), not by (message, pubkey)</text>
+  <text class="zl" x="170" y="180">The bank — id = hash(r, s)</text>
 
   <path class="e" d="M155 111 L155 210"/>
   <rect class="b" x="60" y="210" width="190" height="50"/>
@@ -61,9 +61,9 @@
   <rect class="battack" x="400" y="210" width="190" height="50"/>
   <text class="bls" x="495" y="240">txid′ = sha256(r ‖ (n−s))</text>
 
-  <path class="e" d="M155 260 L155 300"/>
-  <path class="eattack" d="M495 260 L495 300"/>
-  <text class="el" x="155" y="292">txid ≠ txid′ — different bytes in, different hash out</text>
+  <path class="e" d="M155 260 L155 303"/>
+  <path class="eattack" d="M495 260 L495 303"/>
+  <text class="el" x="325" y="287">txid ≠ txid′</text>
 
   <rect class="bbad" x="60" y="305" width="530" height="60"/>
   <text class="bl" x="325" y="330">seen = {txid}  →  txid′ not in seen  →  processed AGAIN</text>

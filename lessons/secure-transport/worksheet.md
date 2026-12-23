@@ -26,7 +26,7 @@
 - Then do **only your own form (40 marks)**. Look at the last digit of your student ID: **odd = Conventional (Part 2)**, **even = AIR-Sec (Parts 3–4)** (0 counts as even). Write your form in the Group box.
 - You may answer in English or Thai. Short and clear is enough.
 - **Answer sheet:** in Classroom → Week 12, open the file for your form (`Wk12_Answer_Sheet_Conventional` or `Wk12_Answer_Sheet_AIR-Sec`), choose Open with → Google Docs, type in the grey boxes, then choose File → Download → PDF.
-- Submit one file named with your student ID, for example `Wk12_66990000.pdf` (do not type the `<` `>` signs), at `learn.zcr.ai/submit` with your Week 12 submission code from your KMITL email, by **Sunday 24 Jan 2027, 23:59**.
+- Submit one file named with your student ID, for example `Wk12_66990000.pdf` (do not type the `<` `>` signs), at `learn.zcr.ai/submit` with your Week 12 submission code from your KMITL email, by **Sunday 31 Jan 2027, 23:59**.
 - **This week you must also attach the commit link of `alice_student.py` on GitHub** (no separate marks). See the W12 section of `SUBMISSION.md` for how, and prepare your fork before class.
 - Items marked *optional* have no marks. You can skip them.
 
@@ -425,4 +425,4 @@ An instructor may ask any of these live, at random, to confirm you did the work 
 - **The commit link of `alice_student.py` on GitHub (required, no separate marks):** follow the W12 section of `SUBMISSION.md`, then paste the link in the answer sheet.
 - **Explain in your own words** (marks are given for the reasoning): for the fill-in-the-blank items that give you a word bank (Steps 3, 6) you may use the words given. The short answer in Step 10 and the written part of your own form must be in your own words (why Eve can read the secret even though the connection is really encrypted, and why checking the certificate stops it). You do not need to write anything more than that.
 
-**Deadline and late submission:** Submit by 23:59 (Thai time) on **Sunday 24 Jan 2027** (KOSEN rule: before the next class). A late submission loses 10% of this worksheet's marks for each day late (a part day counts as a day), down to 0. Uploading or replacing a file after the deadline counts the whole submission as late. Submit the common 60 marks and **one** form of your own only; doing both forms gives no extra marks. The viva checks your understanding and has no separate marks.
+**Deadline and late submission:** Submit by 23:59 (Thai time) on **Sunday 31 Jan 2027** (KOSEN rule: before the next class). A late submission loses 10% of this worksheet's marks for each day late (a part day counts as a day), down to 0. Uploading or replacing a file after the deadline counts the whole submission as late. Submit the common 60 marks and **one** form of your own only; doing both forms gives no extra marks. The viva checks your understanding and has no separate marks.
