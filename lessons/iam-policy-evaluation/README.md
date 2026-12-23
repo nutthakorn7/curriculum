@@ -11,14 +11,16 @@ Control), CWE-668 (Exposure of Resource to Wrong Sphere).
 ## ✅ This lesson — what to do
 1. **Week 11** — study Security Foundations Modules 1–2. In class, practise tracing users,
    roles, trust and policy decisions using the Module 3 introduction supplied by the instructor.
-   Preview Local 06, but do not answer its Lab 3.1 questions yet.
-2. **Week 12** — complete the real AWS Academy Lab 3.1 (*Using Resource-Based Policies to Secure
-   an S3 Bucket*) in your Learner Lab sandbox first. Have Docker Desktop working on your own
-   computer for the local add-on.
-3. **Local add-on (60–90 min, begun in Week 12 and finished before the Local 06 deadline)** — a local, from-scratch simulation of the same IAM concept:
-   a tiny "S3-and-IAM-like" API with a policy engine you can inspect and attack without an AWS
-   account. Follow **Step-by-step** below (kickoff: `docker compose up -d --build`).
-4. **Submit** — worksheet evidence and explanation → see [SUBMISSION.md](../../SUBMISSION.md).
+   Preview Local 06, but do not answer it yet.
+2. **Week 12** — first complete AWS Academy Lab 3.1, *Using Resource-Based Policies to Secure an S3
+   Bucket*. Open it from Module 3 of your **AWS Academy Cloud Security Foundations** course.
+3. **Local 06 (60–90 min, start in Week 12 and finish at home)** — do only the part for your room:
+   - **C5R1 — Part 2 (AIR-Sec):** a small local simulation of the same IAM ideas. You need Docker
+     Desktop working on your own computer, but no AWS account. Follow **Step-by-step** below
+     (kickoff: `docker compose up -d --build`), then answer 2b and 2c.
+   - **C5R2 — Part 1 (Conventional):** five short answers. You do not need Docker.
+4. **Submit by Mon 1 Feb 2027, 23:59** — fill in the **Local06 Answer Sheet** copy in Classroom →
+   see [SUBMISSION.md](../../SUBMISSION.md).
 
 ## Objectives
 - Explain why a caller with **no identity-based grant at all** can still access a resource,
@@ -219,10 +221,9 @@ vulnerable and fixed responses, and your own explanation of the security effect.
 may ask you to reproduce and explain the result live. Do not use real credentials in evidence.
 
 ## Deliverable
-The complete vulnerable/fixed response evidence + the exact request (bucket, method, headers-or-lack-thereof) that produced
-it + a one-paragraph explanation of why a wildcard `Principal` on a resource-based policy is
-different from "no authentication" — it's not that auth is missing, it's that the policy
-itself names everyone as authorized. You may answer in Thai or English. Write your answers on the
+**C5R1 (Part 2):** the whole `curl` command you sent, the complete responses of both apps (HTTP code
+and body), and your 2b and 2c answers. **C5R2 (Part 1):** your five short answers.
+You may answer in Thai or English. Write your answers on the
 **Local06 Answer Sheet** copy in Classroom and click Turn in (no PDF needed). Full tasks:
 `worksheet.md`.
 
