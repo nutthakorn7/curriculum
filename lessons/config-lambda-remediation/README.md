@@ -5,8 +5,8 @@ and Lambda in an incident response workflow. Follow the current AWS Academy inst
 real lab; this original local exercise isolates one remediation logic error.
 **Kind:** HYBRID (small lab + conceptual material; the AWS Config "resource inventory / compliance
 tracking" mechanics are covered as concept only, in the worksheet, not simulated in code).
-**Concepts:** compliance auto-remediation, allowlist vs. denylist logic, silent logic-inversion
-bugs, security-group inbound-rule hygiene · **Analogous CWE:** CWE-697 (Incorrect Comparison),
+**Concepts:** compliance auto-remediation, allowlist vs. denylist logic, logic errors in
+automation, security-group inbound-rule hygiene · **Analogous CWE:** CWE-697 (Incorrect Comparison),
 CWE-284 (Improper Access Control).
 
 ## This lesson — what to do
@@ -26,33 +26,28 @@ CWE-284 (Improper Access Control).
   remediation action is meant to fix it automatically (full treatment in worksheet Part 1 — this
   lab does not simulate Config's resource-inventory/compliance-timeline machinery, only the
   remediation function itself).
-- Identify an **inverted comparison** (`in` vs. `not in` an allowed-ports set) as the bug class,
-  and explain why it is a *silent* failure — no exception, no error log, `200 OK` either way.
-- Fix the bug by correcting the keep/revoke condition, and explain why "it ran without errors"
-  is not evidence that a remediation function did the right thing.
+- Find the logic error in a remediation function by comparing the security group before and after
+  it runs.
+- Explain in your own words what that error does, and how to check that a remediation function did
+  the right thing.
 
 ## Signature exercise — "The Inverted Allowlist"
-Two Flask targets, same endpoints, one condition flipped in the remediation logic:
+Two Flask targets with the same endpoints. Both should keep only the rules on the allowed ports
+`{80, 443}` and remove every other rule. The vulnerable app has one logic error in the condition
+that decides which rules to keep.
 
-| Service | Port | `/remediate` logic | After remediation, is port 22 from `0.0.0.0/0` gone? | Are 80/443 still there? |
-|---|---|---|---|---|
-| `vulnerable_app.py` | `:8115` | keeps rules whose port is **NOT** in the allowed set `{80, 443}` (inverted) | **No — it survives** | **No — wrongly revoked** |
-| `fixed_app.py` | `:8116` | keeps only rules whose port **is** in the allowed set `{80, 443}` (correct) | **Yes — revoked** | **Yes — kept** |
-
-**Why it's exciting:** the bug is a single flipped comparison (`in` vs. `not in`), the function
-returns `200 OK` with no exception either way. A system that records only the invocation result
-could show success while the dangerous rule remains and legitimate traffic breaks. Check the
-final security-group state rather than treating the function response as proof of remediation.
+| Service | Port | `mode` in `/ping` |
+|---|---|---|
+| `vulnerable_app.py` | `:8115` | `vulnerable` |
+| `fixed_app.py` | `:8116` | `fixed` |
 
 1. **Baseline:** `POST /reset` seeds a security group with three inbound rules: port 80
    (`0.0.0.0/0`), port 443 (`0.0.0.0/0`), and port 22/SSH (`0.0.0.0/0`) — the last one is what a
    real Config rule (e.g. `restricted-ssh`) would flag as NON_COMPLIANT.
 2. **Run remediation:** `POST /remediate` on each target.
-3. **Check the result:** `GET /security-group`.
-4. On `:8115` (vulnerable) the SSH-from-anywhere rule **survives** remediation, ports 80/443 are
-   **gone**, and the response includes a flag confirming the dangerous rule was left in place.
-5. **Confirm the fix:** the identical sequence against `:8116` (fixed) leaves only the 80/443
-   rules — the SSH rule is correctly revoked, and no flag is returned.
+3. **Check the result:** `GET /security-group`. Do not stop at step 2: read the final rules.
+4. **Compare:** for each app, which rules are left and which are gone? What did the vulnerable app
+   get wrong?
 
 ## Step-by-step (copy these commands)
 **First, get this lab onto your computer.** You need your own copy of the course files. You download them once, then update them each
@@ -119,23 +114,23 @@ vulnerable app gives the flag only after its remediation has run.
    ```bash
    curl -s -w 'HTTP %{http_code}\n' -X POST http://localhost:8115/remediate
    ```
-   You should see `"status":"remediated"` and `HTTP 200`, which looks like success. But read
-   `"after"`: only port 22 is left. The function removed the allowed ports 80 and 443 and kept SSH.
+   You should see `"status":"remediated"` and `HTTP 200`. Now read `"after"`: which ports are left?
+   Compare them with the allowed ports, 80 and 443.
 5. **Check the vulnerable app's security group now:**
    ```bash
    curl -s -w 'HTTP %{http_code}\n' http://localhost:8115/security-group
    ```
-   You should see `"dangerous_rules_present":true`, `"rules"` with only port 22, and
-   `"flag":"FLAG{...}"`. Record the full response in the worksheet, together with the three
-   commands from steps 3–5 and which rules survived and which were removed.
+   You should see `"rules"`, `"dangerous_rules_present"` and `"flag":"FLAG{...}"`. Record the full
+   response in the worksheet, together with the three commands from steps 3–5 and which rules
+   survived and which were removed. If there is no flag, run steps 3, 4 and 5 again in this order.
 6. **The same three steps on the fixed app:**
    ```bash
    curl -s -w 'HTTP %{http_code}\n' -X POST http://localhost:8116/reset
    curl -s -w 'HTTP %{http_code}\n' -X POST http://localhost:8116/remediate
    curl -s -w 'HTTP %{http_code}\n' http://localhost:8116/security-group
    ```
-   The last answer should show `"dangerous_rules_present":false` and only ports 80 and 443, with
-   no flag. The fixed remediation removed SSH and kept the allowed ports.
+   The last answer has no flag. Compare its `"rules"` and `"dangerous_rules_present"` with step 5,
+   and write down which rules are left this time.
 7. **Stop the apps when you finish.**
    ```bash
    docker compose down
@@ -153,30 +148,14 @@ python3 -m pip install requests               # once, on the host
 python3 exploit.py
 ```
 `exploit.py` runs the main checks in one go (an optional self-check, not a replacement for the
-steps above; the Step-by-step needs no Python). Expect two `PASS` lines and exit `0`: the
-dangerous SSH rule + flag surviving remediation on `:8115`, and the dangerous rule being correctly
-removed (no flag) on `:8116`.
+steps above; the Step-by-step needs no Python). It prints the results of the lab, so run it only
+after you finish the steps. Expect two `PASS` lines and exit `0`.
 
-**Verified (2026-11-04):** The "get this lab" commands (A, B and C) were run as written on 2026-11-08, in bash and in zsh, on a fresh clone. `docker compose up -d --build` was run on this machine (macOS) and
-every command in Step-by-step was run as written, in bash and in zsh (the macOS default shell).
-Windows Git Bash was not tested. The optional environment override was tested; the public default is a shared marker. `exploit.py` then ran
-from the host against the published ports. Real captured output, flag value masked:
-```
-=== VULNERABLE (inverted allowlist condition) (http://localhost:8115) ===
-[*] seeded starting rules                 -> 200 [{'cidr': '0.0.0.0/0', 'port': 80}, {'cidr': '0.0.0.0/0', 'port': 443}, {'cidr': '0.0.0.0/0', 'port': 22}]
-[*] POST /remediate                        -> 200 after=[{'cidr': '0.0.0.0/0', 'port': 22}]
-[*] GET /security-group (post-remediation)  -> 200 {'dangerous_rules_present': True, 'flag': 'FLAG{...}', 'rules': [{'cidr': '0.0.0.0/0', 'port': 22}]}
-PASS: vulnerable app's remediation left port 22 open to 0.0.0.0/0 and wrongly revoked 80/443, flag = FLAG{...}
-
-=== FIXED (correct allowlist condition) (http://localhost:8116) ===
-[*] seeded starting rules                 -> 200 [{'cidr': '0.0.0.0/0', 'port': 80}, {'cidr': '0.0.0.0/0', 'port': 443}, {'cidr': '0.0.0.0/0', 'port': 22}]
-[*] POST /remediate                        -> 200 after=[{'cidr': '0.0.0.0/0', 'port': 80}, {'cidr': '0.0.0.0/0', 'port': 443}]
-[*] GET /security-group (post-remediation)  -> 200 {'dangerous_rules_present': False, 'rules': [{'cidr': '0.0.0.0/0', 'port': 80}, {'cidr': '0.0.0.0/0', 'port': 443}]}
-PASS: fixed app's remediation revoked port 22 and kept only 80/443, no flag
-```
-Exit code `0`. Negative controls confirmed separately: calling `/remediate` a second time on
-either target is idempotent (fixed app stays at `{80, 443}`; vulnerable app stays at `{22}`) — the
-bug isn't a one-time fluke, it's the function's steady-state behavior.
+**Verified (2026-12-23):** `docker compose up -d --build` and every command in Step-by-step were
+run as written on macOS, in bash and in zsh (the macOS default shell). `exploit.py` then ran from
+the host against the published ports: two `PASS` lines, exit code `0`. The "get this lab" commands
+(A, B and C) were run as written on 2026-11-08, in bash and in zsh, on a fresh clone. Windows Git
+Bash was not tested. This page does not show the results of steps 4–6: finding them is your task.
 
 **Shared demonstration marker.** No personal `.env` or individual flag is required. Any
 `flag` printed by this simulation is a public example marker; it does not identify the student
@@ -185,12 +164,12 @@ vulnerable and fixed responses, and your own explanation of the security effect.
 may ask you to reproduce and explain the result live. Do not use real credentials in evidence.
 
 ## Deliverable
-The complete vulnerable/fixed response evidence + the exact request sequence (`/reset`, `/remediate`, `/security-group`) that
-produced it + a one-paragraph explanation of why an inverted allowlist condition is more
-dangerous than a rule that simply does nothing — it doesn't just fail to fix the problem, it
-actively breaks legitimate traffic while leaving the actual danger in place, and reports success.
-You may answer in Thai or English. Write your answers on the **Local10 Answer Sheet** copy in
-Classroom and click Turn in (no PDF needed). Full tasks: `worksheet.md`.
+- **C5R1 (Part 2):** the evidence for 2a (the request sequence `/reset`, `/remediate`,
+  `/security-group` and the complete answers from both apps) and your answers to 2b and 2c.
+- **C5R2 (Part 1):** your answers to questions 1–5.
+
+Use your own words. You may answer in Thai or English. Write your answers on the **Local10 Answer
+Sheet** copy in Classroom and click Turn in (no PDF needed). Full tasks: `worksheet.md`.
 
 ## References
 - AWS Config documentation — *Evaluating resources with rules*, *Remediating noncompliant
