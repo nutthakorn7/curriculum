@@ -8,7 +8,7 @@ header: "Software Security 2 · KOSEN 02005094 · Week 17"
 # Week 17 · Pre-final review
 ## Weeks 10–15, with first-half callbacks
 
-**Tuesday 23 February 2027, 09:05–11:50 (150 minutes).** No new examinable content.
+**Tuesday 2 March 2027, 09:05–11:50 (150 minutes).** No new examinable content.
 
 <!-- Current 02005094 policy only. Do not use old 300-minute review or MFU session clocks. -->
 

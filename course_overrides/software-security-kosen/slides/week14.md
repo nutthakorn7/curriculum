@@ -10,7 +10,7 @@ header: "Software Security 2 · 02005094 · Week 14"
 
 # Week 14
 ## Security of AI / LLM-Powered Applications
-Software Security 2 · Tuesday 2 February 2027, 09:05–11:50
+Software Security 2 · Tuesday 9 February 2027, 09:05–11:50
 
 <!-- Hook: it's 2026 — your students will all ship AI features. Show that a single sentence can make an AI assistant ignore its rules and leak a secret. No exploit code, just text. ~2 min. -->
 
@@ -231,9 +231,9 @@ Next week: DevSecOps — putting it together
 
 ## This week's hand-in
 
-- **Class:** Tuesday 2 February 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
+- **Class:** Tuesday 9 February 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** the five core tasks: disclosure, unsafe output, your `render_model_output()` with the checker before (`FAILED`) and after (`OK`), the guarded-bot tests (use `curl -g` for the pasted flag) and the limits
 - **This week odd ID = Conventional** (Part 2 + Part 4, 40) · **even ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10)
 - **Code link:** commit `student_task.py` to branch `wk14` in your fork
-- **Due:** Monday 8 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
+- **Due:** Monday 15 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - The demo `FLAG{...}` is the same for everyone; nothing goes to ctf.zcr.ai. Agent Breaker is optional with no course marks

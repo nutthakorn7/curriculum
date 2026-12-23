@@ -10,7 +10,7 @@ header: "Software Security 2 · 02005094 · Week 15"
 
 # Week 15
 ## DevSecOps: Putting It Together
-Software Security 2 · Tuesday 9 February 2027, 09:05–11:50
+Software Security 2 · Tuesday 16 February 2027, 09:05–11:50
 
 <!-- Final technical teaching week. Hook: configured CI checks can catch selected defects on each run. Today the required core adds a bounded checker and records red-to-green evidence; the full scanner workflow and required merge protection are separate extension/configuration work. ~2 min. -->
 
@@ -243,9 +243,9 @@ Next week: Capstone studio & CTF warm-up
 
 ## This week's hand-in
 
-- **Class:** Tuesday 9 February 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
+- **Class:** Tuesday 16 February 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** the four core tasks on your own machine: fail-open vs fail-closed, the red checker run, your `authorize()` and `event_fields()` with a green run, and the limits
 - **This week odd ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10) · **even ID = Conventional** (Part 2 + Part 4, 40)
 - **Code link:** commit `student_task.py` to branch `wk15` in your fork
-- **Due:** Monday 15 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
+- **Due:** Monday 22 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - The demo `FLAG{...}` is the same for everyone; nothing goes to ctf.zcr.ai. The GitHub pipeline and Break the Build are optional

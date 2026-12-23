@@ -8,7 +8,7 @@
 
 ## Class and assessment contract
 
-**Class: Tuesday 9 February 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the lab image before class (see below). In class you do the four **core tasks** in Part 3, all on your own machine; the GitHub pipeline and the Red/Blue game are an optional extension with no points.
+**Class: Tuesday 16 February 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the lab image before class (see below). In class you do the four **core tasks** in Part 3, all on your own machine; the GitHub pipeline and the Red/Blue game are an optional extension with no points.
 
 **Common practical 60 points + one assigned 40-point section.** This week odd student IDs do **AIR-Sec** (Audit-the-AI 20 + Explain-in-Plain-English 10 + Prompt Problem 10) and even student IDs do **Conventional** (Part 2 written questions 20 + Part 4 reflection 20); the mapping swaps every week. Each version totals 100. Each of the twelve individual teaching worksheets contributes `score / 100 × 2.5` course points.
 
@@ -206,7 +206,7 @@ curl -s localhost:5001/admin -H 'Authorization: alice-token'
 | Assigned Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-**Due:** Monday 15 February 2027, 23:59 (Thai time); check learn.zcr.ai/submit for the exact time. **Late:** −10% per started day; 0 after 10 days.
+**Due:** Monday 22 February 2027, 23:59 (Thai time); check learn.zcr.ai/submit for the exact time. **Late:** −10% per started day; 0 after 10 days.
 
 ---
 

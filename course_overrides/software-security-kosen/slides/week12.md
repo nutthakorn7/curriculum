@@ -10,7 +10,7 @@ header: "Software Security 2 · 02005094 · Week 12"
 
 # Week 12
 ## Software Supply-Chain Security
-Software Security 2 · Tuesday 19 January 2027, 09:05–11:50
+Software Security 2 · Tuesday 26 January 2027, 09:05–11:50
 
 <!-- Hook: ask how many lines of code they wrote in their last project vs how many they shipped. The gap is dependencies — and that's the attack surface this week. One poisoned package = thousands of victims. ~2 min. -->
 
@@ -254,9 +254,9 @@ Next week: Cloud & container security
 
 ## This week's hand-in
 
-- **Class:** Tuesday 19 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
+- **Class:** Tuesday 26 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** the five core tasks: supplied SCA results, resolver case, SBOM, your `trusted_key()` control with the checker before (`FAILED`) and after (`OK`), and the hash/index control
 - **This week odd ID = Conventional** (Part 2 + Part 4, 40) · **even ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10)
 - **Code link:** commit `student_task.py` to branch `wk12` in your fork
-- **Due:** Monday 25 January 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
+- **Due:** Monday 1 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - Live scans and keyless signing (`sca_scan.sh`, `sign.sh`) are optional extensions; no flag this week

@@ -8,7 +8,7 @@
 
 ## Class and assessment contract
 
-**Class: Tuesday 5 January 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the lab image before class (see below). In class you do Tasks 0–3 and 5; Task 4 is optional.
+**Class: Tuesday 12 January 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the lab image before class (see below). In class you do Tasks 0–3 and 5; Task 4 is optional.
 
 **Common practical 60 points + one assigned 40-point section.** This week odd student IDs do **Conventional** (Part 2 written questions 20 + Part 4 reflection 20) and even student IDs do **AIR-Sec** (Audit-the-AI 20 + Explain-in-Plain-English 10 + Prompt Problem 10); the mapping swaps every week. Each version totals 100. Each of the twelve individual teaching worksheets contributes `score / 100 × 2.5` course points.
 
@@ -167,7 +167,7 @@ Submit your code link: commit `student_task.py` to branch `wk10` in your own for
 | Assigned Prompt Problem | — | 10 |
 | **Total** | **100** | **100** |
 
-**Due:** Monday 11 January 2027, 23:59 (Thai time); check learn.zcr.ai/submit for the exact time. **Late:** −10% per started day; 0 after 10 days.
+**Due:** Monday 18 January 2027, 23:59 (Thai time); check learn.zcr.ai/submit for the exact time. **Late:** −10% per started day; 0 after 10 days.
 
 ---
 

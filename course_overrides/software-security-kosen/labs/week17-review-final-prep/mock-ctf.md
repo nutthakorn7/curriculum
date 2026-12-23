@@ -1,6 +1,6 @@
 # Week 17 — Two practice checkpoints
 
-**02005094 · practice only · 70 minutes of the 150-minute review class (Tuesday 23 February 2027, 09:05–11:50).** You redo the Week 10 and Week 14 student tasks from a fresh, untouched copy. Nothing is submitted and nothing is marked. Your own Week 10 and Week 14 work stays exactly as it is.
+**02005094 · practice only · 70 minutes of the 150-minute review class (Tuesday 2 March 2027, 09:05–11:50).** You redo the Week 10 and Week 14 student tasks from a fresh, untouched copy. Nothing is submitted and nothing is marked. Your own Week 10 and Week 14 work stays exactly as it is.
 
 ## Before you start: make a practice copy
 

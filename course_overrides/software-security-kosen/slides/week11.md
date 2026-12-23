@@ -10,7 +10,7 @@ header: "Software Security 2 · 02005094 · Week 11"
 
 # Week 11
 ## Memory-Safety & Exploitation
-Software Security 2 · Tuesday 12 January 2027, 09:05–11:50
+Software Security 2 · Tuesday 19 January 2027, 09:05–11:50
 
 <!-- Hook: feed random bytes to a C program until it crashes, then turn that crash into "execute my code." This week is the closest to classic hacking — and to why the world is moving to Rust. ~2 min. -->
 
@@ -178,9 +178,9 @@ Next week: Software supply-chain security
 
 ## This week's hand-in
 
-- **Class:** Tuesday 12 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
+- **Class:** Tuesday 19 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** fuzz and replay a crash, measure and try ret2win, run the hardened build, complete `count_chars()` in `student_safe.rs` and show the checker before and after, and explain the evidence
 - **This week odd ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10) · **even ID = Conventional** (Part 2 + Part 4, 40)
 - **Code link:** commit `student_safe.rs` to branch `wk11` in your fork
-- **Due:** Monday 18 January 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
+- **Due:** Monday 25 January 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - Run the C programs only inside the toolbox container; the demo `FLAG{...}` is the same for everyone and nothing goes to ctf.zcr.ai
