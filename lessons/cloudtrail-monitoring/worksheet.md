@@ -1,17 +1,17 @@
 # Worksheet — {{ slot_label }}: CloudTrail + CloudWatch + EventBridge Monitoring
 
 This topic is **Block 2** per `course-plan.md`'s block table (blocks follow the half of term, so
-the IAM topic of this same lesson is Block 2 as well). Section A = Block 2 Conventional; Section B =
-Block 2 AIR-Sec (reversed from Block 1). Complete only the part assigned to you this block.
+the IAM topic of this same lesson is Block 2 as well). **C5R2 does Part 1**
+(Conventional) and **C5R1 does Part 2** (AIR-Sec). Complete only the Part for your room.
 
 **Language:** you may answer in Thai or English. Keep AWS names (CloudTrail, CloudWatch,
 EventBridge, metric filter) and terms such as aggregation key, password spray and `source_ip` in
 English. Short, clear answers are enough: 2–4 sentences per question.
 
-**Weekly scope:** Week 17 class uses AWS Academy Module 6 and Lab 6.1. The lab's
-security-group monitoring example is different from this worksheet's failed-login case.
+**Weekly scope:** Week 17 has no class meeting. Module 6, Lab 6.1 and this worksheet are
+homework from Tue 23 Feb 2027. The lab's security-group monitoring example is different from this worksheet's failed-login case.
 After the AWS lab, read the **Week 17 concept bridge** in `README.md` and complete only
-your room's Part outside class. C5R2 answers Part 1 without Docker; C5R1 runs the local
+your room's Part. C5R2 answers Part 1 without Docker; C5R1 runs the local
 simulation for Part 2 on their own computer. Submit the Local09 Answer Sheet by the due date
 below. The AWS Course Assessment and Module 8 bridge work are separate LMS tasks.
 

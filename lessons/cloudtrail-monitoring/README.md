@@ -195,7 +195,8 @@ when its alert fires; the vulnerable app never gives one.
 
 To start again from zero, run `docker compose restart vulnerable fixed` (the counters live in each
 app's memory, so a restart resets them). If a step doesn't match, check that Docker Desktop is
-running and that you are in this lab folder, then ask in class.
+running and that you are in this lab folder. Still stuck? Ask in a private comment on Local 09, or
+in the last class on Tue 2 Mar 2027.
 
 ## Run it
 ```bash
