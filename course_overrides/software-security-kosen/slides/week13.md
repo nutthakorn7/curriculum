@@ -3,6 +3,12 @@ marp: true
 theme: default
 paginate: true
 header: "Software Security 2 · 02005094 · Week 13"
+style: |
+  section.pic { padding: 58px 36px 12px; }
+  section.pic h2 { font-size: 30px; margin: 0 0 4px; }
+  section.pic img { height: 565px; width: auto; }
+  section.fit22 { font-size: 22px; }
+  section.fit22 td, section.fit22 th { padding: 5px 10px; }
 ---
 
 <!-- Current KOSEN class: 150 minutes = quiz/review10 + brief15 + shared practical100 + debrief20 + capture5. Full deck is pre-class/reference; select only the short live explanation. Both versions: common60 plus Conventional40 OR AIR20/10/10. Viva verifies existing work, no extra score or automatic-zero gate. -->
@@ -40,6 +46,81 @@ Software Security 2 · Tuesday 2 February 2027, 09:05–11:50
 
 ---
 
+<!-- _class: fit22 -->
+
+## Start here: how does an app run in the cloud?
+
+You already used `docker run` in earlier labs. This week you look inside what it runs.
+
+| Word | In plain words | Example |
+|---|---|---|
+| **Cloud** | computers you rent from a provider and use over the network | AWS |
+| **Dockerfile** | a recipe: the steps that prepare your app | `Dockerfile.insecure` |
+| **Image** | the packed result: your app, Python and the libraries | `week13-insecure:lab` |
+| **Tag** | a name for a version of an image; it can move to another image later | `:lab`, `:latest` |
+| **Digest** | the fingerprint of one exact image, like the hash in Week 12 | `@sha256:…` |
+| **Container** | one running copy of an image | `docker run` starts one |
+| **Registry** | the shop where images are shared | Docker Hub |
+
+> A recipe is not a meal. Dockerfile → **build** → image → **run** → container.
+
+<!-- FOUNDATION, in-class core, ~1 min. Ask: what is the difference between an image and a container? One image can start many containers; stopping a container does not change the image. -->
+
+---
+
+<!-- _class: pic -->
+
+## From a Dockerfile to a running container
+
+![A Dockerfile with four lines, FROM, WORKDIR, COPY and CMD, is built into an image. Each line is saved in the image as files or as a setting. The image is run twice and gives two containers. docker push sends the image to a registry, and docker pull brings the whole image to another computer. What you put in the image travels with it: everybody who has the image has its files and its settings.](img/dockerfile-to-container.svg)
+
+<!-- FOUNDATION, in-class core, ~2 min. No attacker here. Real build of a four-line hello app, run on 2026-12-23; the two names are the container IDs, so students see two separate copies. The picture keeps the order of the file; docker history prints the newest line first. A setting is 0B in docker history (WORKDIR also makes the folder, so it is not 0B). -->
+
+---
+
+<!-- _class: fit22 -->
+
+## How to read a Dockerfile
+
+| Line | What it does |
+|---|---|
+| `FROM image` | start from an image that somebody else made |
+| `WORKDIR /app` | work in this folder from now on |
+| `COPY a b` | copy files from your computer into the image; `.` means "this folder" |
+| `RUN command` | run a command **once, during the build**, and keep the result |
+| `ENV NAME=value` | save a setting that every program in the container can read |
+| `EXPOSE 5000` | a note: the app listens on this port |
+| `USER name` | choose the user for the next steps and for the app |
+| `CMD [...]` | the command that starts the app when the container starts |
+
+> Ask on every line: what comes **in**? Who can **read** it later? Who **runs** it?
+
+<!-- FOUNDATION, in-class core, ~1.5 min. Do not mark the defects of Dockerfile.insecure here: students find them in Core task 1. RUN happens at build time, CMD at start time; many students mix them up. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Users and permissions inside a container
+
+A container has Linux users. Linux knows them by number (**uid**):
+
+- `uid 0` = **root**: can change almost every file in the container
+- another number = a normal user: only what the file permissions allow
+- If the image does not choose a user, the app runs as root
+
+Permissions are three numbers: owner, group, everybody else. Add **4** = read, **2** = write, **1** = run.
+
+| Mode | Owner | Group | Everybody else |
+|---|---|---|---|
+| `644` | read, write | read | read |
+| `755` | read, write, run | read, run | read, run |
+| `777` | read, write, run | read, write, run | read, write, run |
+
+<!-- FOUNDATION, in-class core, ~1.5 min. Ask: who can change a file with mode 755? For a folder, "run" means "enter". Root in the container is not the same as full control of the computer outside, because the container is isolated; but if that isolation fails, the damage is larger. -->
+
+---
+
 ## Shared responsibility
 
 - The provider secures the cloud itself; you secure what you put in it
@@ -55,6 +136,61 @@ Software Security 2 · Tuesday 2 February 2027, 09:05–11:50
 ![Shared responsibility for this lab's S3-backed app as two panels split by a line. AWS secures OF the cloud: data centres and hardware, the hypervisor and host OS, the S3 and IAM services themselves, the global network. You secure what you put IN it: the IAM policy (iam-policy-insecure.json, 3 flags), the container image (Dockerfile.insecure, 6 flags including the ENV secret), bucket access and encryption, and network rules such as 0.0.0.0/0 on a database port. Conclusion: all 9 Misconfig Hunt flags sit in your half; none is a provider bug.](img/shared-responsibility.svg)
 
 <!-- Point at the line, then at the two pills: every file the students touch today is on the right. Ask "which of the 9 flags could AWS have fixed for you?" — none. ~2 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Words you need for cloud storage
+
+| Word | In plain words | Example |
+|---|---|---|
+| **S3 bucket** | a big box for files, with its own name | `photo-bucket` |
+| **Object** | one file in the box | `public/cat.jpg` |
+| **Prefix** | the start of the object's name; it looks like a folder | `public/` |
+| **ARN** | the full address of one thing in AWS | `arn:aws:s3:::photo-bucket` |
+| **IAM policy** | a JSON file with rules: who may do what | `iam-policy-insecure.json` |
+| **Access key** | the username and password of a program | kept secret |
+
+- The box: `arn:aws:s3:::photo-bucket`
+- One file: `arn:aws:s3:::photo-bucket/public/cat.jpg`
+- `*` means "anything": `arn:aws:s3:::photo-bucket/public/*` = every file whose name starts with `public/`
+
+<!-- FOUNDATION, in-class core, ~1.5 min. photo-bucket is a made-up name; the lab uses another one. S3 has no real folders: "public/" is only the first part of the name. The three colons are there because an S3 address leaves the region and the account number empty. -->
+
+---
+
+<!-- _class: pic -->
+
+## How AWS answers one request
+
+![One request has a who, an action and a resource: the photo app asks for s3:GetObject on photo-bucket/public/cat.jpg. AWS reads each Allow statement and checks three things: is this action in the statement, is this address in the statement, and is the condition true or is there none. Three times yes means allowed. One no means try the next statement; if none is left, the request is denied. Another request, sqs:SendMessage, matches no statement, so it is denied by default.](img/iam-one-request.svg)
+
+<!-- FOUNDATION, in-class core, ~2 min. Land on the grey bar: all three in the SAME statement, and no match means no. The policy is attached to the app, so "who" is already answered before the three checks. Simplified on purpose: real AWS also has explicit Deny, which always wins, and other policy types (permissions boundaries, organization policies). The order of statements does not matter for the result. The lab checker knows only this simple version. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Which address goes with which action?
+
+```json
+{ "Effect": "Allow",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::photo-bucket/public/*" }
+```
+
+Read it aloud: "Allow reading every file whose name starts with `public/` in `photo-bucket`."
+
+| Action | It asks about | So the address is |
+|---|---|---|
+| `s3:GetObject` = open one file | one **file** | the bucket, then `/` and the file name |
+| `s3:ListBucket` = see the file names | the **box** | only the bucket |
+
+- The address for `ListBucket` has no file name in it, so it cannot say "only `public/`"
+- That is the job of the **Condition**: "only when the requested `s3:prefix` starts with …"
+
+<!-- FOUNDATION, reference, ~1.5 min: show it when Core task 3 starts. The most common mistake is one statement for both actions: with the file address, ListBucket never matches. Students compare the shape with iam-policy-leastpriv.json themselves. -->
 
 ---
 
@@ -97,7 +233,7 @@ iam-scope
 
 ## Where the ENV secret ends up
 
-![From a real build of week13-insecure:lab, the image history as a stack with the newest layer on top: CMD, EXPOSE, RUN chmod -R 777, RUN pip install, COPY dot dot, WORKDIR, then ENV AWS_SECRET_ACCESS_KEY and ENV API_TOKEN, both 0 bytes because the value lives in the image config, then the python:latest base layers. Arrows to three readouts: plain docker history still prints sk_live_supersecret_DO_NOT_DO_ (30 of 34 characters); docker history --no-trunc prints the whole token (the Task 3 command); docker inspect .Config.Env prints both keys in full. A fourth arrow: COPY dot dot copied Dockerfile.insecure itself into /app, so the secret is in a file too. Fix: never put the secret in the Dockerfile, inject it at run time, and rotate the key because every pushed image keeps the old value.](img/image-layer-leak.svg)
+![From a real build of week13-insecure:lab, the image history as a stack with the newest layer on top: CMD, EXPOSE, RUN chmod -R 777, RUN pip install, COPY dot dot, WORKDIR, then ENV AWS_SECRET_ACCESS_KEY and ENV API_TOKEN, both 0 bytes because the value lives in the image config, then the python:latest base layers. Arrows to three readouts: plain docker history still prints sk_live_supersecret_DO_NOT_DO_ (30 of 34 characters); docker history --no-trunc prints the whole token (the Core task 2 command); docker inspect .Config.Env prints both keys in full. A fourth arrow: COPY dot dot copied Dockerfile.insecure itself into /app, so the secret is in a file too. Fix: never put the secret in the Dockerfile, inject it at run time, and rotate the key because every pushed image keeps the old value.](img/image-layer-leak.svg)
 
 <!-- Two misconceptions to kill: "truncated history hides it" (it prints 30 of 34 characters) and "delete it in a later layer" (0B — it's config, not a file). Then the bonus leak: COPY . . shipped the Dockerfile itself. ~3 min. -->
 
@@ -111,17 +247,65 @@ Real `docker history` / `docker inspect` output from both lab images. Start with
 image-layers
 ```
 
-<!-- Drive it: insecure + "docker history" (still leaks) → "--no-trunc" (Task 3) → "ls -la /app" (Dockerfile.insecure is in the image). Then flip to hardened: no secret row, no build stage, and no ls at all — distroless. Output was captured from real builds, nothing runs live. ~3 min. -->
+<!-- Drive it: insecure + "docker history" (still leaks) → "--no-trunc" (Core task 2) → "ls -la /app" (Dockerfile.insecure is in the image). Then flip to hardened: no secret row, no build stage, and no ls at all — distroless. Output was captured from real builds, nothing runs live. ~3 min. -->
 
 ---
 
 ## Storage & network exposure
 
 - Public buckets, open ports, default creds
+- `0.0.0.0/0` in a network rule = **any** IPv4 address
 - Encrypt at rest + in transit
 - Private by default; explicit allow
 
 <!-- `0.0.0.0/0` permits any IPv4 source in that security-group rule; routing, other firewalls and service binding still affect actual reachability. Default creds add another risk. Principle: deny by default, open deliberately (echoes W6 access control). ~4 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## How a configuration scanner works
+
+**Trivy** can read a Dockerfile as text and compare it with a list of rules. It does not start your app.
+
+| Part of a finding | In plain words | Example |
+|---|---|---|
+| **Rule number** | which rule failed | `DS-0002` |
+| **Severity** | how serious it can be | `HIGH` |
+| **Message** | what the rule wants | "at least 1 USER command" |
+| **Place** | the file, and often the line | `Dockerfile.insecure` |
+
+- A scanner is like a smoke alarm: useful, but it only knows smoke
+- First check that the report lists **your file**. Then read the number of findings
+
+<!-- FOUNDATION, reference, ~1 min: show it when Core task 1 starts. The Week 12 scan looked for known bugs in packages; this one checks settings. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result: the offline scan
+
+Real output from the Core task 1 command (shortened, Trivy 0.77.0):
+
+```text
+ERROR [misconfig] Falling back to embedded checks
+Report Summary
+  Dockerfile.hardened   dockerfile   0
+  Dockerfile.insecure   dockerfile   4
+
+Dockerfile.insecure (dockerfile)
+Tests: 25 (SUCCESSES: 21, FAILURES: 4)
+Failures: 4 (MEDIUM: 1, HIGH: 1, CRITICAL: 2)
+
+DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile
+                with non-root user as argument
+```
+
+- The `ERROR` line is **normal** here: our command says `--skip-check-update` (do not download new rules), so Trivy uses the rules inside its image
+- The scan worked if you see both files in the summary
+
+<!-- EVIDENCE, ~1 min, no live demo. Run on 2026-12-23 with --network none. The worksheet calls the first line a warning; Trivy prints it as ERROR and then continues. Your line order can differ. Students find the other three findings in their own output. -->
 
 ---
 
@@ -164,11 +348,92 @@ trivy-blindspot
 
 ---
 
-## Same app, shipped twice
+<!-- _class: pic -->
 
-![The same app as two container images side by side, insecure vs hardened, six layers compared: mutable :latest tag vs a pinned digest, a baked-in secret vs runtime injection, root user vs distroless non-root, COPY-everything vs a minimal context, world-writable permissions vs read-only, and an unpinned pip install vs a discarded build stage. Below both, the same argument one layer up: the wildcard IAM policy vs the scoped one. The conclusion: Trivy flags only three of the seven defects shown here — the tag, the root user, and the secret. COPY .., chmod 777, the unpinned install, and the IAM JSON all need manual review; there is no rule for any of them.](img/container-hardening.svg)
+## Same app, shipped twice (1)
 
-<!-- Walk the container and IAM rows. Cite actual scanner output for detected rules; review COPY, chmod, unpinned install and IAM manually. Scanner coverage is an observation for this prepared lab image and checks, not a universal rule count. ~5 min. -->
+![Insecure and hardened image side by side, three rows that Trivy flags. Base image tag: python:latest, a tag that can move, against a pinned digest. Baked-in secret: an ENV secret that docker history prints, against no secret in any layer. Runtime user: no USER line, so it runs as root, against user 65532.](img/container-hardening-1.svg)
+
+<!-- These three rows have a Trivy rule. Cite the actual scanner output for the rule numbers. ~2 min. -->
+
+---
+
+<!-- _class: pic -->
+
+## Same app, shipped twice (2)
+
+![Insecure and hardened image side by side, the rows without a Trivy rule. Build context: COPY dot dot against copying only app.py. Folder permissions: chmod 777 against default permissions. Dependency install: unpinned pip install against a separate build stage. Trivy flags three rows; the other four, these three and the IAM policy, you find by reading.](img/container-hardening-2.svg)
+
+<!-- No Trivy rule for any of these: COPY, chmod, unpinned install and the IAM JSON need a person who reads the file. Scanner coverage is an observation for this prepared lab image and checks, not a universal rule count. ~3 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result: the same action in two containers
+
+| We tried this | `week13-insecure:lab` | `week13-hardened:lab` |
+|---|---|---|
+| Does the app answer? | `{"status":"healthy"}` | `{"status":"healthy"}` |
+| Which user is it? | `uid 0` (root) | `uid 65532` |
+| Write to `/app/app.py` | `app.py changed` | `Permission denied` |
+| Start a shell (`sh`) | the shell starts | `"sh": executable file not found` |
+| Size of the image | 1.66 GB | 137 MB |
+
+- The app does the **same job** in both
+- In the hardened one, an attacker who gets in can do much less
+
+<!-- EVIDENCE, ~1.5 min, no live demo. Both images built and tested on 2026-12-23 (Docker 29.9.3, arm64 Mac; the size on another computer can differ). The hardened image still has Python, so "less" is not "nothing". -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Python you need for the policy
+
+A policy is JSON. In Python you build it with a **dict** and a **list**. Example with a menu, not a policy:
+
+```python
+def build_menu(shop, drink):
+    return {
+        "Shop": shop,
+        "Items": [
+            {"Name": f"{shop}-{drink}", "Sizes": ["S", "L"]},
+        ],
+    }
+```
+
+`build_menu("cafe", "tea")` gives:
+
+```text
+{'Shop': 'cafe', 'Items': [{'Name': 'cafe-tea', 'Sizes': ['S', 'L']}]}
+```
+
+- `{ }` = names with values · `[ ]` = a list · `f"{shop}-{drink}"` puts variables into text
+- Use `return`, not `print`: the checker needs the value
+- Delete the line `raise NotImplementedError(...)`. It means "not written yet"
+
+<!-- FOUNDATION, reference, ~1 min: show it when Core task 3 starts. Real output, Python 3. Common mistakes: a missing f before the quotes, a missing comma between two statements, and writing the bucket name by hand instead of using the argument. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result: what the checker says
+
+| Policy that `build_policy()` returns | Last line of the checker |
+|---|---|
+| nothing written yet | `FAILED (errors=3)` |
+| `"Action": "*"` on `"Resource": "*"` | `FAILED (failures=2)` |
+| a finished least-privilege policy | `OK` |
+
+- **error** = the code stopped before it gave an answer
+- **failure** = the code ran, but the answer is wrong
+- The `*` policy does let the app read its files. The two failures are for what it **also** allows
+
+> Test what must work **and** what must be refused.
+
+<!-- EVIDENCE, ~1 min, no live demo. Three real runs of check_student.py on 2026-12-23. Do not show the finished policy. Students name and explain the allow and deny results themselves in Core task 4. -->
 
 ---
 
