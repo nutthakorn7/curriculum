@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="The vulnerable bank uses a hash of the signature as the transaction id, so the twin has a new id and is paid twice. A transaction id taken from the signed message is the same for the twin, so it would be refused.">
-  <title>A valid signature is not the same transaction</title>
+  <title>A valid signature does not mean a new transaction</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -42,5 +42,5 @@
   <text class="ts" x="745.0" y="125.0">the twin signs the same message</text>
   <text class="ts" x="745.0" y="155.0">⇒ the same id</text>
   <text class="ts" x="745.0" y="185.0">⇒ refused</text>
-  <text class="to" x="500" y="262">A valid signature does not mean the same transaction</text>
+  <text class="to" x="500" y="262">A valid signature does not mean a new transaction</text>
 </svg>
