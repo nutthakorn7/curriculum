@@ -1,17 +1,16 @@
 # Worksheet — {{ slot_label }}: VPC Networking
 
-This lesson is **Block 2** per `course-plan.md`'s block table. Section A = Block 2 **Conventional**;
-Section B = Block 2 **AIR-Sec** (reversed from Block 1). Complete only the part assigned to your
-section this block.
+**Your part:** room **C5R1** does **Part 2 (AIR-Sec)**. Room **C5R2** does **Part 1
+(Conventional)**. Do only the part for your room. (This is Block 2, so the parts are swapped from
+Local 01–05.)
 
 **Language:** you may answer in Thai or English. Keep AWS names (VPC, security group, network ACL,
 NAT gateway, CIDR) in English. Short, clear answers are enough: 2–4 sentences per question.
 
-**Weekly scope:** Week 13 is reserved for AWS Academy Module 4 and Lab 4.1. Bring forward
-your Week 03 VPC diagram and Week 13 notes, but do not submit Local 07 yet. In the Week 14
-workshop, complete only your assigned part; Part 2 runs the local Docker simulation on your
-own computer. Submit in the Week 14 Classroom Assignment by its due date. The earlier VPC
-diagram is a study aid, not a separate Local 07 deliverable.
+**When:** in Week 13 you do AWS Academy Module 4 and Lab 4.1. You start Local 07 in the Week 14
+class. Bring your Week 03 VPC diagram and your Week 13 notes: they help you answer, but you do
+not hand them in. Room C5R1 runs the Docker lab on your own computer. Submit in the Week 14
+Classroom assignment.
 
 ## Part 1 — Conventional arm (short answers)
 
@@ -80,6 +79,6 @@ Write your answers on the **Local07 Answer Sheet** that Classroom copies for you
 **Turn in** on Local 07 (no PDF needed). AIR-Sec-arm students fill in Part 2: the 2a lab evidence
 plus the 2b and 2c answers. Conventional-arm students fill in Part 1 only.
 
-- **Due:** before the start of the next week's class (the due date on the Classroom assignment).
+- **Due:** Monday 15 February 2027, 23:59 (the due date on the Classroom assignment).
 - **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.
