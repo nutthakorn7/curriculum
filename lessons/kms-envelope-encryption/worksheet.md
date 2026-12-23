@@ -1,16 +1,15 @@
 # Worksheet — {{ slot_label }}: S3 Server-Side Encryption with KMS
 
-This lesson is **Block 2** per `course-plan.md`'s block table. Section A = Block 2 **Conventional**;
-Section B = Block 2 **AIR-Sec** (reversed from Block 1). Complete only the part assigned to your
-section this block.
+**Your part:** room **C5R1** does **Part 2 (AIR-Sec)**. Room **C5R2** does **Part 1
+(Conventional)**. Do only the part for your room. (This is Block 2, so the parts are swapped from
+Local 01–05.)
 
 **Language:** you may answer in Thai or English. Keep AWS names (S3, KMS, SSE-KMS, data key,
 `GenerateDataKey`) in English. Short, clear answers are enough: 2–4 sentences per question.
 
-**Weekly scope:** Week 15 is for AWS Academy Module 5 and Lab 5.1. Keep your lab notes and
-preview Local 08, but do not answer or submit it yet. The Week 16 workshop teaches the
-envelope-encryption and key-state reasoning below. Complete only your assigned Part then,
-and submit in the Week 16 Classroom Assignment by its due date.
+**When:** in Week 15 you do AWS Academy Module 5 and Lab 5.1. Keep your lab notes and read this
+page, but do not answer yet. You start Local 08 in the Week 16 class, after we go through the ideas
+together. Submit in the Week 16 Classroom assignment.
 
 **Scenario assumption:** use per-object SSE-KMS without S3 Bucket Keys. S3 does not retain a
 plaintext data key between object requests. This keeps the key-state questions focused on the
@@ -92,6 +91,6 @@ Write your answers on the **Local08 Answer Sheet** that Classroom copies for you
 error and its correction from 2a, plus the 2b answer. The viva (2c) is a live spot-check during
 lab time or office hours, not a written answer. Conventional-arm students fill in Part 1 only.
 
-- **Due:** before the start of the next week's class (the due date on the Classroom assignment).
+- **Due:** Monday 1 March 2027, 23:59 (the due date on the Classroom assignment).
 - **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.
