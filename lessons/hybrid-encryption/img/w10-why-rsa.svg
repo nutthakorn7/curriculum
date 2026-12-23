@@ -49,6 +49,6 @@
   <text class="tm" x="500.0" y="183.0">locks the MESSAGES</text>
   <text class="tm" x="500.0" y="207.0">(any size)</text>
   <path class="ao" d="M330,110 H373"/>
-  <path class="ab" d="M627,190 H668"/>
+  <path class="ab" d="M668,190 H627"/>
   <text class="ts" x="500" y="282">RSA: 1 small job, once.  AES-GCM: all the heavy work.</text>
 </svg>

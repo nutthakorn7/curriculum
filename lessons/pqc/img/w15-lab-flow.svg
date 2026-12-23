@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="760" height="319" role="img" aria-label="Today the lab uses two servers, vulnerable on port 8100 where a second signature is allowed and fixed on port 8101 where it is refused with 403. Step A1 signs one message and checks that half the key is known. Step A2 signs the opposite message, recovers the key and forges the admin signature. Step A3 shows the fixed server refusing and how far the fix goes. Then do your form worth 40 marks: a student ID ending in an odd digit does AIR-Sec and an even digit does Conventional. Hand in Wk15 student ID PDF at learn.zcr.ai/submit by Sunday 14 February 23:59.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="760" height="319" role="img" aria-label="Today the lab uses two servers, vulnerable on port 8100 where a second signature is allowed and fixed on port 8101 where it is refused with 403. Step A1 signs one message and checks that half the key is known. Step A2 signs the opposite message, recovers the key and forges the admin signature. Step A3 shows the fixed server refusing and how far the fix goes. Then do your form worth 40 marks: a student ID ending in an odd digit does AIR-Sec and an even digit does Conventional. Hand in Wk15 student ID PDF at learn.zcr.ai/submit by Sunday 21 February 23:59.">
   <title>Today's lab flow</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -60,5 +60,5 @@
   <text class="tm" x="500" y="331">student ID ends odd: AIR-Sec   ·   ends even: Conventional</text>
   <rect class="bg" x="40" y="360" width="920" height="48" rx="10"/>
   <text class="tm" x="500" y="382">Wk15_&lt;StudentID&gt;.pdf  →  learn.zcr.ai/submit</text>
-  <text class="ts" x="500" y="401">by Sunday 14 Feb, 23:59</text>
+  <text class="ts" x="500" y="401">by Sunday 21 Feb, 23:59</text>
 </svg>
