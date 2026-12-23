@@ -3,6 +3,15 @@ marp: true
 theme: default
 paginate: true
 header: "Software Security 2 · 02005094 · Week 10"
+style: |
+  section.pic { padding: 58px 36px 12px; }
+  section.pic h2 { font-size: 30px; margin: 0 0 4px; }
+  section.pic img { height: 565px; width: auto; }
+  section.fit22 { font-size: 22px; }
+  section.fit22 td, section.fit22 th { padding: 5px 10px; }
+  section.fit20 { font-size: 20px; }
+  section.fit20 td, section.fit20 th { padding: 2px 10px; }
+  section.fit20 code { font-size: 0.85em; }
 ---
 
 <!-- Current KOSEN class: 150 minutes = quiz/review10 + brief15 + shared practical100 + debrief20 + capture5. Full deck is pre-class/reference; select only the short live explanation. Both versions: common60 plus Conventional40 OR AIR20/10/10. Viva verifies existing work, no extra score or automatic-zero gate. -->
@@ -58,6 +67,58 @@ Software Security 2 · Tuesday 12 January 2027, 09:05–11:50
 
 ---
 
+<!-- _class: pic -->
+
+## One API request has four parts
+
+![An API request has four parts. Method: GET reads and POST creates; sent too many times with no limit is API4. Path: /api/users/2/orders names the object; changing the id is API1 BOLA. Header: X-User-Id 1 is a lab stand-in that anyone can type, not a login. Body: JSON data, where an extra is_admin field is API3 mass assignment. The client writes all four parts, so the server must check every request.](img/api-request-parts.svg)
+
+<!-- FOUNDATION, in-class core, ~3 min. New for the KOSEN class: students have clicked web pages for six weeks, but have not looked at a raw API request. Read left to right, one row at a time. The right column is the whole week in one picture: path -> BOLA, body -> mass assignment, repeated method -> no rate limit. The header row is the honest warning: X-User-Id is only a lab stand-in for a login. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Read a `curl` command
+
+```bash
+curl -i -H "X-User-Id: 1" http://localhost:8081/api/users/3/orders
+```
+
+| Piece | Means | Part of the request |
+|---|---|---|
+| `-i` | show the status line and headers too | (only changes what you see) |
+| `-H "X-User-Id: 1"` | add this header: "I am user 1, alice" | header |
+| `:8080` or `:8081` | 8080 = vulnerable API, 8081 = fixed API | which server |
+| `/api/users/3/orders` | the orders of user **3**, carol | path |
+| `-X POST` | use POST instead of GET | method |
+| `-d '{"username":"x"}'` | send this JSON | body |
+
+> Read it aloud: "I am **alice**, and I ask for **carol's** orders." Should the server say yes?
+
+<!-- FOUNDATION, reference, ~2 min if used in class. Every curl command in worksheet Tasks 0-3 uses only these pieces. Ask students to read one command aloud before they run it. No -X and no -d means GET. The answer to the last question is no: 403 on port 8081. Port 8080 returns the orders, because it never checks. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Read the status code
+
+| Code | The server says | Where you see it today |
+|---|---|---|
+| `200` | here is the data | your own orders · **also the leak on 8080** |
+| `201` | created | a new user |
+| `401` | I do not know who you are | no `X-User-Id` on 8081 · a wrong password |
+| `403` | I know you, but this is not yours | alice asks for carol's orders on 8081 |
+| `429` | too many requests, wait | the 6th login attempt on 8081 |
+
+- **401 or 403?** 401 = *who are you?* · 403 = *not allowed*
+- `200` is **not** proof that everything is fine: a successful attack also returns `200`
+
+<!-- FOUNDATION, reference, ~2 min. Builds on W6 authn vs authz: 401 is the authn failure, 403 the authz failure. The last bullet is the one to say aloud: the BOLA leak on port 8080 is a clean 200, so nothing looks wrong in a log that only counts errors. -->
+
+---
+
 ## BOLA (API1) — the #1 API risk
 
 ```text
@@ -86,6 +147,44 @@ bola-view
 
 ---
 
+<!-- _class: fit22 -->
+
+## Result — change one id (8080)
+
+**Vulnerable API.** No login, no header. Only the id is different:
+
+```text
+$ curl http://localhost:8080/api/users/1/orders
+[{"item":"Keyboard","order_id":"A-1","total":30}]        <- alice's orders
+$ curl http://localhost:8080/api/users/2/orders
+[{"item":"Mouse","order_id":"B-1","total":15}]           <- bob's orders
+```
+
+- The path is the only difference between the two requests
+- Both answers are `200`, so nothing looks wrong in the log
+
+<!-- EVIDENCE, in-class core, ~1.5 min. Replaces a live demo: real responses from this week's vulnerable_api.py, run locally on 2026-12-23 (Flask 3.1.3). The arrows on the right are annotations, not output. Ask: what did the attacker need to know? Only that ids are numbers. Students do this in Task 1 with carol's orders. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result — the fixed server asks (8081)
+
+The server now asks two questions: **who are you?** and **is this yours?**
+
+| Request on 8081 | Status | Body |
+|---|---|---|
+| no header, user 3's orders | `401` | `{"error":"authentication required"}` |
+| `X-User-Id: 1`, user 3's orders | `403` | `{"error":"forbidden"}` |
+| `X-User-Id: 1`, user 1's orders | `200` | alice's own orders |
+
+- The good request still works. A fix that blocks everyone is not a fix
+
+<!-- EVIDENCE, in-class core, ~1.5 min. Real responses from solution_api.py, run locally on 2026-12-23; other response headers are left out. "Who are you?" fails with 401, "is this yours?" fails with 403, and the owner still gets 200. Students reproduce this ladder in Task 1. -->
+
+---
+
 ## Mass assignment (API3)
 
 ```json
@@ -100,6 +199,46 @@ mass-assign
 ```
 
 <!-- Walk it: the server takes the whole JSON body and binds it to the model, including fields the UI never exposes (is_admin, balance). The sim runs both create_user() implementations for real — edit the body, flip the toggle, watch which fields survive. This is today's local target's mass-assignment bug. Fix = allow-list the bindable fields (ALLOWED_CREATE_FIELDS in solution_api.py). ~5 min. -->
+
+---
+
+<!-- _class: fit20 -->
+
+## Result — two extra fields (8080)
+
+**1. A normal sign-up on 8080.** The client sends two fields:
+
+```text
+{"id":4,"password":"x","username":"mallory"}
+```
+
+**2. The same sign-up with two extra fields.** The client adds `"is_admin":true, "balance":1000000`:
+
+```text
+{"balance":1000000,"flag":"FLAG{...}","id":5,"is_admin":true,"password":"x","username":"mallory"}
+```
+
+- Mallory is now an admin with a balance of 1,000,000, from the sign-up request alone
+
+<!-- EVIDENCE, in-class core, ~1.5 min. Replaces a live demo: real responses from POST /api/users, run locally on 2026-12-23; the flag value is hidden here on purpose, because students collect it in Task 2. Before the next slide ask: "what should the fixed server do with is_admin?" -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result — the same request, fixed (8081)
+
+The client sends the same two extra fields. The server ignores them and sets its own values:
+
+```text
+{"balance":0,"id":4,"is_admin":false,"password":"x","username":"mallory"}
+```
+
+- The answer is still `201 Created`: the fixed server does not refuse, it **ignores**
+- The fix is an allow-list: copy only `username` and `password`, and let the server set the rest
+- Look again: both servers send the password back. That is a **different** problem (return only needed fields), and this fix does not solve it
+
+<!-- EVIDENCE, in-class core, ~1.5 min. Real response from solution_api.py, run locally on 2026-12-23. Many students expect an error here. Refusing and ignoring are both valid designs; this server silently ignores. The password echo is real behaviour of both lab apps and a good spot-the-bug question. -->
 
 ---
 
@@ -131,6 +270,33 @@ rate-limit
 ```
 
 <!-- The interactive companion to API4. Re-implements solution_api.py's rate_limited() exactly: it prunes to a 60s window, then the 6th attempt is 429 — and because the >= check returns BEFORE appending, a rejected 429 is NOT counted, so holding the button down never extends the lockout (students always assume it does). Two beats to land: (1) the limiter runs before the credential check, so a legit user with the RIGHT password is locked out too — that's the availability/DoS face, and the reason per-IP limits behind shared NAT are a real-world headache; (2) the vulnerable server has no limiter, so it's 401 forever — unlimited brute force. This is Task 3 (401×5 then 429×2). The clock control makes the sliding window visible: advance past a timestamp and a slot frees. ~4 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result — guess until it opens
+
+**Vulnerable API (8080).** Four guesses for alice, no limit:
+
+```text
+wrong1    401  {"ok":false}
+wrong2    401  {"ok":false}
+wrong3    401  {"ok":false}
+alice123  200  {"is_admin":false,"ok":true,"user_id":1}
+```
+
+**Fixed API (8081).** Seven wrong guesses in a row:
+
+```text
+401  401  401  401  401  429  429
+```
+
+- After five attempts the server stops checking passwords for 60 seconds
+- Even the **right** password now gets `429 {"error":"too many requests"}`
+- So a limit protects the account, but it can also lock out the real user
+
+<!-- EVIDENCE, in-class core, ~2 min. Replaces a live demo: real results, run locally on 2026-12-23, laid out in columns (the lab command prints the body or the code, not both). The right-password case was tested straight after the seven guesses. The limit is per IP address and in memory, so it is a teaching control, not a complete one. Students reproduce this in Task 3. -->
 
 ---
 
@@ -217,6 +383,32 @@ Prebuild the image before class with `docker compose build`; run `docker compose
 > **Bonus (optional, ~20 min): crAPI** — OWASP's own intentionally-vulnerable API, real GUID-based BOLA, capture-only, no fix step, no separate grade
 
 <!-- The shared practical is 60 points. All students author the bounded authorization/binding change and explain controls. crAPI remains optional with zero required grading weight. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## What "done" looks like — Task 5
+
+You write **two** functions in `student_task.py`. The checker runs five tests.
+
+| Test | Before | After |
+|---|---|---|
+| no identity gets 401 | ok | ok |
+| own orders 200, other user's orders 403 | fails | ok |
+| an admin may read any orders | fails | ok |
+| `is_admin`, `balance` and `id` cannot be set | error | ok |
+| a missing password gets 400 | fails | ok |
+
+```text
+Before:  Ran 5 tests   FAILED (failures=3, errors=1)
+After:   Ran 5 tests   OK
+```
+
+- The checker also sends **allowed** requests (own orders, admin): a fix that blocks everybody fails too
+- `FAILED` before you start is correct. Keep that screenshot as evidence
+
+<!-- EVIDENCE, in-class core, ~1 min, just before students start Task 5. Real results of check_student.py, run locally on 2026-12-23: the unedited file, then a private solved copy. The two answer lines are deliberately not shown, because writing them is the graded work. The allowed requests are own orders (200) and the admin read (200). -->
 
 ---
 
