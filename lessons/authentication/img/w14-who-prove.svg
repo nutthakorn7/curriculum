@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 285" width="760" height="217" role="img" aria-label="First question, who are you: the username alice. Second question, can you prove it: with something you know such as a password, something you have such as a phone, or something you are such as a fingerprint.">
+  <title>A login asks two questions</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .ad { stroke: #E35205; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; marker-end: url(#aro) }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a  { stroke: #c9ced3 } .ao, .ad { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">A login asks two questions</text>
+  <rect class="bg" x="15" y="55" width="300" height="85" rx="12"/>
+  <text class="t" x="165" y="91.5">1 Who are you?</text>
+  <text class="ts" x="165" y="116.5">alice</text>
+  <rect class="b" x="395" y="55" width="300" height="85" rx="12"/>
+  <text class="tb" x="545" y="91.5">2 Can you prove it?</text>
+  <text class="ts" x="545" y="116.5">this step is authentication</text>
+  <rect class="bgr" x="775" y="55" width="210" height="85" rx="12"/>
+  <text class="tg" x="880" y="103.5">Logged in</text>
+  <path class="a" d="M318,98 L391,98"/>
+  <path class="a" d="M698,98 L771,98"/>
+  <rect class="bo" x="15" y="190" width="290" height="80" rx="12"/>
+  <text class="to" x="160" y="224">Something you know</text>
+  <text class="ts" x="160" y="249">a password, a PIN</text>
+  <rect class="bo" x="355" y="190" width="290" height="80" rx="12"/>
+  <text class="to" x="500" y="224">Something you have</text>
+  <text class="ts" x="500" y="249">a phone, a security key</text>
+  <rect class="bo" x="695" y="190" width="290" height="80" rx="12"/>
+  <text class="to" x="840" y="224">Something you are</text>
+  <text class="ts" x="840" y="249">a fingerprint, a face</text>
+  <path class="ao" d="M250,186 L440,144"/>
+  <path class="ao" d="M545,186 L545,144"/>
+  <path class="ao" d="M750,186 L650,144"/>
+</svg>

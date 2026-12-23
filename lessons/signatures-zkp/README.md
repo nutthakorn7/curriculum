@@ -6,7 +6,7 @@
 
 ## 100-minute class and assigned worksheet version
 
-**In class:** 10 min retrieval quiz + 10 min brief + 70 min lab + 10 min evidence = 100 min.
+**In class:** 10 min retrieval quiz + 20 min basics and brief + 60 min lab + 10 min evidence = 100 min.
 
 **Common part — every student (60 points):** three guided tasks with `bank.py`: A1 get a signature and see its twin, A2 pay with the original, replay it (`409`), pay with the twin (the bank pays twice and shows the flag), A3 the fixed bank rejects the twin (`403`), then find the `is_low_s` line and explain what low-S does and does not fix.
 

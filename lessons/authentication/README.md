@@ -9,7 +9,7 @@ CWE-319 describes that unencrypted transport, not a server receiving plaintext a
 
 ## 100-minute class and assigned worksheet version
 
-**In class:** 10 min Week 13 retrieval quiz/review + 10 min brief explanation + 60 min practice/analysis + 15 min debrief + 5 min evidence capture = 100 min. The scored Week 14 quiz opens in Week 15, after this lesson.
+**In class:** 10 min Week 13 retrieval quiz/review + 20 min basics and brief explanation + 50 min practice/analysis + 15 min debrief + 5 min evidence capture = 100 min. The scored Week 14 quiz opens in Week 15, after this lesson.
 
 **Shared core — every student:** Run password-submission and challenge-response scenarios; capture successful login and the log differences; explain replay protection, verifier theft and the limits of this simplified protocol.
 

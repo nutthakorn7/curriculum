@@ -6,7 +6,7 @@
 
 ## 100-minute class and assigned worksheet version
 
-**In class:** 10 min retrieval quiz + 10 min brief + 60 min lab + 15 min debrief + 5 min evidence = 100 min.
+**In class:** 10 min retrieval quiz + 20 min basics and brief + 50 min lab + 15 min debrief + 5 min evidence = 100 min.
 
 **Common part — every student (60 points):** three guided tasks: A1 Alice does not check the certificate and Eve reads the secret, A2 Alice checks and Eve gets nothing, A3 the student fixes `build_client_context()` in `alice_student.py` (3 lines) and tests it against the impostor (rejected) and the real Bob (accepted).
 
@@ -17,7 +17,7 @@
 ## ✅ This week — what to do
 1. **Before class** — Docker Desktop working, the lab ZIP downloaded or the fork cloned, and the image built (worksheet "ก่อนเริ่ม", `docker compose -f docker-compose.vulnerable.yml build`).
 2. **In class** — follow **Worksheet 12** step by step. Slides: `slides/week12.md`.
-3. **Assigned version** — Conventional answers four questions; AIR-Sec audits an AI-written `verify=False` client, and writes the EiPE and the Prompt Problem.
+3. **Assigned version** — Conventional answers four questions; AIR-Sec audits an AI-written HTTPS client, and writes the EiPE and the Prompt Problem.
 4. **Submit** — one PDF `Wk12_<StudentID>.pdf` at `learn.zcr.ai/submit` plus the GitHub commit link.
 
 ## Objectives
@@ -103,7 +103,7 @@ The common 60 points plus the assigned 40, as in the worksheet rubric, and the G
 - RFC 9525 (supersedes RFC 6125), *Service Identity in TLS* —
   hostname verification and SubjectAltName (why `SAN=DNS:bob` matters).
 - OWASP, *Transport Layer Security Cheat Sheet* and *Testing for Weak Transport Layer Security* —
-  the `verify=False` / disabled-validation anti-pattern.
+  what a TLS client must check, and common mistakes.
 - Python docs, `ssl` module — `create_default_context`, `check_hostname`, `CERT_NONE` vs.
   `CERT_REQUIRED` (the exact knobs `alice.py` toggles).
 - Trevor Perrin (ed.), *The Noise Protocol Framework* (noiseprotocol.org) — background for Q6

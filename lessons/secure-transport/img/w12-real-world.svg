@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="760" height="236" role="img" aria-label="The quick fix that gets copied everywhere turns checking off: verify=False in Python requests, CERT_NONE in Python ssl, InsecureSkipVerify in Go. Then every certificate is accepted. The right fix for an internal CA is to tell the client to trust that CA, so only certificates signed by it are accepted and the name is still checked.">
-  <title>Do not turn checking off</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="Three checks and the real error message when each one fails. Is the name right: certificate is not valid for bob. Is it still valid: certificate has expired. Did a CA we trust sign it: self-signed certificate. After any one of them the client stops and sends nothing.">
+  <title>Three checks, three real error messages</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,18 +31,29 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Silencing the SSL error vs fixing it</text>
-  <rect class="br" x="25" y="55" width="445" height="200" rx="12"/>
-  <text class="tr" x="247" y="88">"Just make it work"</text>
-  <text class="tm" x="247" y="128">verify=False   (Python requests)</text>
-  <text class="tm" x="247" y="158">CERT_NONE   (Python ssl)</text>
-  <text class="tm" x="247" y="188">InsecureSkipVerify   (Go)</text>
-  <text class="tr" x="247" y="235">every certificate accepted</text>
-  <rect class="bgr" x="530" y="55" width="445" height="200" rx="12"/>
-  <text class="tg" x="752" y="88">Trust the internal CA</text>
-  <text class="tm" x="752" y="128">ctx = create_default_context(</text>
-  <text class="tm" x="752" y="158">    cafile="internal-ca.crt")</text>
-  <text class="tm" x="752" y="188">chain + name still checked</text>
-  <text class="tg" x="752" y="235">only that CA's certificates accepted</text>
-  <text class="ts" x="500" y="290">"It's HTTPS" is true and irrelevant if nobody checked who is on the other end</text>
+  <text class="t" x="500" y="28">Three checks, three real error messages</text>
+  <rect class="b" x="15" y="50" width="290" height="62" rx="12"/>
+  <text class="tb" x="160" y="87">Is the name right?</text>
+  <rect class="br" x="400" y="50" width="300" height="62" rx="12"/>
+  <text class="tm" x="550" y="87">not valid for &#x27;bob&#x27;</text>
+  <path class="a" d="M308,81 L396,81"/>
+  <text class="ts" x="352" y="72">no</text>
+  <path class="a" d="M703,81 L796,81"/>
+  <rect class="b" x="15" y="130" width="290" height="62" rx="12"/>
+  <text class="tb" x="160" y="167">Is it still valid?</text>
+  <rect class="br" x="400" y="130" width="300" height="62" rx="12"/>
+  <text class="tm" x="550" y="167">certificate has expired</text>
+  <path class="a" d="M308,161 L396,161"/>
+  <text class="ts" x="352" y="152">no</text>
+  <path class="a" d="M703,161 L796,161"/>
+  <rect class="b" x="15" y="210" width="290" height="62" rx="12"/>
+  <text class="tb" x="160" y="247">Did a CA we trust sign it?</text>
+  <rect class="br" x="400" y="210" width="300" height="62" rx="12"/>
+  <text class="tm" x="550" y="247">self-signed certificate</text>
+  <path class="a" d="M308,241 L396,241"/>
+  <text class="ts" x="352" y="232">no</text>
+  <path class="a" d="M703,241 L796,241"/>
+  <rect class="bo" x="800" y="50" width="185" height="222" rx="12"/>
+  <text class="to" x="892.5" y="155">Stop</text>
+  <text class="ts" x="892.5" y="180">send nothing</text>
 </svg>
