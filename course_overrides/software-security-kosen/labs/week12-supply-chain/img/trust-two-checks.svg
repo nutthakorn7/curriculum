@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 462" role="img" aria-label="A download brings a file, a signature and a public key. Check 1 compares the key with your trust pin. Check 2 checks the signature.">
+<title>Two checks before you trust a signed file</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="462" fill="#ffffff"/>
+<text class="smb" x="10" y="30" text-anchor="start">WHAT ARRIVES IN THE DOWNLOAD</text>
+<rect class="box" x="10" y="44" width="270" height="58" rx="9"/>
+<text class="txb" x="26" y="69" text-anchor="start">The file</text>
+<text class="sm" x="26" y="90" text-anchor="start">the program you want</text>
+<rect class="box" x="10" y="112" width="270" height="58" rx="9"/>
+<text class="txb" x="26" y="137" text-anchor="start">The signature</text>
+<text class="sm" x="26" y="158" text-anchor="start">made with the signer's secret key</text>
+<rect class="box" x="10" y="180" width="270" height="58" rx="9"/>
+<text class="txb" x="26" y="205" text-anchor="start">The public key</text>
+<text class="sm" x="26" y="226" text-anchor="start">used to check the signature</text>
+<text class="smb" x="268" y="69" text-anchor="end">check 2</text>
+<text class="smb" x="268" y="137" text-anchor="end">check 2</text>
+<text class="smb" x="268" y="205" text-anchor="end">checks 1 and 2</text>
+<text class="smb" x="10" y="282" text-anchor="start">WHAT YOU ALREADY HAVE</text>
+<rect class="boxb" x="10" y="296" width="270" height="76" rx="9"/>
+<text class="bl" x="26" y="323" text-anchor="start">The trust pin</text>
+<text class="smb" x="268" y="323" text-anchor="end">check 1</text>
+<text class="sm" x="26" y="344" text-anchor="start">fingerprint of the right key,</text>
+<text class="sm" x="26" y="362" text-anchor="start">from another route</text>
+<rect class="boxb" x="370" y="44" width="330" height="112" rx="9"/>
+<text class="smb" x="386" y="70" text-anchor="start">CHECK 1</text>
+<text class="ttl" x="386" y="98" text-anchor="start">Is this the right key?</text>
+<text class="sm" x="386" y="122" text-anchor="start">fingerprint of the public key</text>
+<text class="sm" x="386" y="141" text-anchor="start">is the same as the trust pin</text>
+<rect class="boxb" x="370" y="216" width="330" height="112" rx="9"/>
+<text class="smb" x="386" y="242" text-anchor="start">CHECK 2</text>
+<text class="ttl" x="386" y="270" text-anchor="start">Did it sign this file?</text>
+<text class="sm" x="386" y="294" text-anchor="start">the signature matches the file</text>
+<text class="sm" x="386" y="313" text-anchor="start">and the public key</text>
+<path class="arrb" d="M535,158 L535,212"/>
+<text class="bl" x="547" y="191" text-anchor="start">yes</text>
+<path class="arro" d="M703,100 L787,100"/>
+<text class="or" x="733" y="90" text-anchor="start">no</text>
+<path class="arro" d="M703,272 L787,272"/>
+<text class="or" x="733" y="262" text-anchor="start">no</text>
+<rect class="boxo" x="790" y="66" width="200" height="68" rx="9"/>
+<text class="or" x="890" y="95" text-anchor="middle">Reject</text>
+<text class="sm" x="890" y="117" text-anchor="middle">unknown signer</text>
+<rect class="boxo" x="790" y="238" width="200" height="68" rx="9"/>
+<text class="or" x="890" y="267" text-anchor="middle">Reject</text>
+<text class="sm" x="890" y="289" text-anchor="middle">changed or wrong file</text>
+<path class="arrb" d="M535,330 L535,352"/>
+<text class="bl" x="547" y="346" text-anchor="start">yes</text>
+<rect class="boxb" x="370" y="355" width="330" height="36" rx="9"/>
+<text class="bl" x="535" y="379" text-anchor="middle">Accept the file</text>
+<path class="arr" d="M283,209 L325,209 L325,112 L366,112"/>
+<path class="arr" d="M283,334 L340,334 L340,132 L366,132"/>
+<rect class="boxg" x="10" y="404" width="980" height="50" rx="9"/>
+<text class="txb" x="28" y="435" text-anchor="start">Why another route?</text>
+<text class="tx" x="180" y="435" text-anchor="start">If the pin comes with the download, an attacker can change the key and the pin together.</text>
+</svg>

@@ -3,6 +3,12 @@ marp: true
 theme: default
 paginate: true
 header: "Software Security 2 · 02005094 · Week 12"
+style: |
+  section.pic { padding: 58px 36px 12px; }
+  section.pic h2 { font-size: 30px; margin: 0 0 4px; }
+  section.pic img { height: 565px; width: auto; }
+  section.fit22 { font-size: 22px; }
+  section.fit22 td, section.fit22 th { padding: 5px 10px; }
 ---
 
 <!-- Current KOSEN class: 150 minutes = quiz/review10 + brief15 + shared practical100 + debrief20 + capture5. Full deck is pre-class/reference; select only the short live explanation. Both versions: common60 plus Conventional40 OR AIR20/10/10. Viva verifies existing work, no extra score or automatic-zero gate. -->
@@ -25,6 +31,36 @@ Software Security 2 · Tuesday 26 January 2027, 09:05–11:50
 - 🎮 Game: **Dependency Confusion Heist**
 
 <!-- Roadmap, 1 min. Three verbs to remember all week: KNOW your ingredients (SBOM), PROVE your build (SLSA), SIGN your artifacts (Cosign). -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Start here: what is a package?
+
+A **package** is code that somebody else wrote and shares, so you do not have to write it again.
+
+| Word | In plain words | Example |
+|---|---|---|
+| **Package** | a box of ready-made code | `Flask`, for making web apps |
+| **Index** | the shop where `pip` finds packages | PyPI |
+| **requirements.txt** | your shopping list | `Flask==1.1.4` |
+| **Direct dependency** | a package **you** asked for | `Flask` |
+| **Transitive dependency** | a package that **your package** asked for | `Jinja2`, needed by Flask |
+
+> When your program uses a package, a stranger's code runs with **your** permissions.
+
+<!-- FOUNDATION, in-class core, ~1.5 min. Ask: which packages did you install this term? Then: who wrote them? Students know "import" from Python; the new idea is that every import is a trust decision. -->
+
+---
+
+<!-- _class: pic -->
+
+## What happens when you type pip install
+
+![The normal path of pip install in four steps: you ask for Flask 1.1.4; pip looks in the index; pip chooses the newest version that your rule allows; pip downloads and installs it, and a source package can run its own script at this step. If the package needs other packages, steps 2 to 4 run again. Asking for Flask brings six packages: Flask, which you asked for; Werkzeug, Jinja2, itsdangerous and click, which Flask asked for; and MarkupSafe, which Jinja2 asked for.](img/pip-install-flow.svg)
+
+<!-- FOUNDATION, in-class core, ~2.5 min. This is the normal path, with no attacker. Real result of "pip install Flask==1.1.4" in python:3.9-slim, run on 2026-12-23. The newest MarkupSafe that Jinja2 allows is 3.0.4, but with it "import flask" stops with an ImportError; with MarkupSafe 2.0.1 it works. That is why requirements.txt pins 2.0.1. A source package (sdist) can run a build script while it installs; a wheel is normally only unpacked. Every attack this week changes one of these four steps. -->
 
 ---
 
@@ -62,6 +98,30 @@ Software Security 2 · Tuesday 26 January 2027, 09:05–11:50
 
 ---
 
+<!-- _class: fit22 -->
+
+## How pip chooses a version
+
+A version has three numbers. Compare them one by one, **as numbers**: `2.10.0` is newer than `2.9.0`, because 10 is more than 9.
+
+| Your rule | What pip may choose |
+|---|---|
+| `demo==2.9.0` | only 2.9.0 |
+| `demo>=2.9.0` | 2.9.0 or newer: it takes the **newest** it finds |
+| `demo` | any version: it takes the **newest** it finds |
+
+| Index | Who can publish there |
+|---|---|
+| **Public** (PyPI) | anyone in the world |
+| **Private** (a company server) | only that company |
+
+- `--index-url` = look in **one** index
+- `--extra-index-url` = look in **both** and put the two lists together ("merged")
+
+<!-- FOUNDATION, in-class core, ~2 min. Write 2.10.0 and 2.9.0 on the board and ask which is newer; many say 2.9.0. "demo" is a made-up name. Pip also skips pre-releases and versions that do not fit your Python; leave that out in class. Stop before the attack: the next slides use this rule. -->
+
+---
+
 ## Attack vectors
 
 - **Typosquatting** — `reqeusts` vs `requests`; the malicious package's `setup.py` runs **at install time**, before any of your code runs — you don't have to import it to be owned
@@ -93,6 +153,34 @@ resolver-confusion
 
 ---
 
+<!-- _class: fit22 -->
+
+## When a known bug gets a number
+
+Somebody finds a bug → it gets a public **ID** → the authors release a **fixed version**. An SCA tool compares your list with the public list. It does not read your code.
+
+One finding from the supplied scan (`sca-core.snapshot.json`), shortened:
+
+```json
+"name": "flask",  "version": "1.1.4",
+"id": "PYSEC-2023-62",
+"aliases": ["GHSA-m2qf-hxjv-5gpq", "CVE-2023-30861"],
+"fix_versions": ["2.2.5", "2.3.2"]
+```
+
+| Field | In plain words |
+|---|---|
+| `id` | the bug's number in the Python list |
+| `aliases` | the **same** bug in other lists, for example its CVE |
+| `fix_versions` | the versions where this bug is fixed |
+
+- The same `id` can appear twice in the file. It is still **one** bug
+- This file gives no severity (the Trivy picture on the next slide does). Leave it out of your table
+
+<!-- FOUNDATION, reference, ~1.5 min: show it when Core task 1 starts. Values copied from the supplied snapshot. The file has 57 entries but 31 different IDs, because some IDs are listed twice. -->
+
+---
+
 ## SCA — find vulnerable deps
 
 ```bash
@@ -106,6 +194,30 @@ pip-audit                                                          # vs PyPI adv
 ![Software Composition Analysis turns requirements.txt into a remediation worklist: the pinned-but-outdated deps (Flask 1.1.4, Werkzeug 1.0.1, urllib3 1.26.4, requests 2.25.1) feed two scanners — trivy fs (matches versions to the CVE database) and pip-audit (checks PyPI advisories) — neither of which reads your code, both read your dependency list. The output is one row per vulnerable package with the version that fixes it: Flask → 2.3.2 (CVE-2023-30861, HIGH), Werkzeug → 3.0.3 (CVE-2024-34069, HIGH), urllib3 → 1.26.17 (CVE-2023-43804, HIGH). The contrast: SAST reads the code you wrote and finds your bugs; SCA reads the versions you depend on and finds other people's known, already-patched bugs, so the fix is a version bump, not a code change.](img/sca-worklist.svg)
 
 <!-- Hands-on tooling (ties to W2 SCA). This lab is pure Python — no npm project — so it's trivy fs + pip-audit, not npm audit/dependency-check. Run trivy live on the project — it lists CVEs + the fixed version. The diagram's one job: SCA ≠ SAST. SAST = your code, your bugs; SCA = your versions, other people's known bugs, fix = bump the pin. Don't read the worklist rows aloud — they'll run it live; point at the "→ FIXED IN" column and say "that's the whole remediation, a version number." ~4 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## An SBOM is a list of ingredients
+
+Food has a label with its ingredients. An **SBOM** is that label for software. One entry looks like this:
+
+```json
+{
+  "type": "library",
+  "name": "click",
+  "version": "7.1.2",
+  "purl": "pkg:pypi/click@7.1.2"
+}
+```
+
+- `purl` = package URL: the type (`pypi`), the name and the version in one line
+- When a new bug is in the news, you search the list: "do we use it, and which version?"
+
+> A label tells you what is inside. It does not tell you that the food is safe.
+
+<!-- FOUNDATION, reference, ~1 min: show it when Core task 3 starts. This is the real entry for click from sbom-core.cdx.json, without the bom-ref line. Students find a different entry themselves. -->
 
 ---
 
@@ -124,6 +236,37 @@ pip-audit                                                          # vs PyPI adv
 ![Two integrity controls side by side. Left, an SBOM (CycloneDX / SPDX): the build's itemized ingredient list — every component and version — so when the next Log4Shell drops you search it and answer "are we affected?" in seconds, not weeks. Right, SLSA: a ladder of build-provenance levels from L0 to L3 — L0 no guarantees, L1 provenance exists but is forgeable, L2 hosted build and signed (tamper-evident), L3 hardened builds whose provenance cannot be forged. SBOM knows what is in it; SLSA proves how it was built. Both map to OWASP A08:2025 Software or Data Integrity Failures.](img/sbom-slsa-integrity.svg)
 
 <!-- SBOM = food label (know the ingredients, fast incident response); SLSA = the provenance ladder L0-L3 (prove how it was built). Two different questions, both integrity. Note the L0-L3 numbering replaces the deprecated 1-4. ~2 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## A hash is a fingerprint of a file
+
+SHA-256 reads all the bytes and gives 64 characters (`0`-`9` and `a`-`f`). Change one digit of the text and the result is completely different:
+
+| Text | SHA-256 |
+|---|---|
+| `pay 100 baht` | `b89d3362ee47a592a03343e36b47156cf0d7b2391bb443ed7523d6556512bfc5` |
+| `pay 900 baht` | `2edecb34bf830517cb4cd8eaddabf5f38997ea5dc5769cbdd17340e3f82a3f65` |
+
+- The same bytes give the same hash on every computer
+- Compare the **whole** value, not only the first few characters
+- Anyone can calculate a hash, so a hash alone does not tell you **who** made the file
+
+> Who made it? That is the job of a **signature**, on the next slide.
+
+<!-- FOUNDATION, in-class core, ~1 min. Real values: printf 'pay 100 baht' | shasum -a 256. How hashing works inside belongs to the cryptography course; here we only use it. -->
+
+---
+
+<!-- _class: pic -->
+
+## Two checks before you trust a signed file
+
+![A download brings three things: the file, the signature and the public key. You already have a trust pin, the fingerprint of the right key, which came by another route. Check 1: is this the right key? The fingerprint of the public key must be the same as the trust pin; if not, reject, unknown signer. Check 2: did it sign this file? The signature must match the file and the public key; if not, reject, changed or wrong file. If both answers are yes, accept the file. If the pin comes with the download, an attacker can change the key and the pin together.](img/trust-two-checks.svg)
+
+<!-- FOUNDATION, in-class core, ~2.5 min. Compare with an ID card: check 1 asks "is this card from an office I trust?", check 2 asks "does the photo match this person?". In this lab the pin is written in manifest.json to keep the packet small; in real work it must reach you by another route. -->
 
 ---
 
@@ -196,7 +339,7 @@ cosign-verify
 - Verify signatures before deploy (admission policy)
 - Generate + store SBOMs per release
 - 2FA/MFA on dev/CI/cloud accounts; least privilege
-- Automate SCA in CI (next week)
+- Automate SCA in CI (Week 15)
 
 <!-- The payoff checklist, now with the exact flags Task 4 grades. --require-hashes and single-index-url are what actually stops dependency confusion — "pin + scope" alone is too vague to reconstruct on the exam. Verify-before-deploy kills tampered artifacts; MFA on maintainer/CI accounts kills the xz/CircleCI vector. "Automate in CI" sets up W15. ~4 min. -->
 
@@ -210,6 +353,50 @@ cosign-verify
 
 ---
 
+<!-- _class: fit22 -->
+
+## Read the Python you need
+
+This part of `student_task.py` is already written. Your part is `trusted_key()`.
+
+```python
+def verify_artifact(artifact, signature, public_key, expected_sha256):
+    if not trusted_key(public_key, expected_sha256):
+        return False
+    result = subprocess.run(["openssl", "dgst", "-sha256", "-verify", ...])
+    return result.returncode == 0
+```
+
+| Code | In plain words |
+|---|---|
+| `trusted_key(...)` | check 1: your function gives back `True` or `False` |
+| `public_key` | where the key **file** is, not the key itself |
+| `expected_sha256` | the trust pin: 64 characters, lowercase. In this lab it is in `manifest.json` |
+| `subprocess.run([...])` | check 2: start another program, here `openssl` |
+| `returncode == 0` | that program finished with "OK" |
+
+<!-- FOUNDATION, reference, ~2 min: show it when Core task 4 starts. The openssl line is shortened. Do not show how to write trusted_key(): that is the graded work. The worksheet already says what it must compare. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Ready for the lab? Check yourself
+
+Answer these with a partner before you start:
+
+1. You install one package and get six. Where do the other five come from?
+2. Which version is newer: `2.9.0` or `2.10.0`?
+3. In a scan result, what does `fix_versions` tell you?
+4. Two files have the same SHA-256. What do you know about them?
+5. In `verify_artifact()`, which check comes first: the key or the signature?
+
+> Not sure about one? Go back to that slide first. The lab uses all five ideas.
+
+<!-- FOUNDATION, in-class core, ~1.5 min. Answers: 1 the package asked for them (transitive); 2 2.10.0; 3 the versions where the bug is fixed; 4 they have the same content; 5 the key. -->
+
+---
+
 ## 📦 Game — Dependency Confusion Heist
 
 1. **Attack:** no live registry in this lab — use the resolver simulation to watch a higher-version public pkg beat the private one
@@ -220,12 +407,79 @@ cosign-verify
 
 ---
 
+<!-- _class: fit22 -->
+
+## Core task 2 result: which index wins?
+
+| Command | `selected_index` | `selected_version` |
+|---|---|---|
+| `resolver_core.py --mode merged` | `public` | `99.0.0` |
+| `resolver_core.py --mode single` | `private` | `1.4.0` |
+
+- The private version is `1.4.0` and the public one is `99.0.0` in both runs. Only the **mode** changed
+- The tool prints its own warning: `higher version alone does not establish publisher trust`
+- Nothing was installed. This is a small model of one rule, not the whole of pip
+- There is a **third** run in the worksheet. Run it and explain it yourself
+
+<!-- EVIDENCE, replaces a live demo, ~1 min. Run locally on 2026-12-23. The explanation of the third run is part of the Core task 2 answer, so leave it open. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Core task 4 result: before and after
+
+**Before** (`student_task.py` not edited): the checker fails, and that is expected
+
+```text
+NotImplementedError: check the issued public-key fingerprint
+Ran 3 tests
+FAILED (errors=3)
+```
+
+**After** (your code in `trusted_key()`):
+
+```text
+test_tamper_negative ... ok
+test_trusted_positive ... ok
+test_valid_signature_from_wrong_signer_is_rejected ... ok
+Ran 3 tests
+OK
+```
+
+- One case must be **accepted** and two must be **rejected**, so always returning `True` or always `False` does not pass
+- Keep **both** results in one stamped screenshot
+
+<!-- EVIDENCE, replaces a live demo, ~1 min. Run locally on 2026-12-23 on the unedited file and on a private solved copy. Output shortened. Do not show the solved code. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Core task 5 result: pip says no
+
+`requirements.txt` has versions but no hashes, so pip stops at the first package:
+
+```text
+ERROR: Hashes are required in --require-hashes mode, but they are
+missing from some requirements. ...
+    Flask==1.1.4 --hash=sha256:c34f04500f2cbbea882b1acb02002ad6...
+```
+
+- This error is the **expected** result. Nothing was installed
+- The hash in the message belongs to the file that pip **just downloaded**
+- Before you copy it into your list, compare it with a source you trust
+
+<!-- EVIDENCE, replaces a live demo, ~1 min. Run locally on 2026-12-23 in python:3.9-slim (pip 23.0.1). The hash is shortened. Good question: if the download is already bad, what does its hash prove? -->
+
+---
+
 ## Deliverable
 
 > 📋 **Worksheet 12** — `labs/week12-supply-chain/worksheet.md` · follow the 100-minute core run sheet.
 
 - Supplied SCA snapshot analysis, or a clearly identified personal scan, plus remediation reasoning
-- `python3 sbom_core.py` declared-component inventory and the two `resolver_core.py` index-mode results
+- `python3 sbom_core.py` declared-component inventory and the three `resolver_core.py` results
 - Your trusted-key pin diff and real signature positive/tamper/wrong-signer transcript
 - Hash/index control and the distinction between component inventory, signature trust and build provenance
 - **Assigned written version only:** Conventional Part 2/4 (20/20) or AIR Audit/EiPE/Prompt (20/10/10), after the shared practical 60.
