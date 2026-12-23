@@ -1,6 +1,6 @@
 # Week 17 — Reflection and review
 
-**Software Security 2 (02005094) · Tuesday 23 February 2027, 09:05–11:50 (150 minutes) · Weeks 10–15, with first-half callbacks.** No new examinable content.
+**Software Security 2 (02005094) · Tuesday 2 March 2027, 09:05–11:50 (150 minutes) · Weeks 10–15, with first-half callbacks.** No new examinable content.
 
 | Minutes | Activity |
 |---|---|

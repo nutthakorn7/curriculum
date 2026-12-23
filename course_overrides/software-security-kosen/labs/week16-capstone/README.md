@@ -1,6 +1,6 @@
 # Week 16 — Formative capstone studio
 
-**02005094 · Tuesday 16 February 2027, 09:05–11:50 (150 minutes) · no separate worksheet marks.** Bring the existing team project (teams of 2–3), draft report, code, threat model, remediation evidence, SBOM, signature verification and CI run.
+**02005094 · Tuesday 23 February 2027, 09:05–11:50 (150 minutes) · no separate worksheet marks.** Bring the existing team project (teams of 2–3), draft report, code, threat model, remediation evidence, SBOM, signature verification and CI run.
 
 | Minutes | Activity |
 |---|---|

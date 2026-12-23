@@ -10,7 +10,7 @@ header: "Software Security 2 · 02005094 · Week 13"
 
 # Week 13
 ## Cloud & Container Security
-Software Security 2 · Tuesday 26 January 2027, 09:05–11:50
+Software Security 2 · Tuesday 2 February 2027, 09:05–11:50
 
 <!-- Hook: most cloud breaches aren't clever zero-days — they're a public S3 bucket or a `*:*` IAM policy. Today we hunt and fix those misconfigs. ~2 min. -->
 
@@ -214,9 +214,9 @@ Next week: AI / LLM application security
 
 ## This week's hand-in
 
-- **Class:** Tuesday 26 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
+- **Class:** Tuesday 2 February 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** the four core tasks: offline Trivy scan, manual container/IAM review, your `build_policy()` with the checker before (`FAILED`) and after (`OK`), and the allow/deny explanation
 - **This week odd ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10) · **even ID = Conventional** (Part 2 + Part 4, 40)
 - **Code link:** commit `student_task.py` to branch `wk13` in your fork
-- **Due:** Monday 1 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
+- **Due:** Monday 8 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - No CTF flag this week; image CVE scans and the full hardened rebuild are optional

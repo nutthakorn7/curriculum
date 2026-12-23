@@ -10,7 +10,7 @@ header: "Software Security 2 · 02005094 · Week 10"
 
 # Week 10
 ## API Security
-Software Security 2 · Tuesday 5 January 2027, 09:05–11:50
+Software Security 2 · Tuesday 12 January 2027, 09:05–11:50
 
 <!-- Welcome back after midterm. Hook: change one number in an API URL and read a stranger's car location — that's the #1 API bug, and it's everywhere. Today: the OWASP API Top 10, hands-on. ~2 min. -->
 
@@ -253,10 +253,10 @@ Next week: Memory-safety & exploitation
 
 ## This week's hand-in
 
-- **Class:** Tuesday 5 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
+- **Class:** Tuesday 12 January 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** Tasks 0–3 on ports 8080/8081, your two controls in `student_task.py`, the checker before (`FAILED`) and after (`OK`), and your explanation
 - **This week odd ID = Conventional** (Part 2 + Part 4, 40) · **even ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10)
 - **Code link:** commit `student_task.py` to branch `wk10` in your fork
-- **Due:** Monday 11 January 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
+- **Due:** Monday 18 January 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - The demo `FLAG{...}` values are the same for everyone: paste them as evidence; nothing goes to ctf.zcr.ai
 - `X-User-Id` is a teaching stand-in for identity, not real authentication

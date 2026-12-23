@@ -6,7 +6,7 @@ header: "Software Security 2 · KOSEN 02005094 · Week 16"
 ---
 
 # Week 16 · Formative capstone studio
-## Tuesday 16 February 2027, 09:05–11:50 · teams 2–3
+## Tuesday 23 February 2027, 09:05–11:50 · teams 2–3
 
 No separate worksheet marks. This supports the existing 15% project; it is not a thirteenth Lab.
 

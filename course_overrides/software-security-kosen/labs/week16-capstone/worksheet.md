@@ -1,6 +1,6 @@
 # Week 16 — Formative project checkpoint
 
-**Class:** Tuesday 16 February 2027, 09:05–11:50 (150 minutes), in your existing project team of 2–3.
+**Class:** Tuesday 23 February 2027, 09:05–11:50 (150 minutes), in your existing project team of 2–3.
 
 **Assessment:** Formative — a project checkpoint for feedback; no separate worksheet marks, no due date and no late penalty for this sheet.
 
