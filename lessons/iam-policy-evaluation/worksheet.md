@@ -1,17 +1,17 @@
 # Worksheet — {{ slot_label }}: IAM Policy Evaluation
 
-This lesson is **Block 2** per `course-plan.md`'s block table. Section A = Block 2 **Conventional**;
-Section B = Block 2 **AIR-Sec** (reversed from Block 1). Complete only the part assigned to your
-section this block.
+**Your part:** room **C5R1** does **Part 2 (AIR-Sec)**. Room **C5R2** does **Part 1
+(Conventional)**. Do only the part for your room. (This is Block 2, so the parts are swapped from
+Local 01–05.)
 
 **Language:** you may answer in Thai or English. Keep AWS names (IAM, S3, `BucketsAccessRole`,
 `Principal`) and actions such as `s3:GetObject` / `s3:PutObject` in English. Short, clear answers
 are enough: 2–4 sentences per question.
 
-**Weekly scope:** In Week 11, practise a policy/role trace in class and preview your assigned
-part. Do not submit Local 06 or answer questions that rely on Lab 3.1 yet. In Week 12, complete
-AWS Academy Lab 3.1, then finish your assigned part (including the local Docker exercise for
-Part 2) and submit it by the Classroom deadline.
+**When:** in the Week 11 class you practise reading policies and roles. Read this page, but do not
+answer yet. In the Week 12 class you do AWS Academy Lab 3.1 first, then start Local 06 and finish it
+at home. Room C5R1 runs the Docker lab on your own computer. Submit in the Week 12 Classroom
+assignment.
 
 ## Part 1 — Conventional arm (short answers)
 
@@ -86,9 +86,9 @@ the before/after `PUT` alone proves which one of those changes caused the denial
 
 ## Submit
 Write your answers on the **Local06 Answer Sheet** that Classroom copies for you, then click
-**Turn in** on Local 06 (no PDF needed). AIR-Sec-arm students fill in Part 2: the 2a lab evidence
-plus the 2b and 2c answers. Conventional-arm students fill in Part 1 only.
+**Turn in** on Local 06 (no PDF needed). Room C5R1 fills in Part 2: the 2a lab evidence plus the 2b
+and 2c answers. Room C5R2 fills in Part 1 only.
 
-- **Due:** before the start of the next week's class (the due date on the Classroom assignment).
+- **Due:** Monday 1 February 2027, 23:59 (the due date on the Classroom assignment).
 - **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.
