@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="760" height="190" role="img" aria-label="Three lab steps with one secret. Step 1: Alice does not check the certificate and Eve reads the secret. Step 2: Alice checks the certificate and Eve gets nothing. Step 3: you fix Alice in three lines and test her against Eve and against the real Bob.">
-  <title>Today in three steps</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 175" width="760" height="133" role="img" aria-label="Five boxes in order. Basics: TLS and certificates. Handshake: three jobs. The break: Alice does not check. The fix: Alice checks. Lab: you fix Alice, three lines and two tests.">
+  <title>Today’s road</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,20 +31,24 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Today: the same secret, three times</text>
-  <rect class="br" x="20" y="55" width="300" height="150" rx="12"/>
-  <text class="tr" x="170" y="95" style="font-size:28px">1</text>
-  <text class="t" x="170" y="135">Alice does not check</text>
-  <text class="tr" x="170" y="168">Eve reads the secret</text>
-  <rect class="bgr" x="350" y="55" width="300" height="150" rx="12"/>
-  <text class="tg" x="500" y="95" style="font-size:28px">2</text>
-  <text class="t" x="500" y="135">Alice checks</text>
-  <text class="tg" x="500" y="168">Eve gets nothing</text>
-  <rect class="b" x="680" y="55" width="300" height="150" rx="12"/>
-  <text class="tb" x="830" y="95" style="font-size:28px">3</text>
-  <text class="t" x="830" y="135">You fix Alice</text>
-  <text class="tb" x="830" y="168">3 lines, 2 tests</text>
-  <path class="a" d="M324,130 H346"/>
-  <path class="a" d="M654,130 H676"/>
-  <text class="tm" x="500" y="235">Secret in all three: the vault code is 7731</text>
+  <text class="t" x="500" y="28">Today’s road</text>
+  <rect class="b" x="15" y="55" width="178" height="95" rx="12"/>
+  <text class="tb" x="104" y="96.5">Basics</text>
+  <text class="ts" x="104" y="121.5">TLS, certificates</text>
+  <rect class="b" x="212" y="55" width="178" height="95" rx="12"/>
+  <text class="tb" x="301" y="96.5">Handshake</text>
+  <text class="ts" x="301" y="121.5">three jobs</text>
+  <path class="a" d="M195,102 L210,102"/>
+  <rect class="br" x="409" y="55" width="178" height="95" rx="12"/>
+  <text class="tr" x="498" y="96.5">The break</text>
+  <text class="ts" x="498" y="121.5">Alice does not check</text>
+  <path class="a" d="M392,102 L407,102"/>
+  <rect class="bgr" x="606" y="55" width="178" height="95" rx="12"/>
+  <text class="tg" x="695" y="96.5">The fix</text>
+  <text class="ts" x="695" y="121.5">Alice checks</text>
+  <path class="a" d="M589,102 L604,102"/>
+  <rect class="bo" x="803" y="55" width="178" height="95" rx="12"/>
+  <text class="to" x="892" y="96.5">Lab</text>
+  <text class="ts" x="892" y="121.5">you fix Alice</text>
+  <path class="a" d="M786,102 L801,102"/>
 </svg>

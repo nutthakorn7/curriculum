@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 235" width="760" height="179" role="img" aria-label="Five boxes in a row show today: the quantum threat of Shor and Grover, harvest now decrypt later, the four post-quantum families, the Lamport one-time signature, and the lab where you sign twice, forge the admin signature and watch the fixed server refuse.">
-  <title>Today in five steps</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 175" width="760" height="133" role="img" aria-label="Six boxes in a row show today: why public keys are safe today, the quantum threat and harvest now decrypt later, the post-quantum families, the basics for Lamport, which are a one-way hash and bits, the Lamport one-time key, and the lab: sign twice, forge, fix.">
+  <title>Today’s road</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,30 +31,28 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Textbook-secure primitive, real-system failure</text>
-  <rect class="b" x="20" y="60" width="172" height="130" rx="12"/>
-  <text class="tb" x="106" y="95" style="font-size:26px">1</text>
-  <text class="t" x="106" y="130">Quantum threat</text>
-  <text class="ts" x="106" y="157">Shor vs Grover</text>
-  <path class="a" d="M194,125 H220"/>
-  <rect class="b" x="222" y="60" width="172" height="130" rx="12"/>
-  <text class="tb" x="308" y="95" style="font-size:26px">2</text>
-  <text class="t" x="308" y="130">Harvest now</text>
-  <text class="ts" x="308" y="157">decrypt later</text>
-  <path class="a" d="M396,125 H422"/>
-  <rect class="b" x="424" y="60" width="172" height="130" rx="12"/>
-  <text class="tb" x="510" y="95" style="font-size:26px">3</text>
-  <text class="t" x="510" y="130">PQC families</text>
-  <text class="ts" x="510" y="157">KEM vs signature</text>
-  <path class="a" d="M598,125 H624"/>
-  <rect class="bo" x="626" y="60" width="172" height="130" rx="12"/>
-  <text class="to" x="712" y="95" style="font-size:26px">4</text>
-  <text class="t" x="712" y="130">Lamport</text>
-  <text class="ts" x="712" y="157">a one-time key</text>
-  <path class="a" d="M800,125 H826"/>
-  <rect class="bo" x="828" y="60" width="172" height="130" rx="12"/>
-  <text class="to" x="914" y="95" style="font-size:26px">5</text>
-  <text class="t" x="914" y="130">Lab</text>
-  <text class="ts" x="914" y="157">sign twice, forge, fix</text>
-  <text class="ts" x="500" y="222">Each step answers the question the step before it leaves open</text>
+  <text class="t" x="500" y="28">Today’s road</text>
+  <rect class="bg" x="10" y="55" width="152" height="95" rx="12"/>
+  <text class="t" x="86" y="96.5">Basics 1</text>
+  <text class="ts" x="86" y="121.5">hard problems</text>
+  <rect class="b" x="175" y="55" width="152" height="95" rx="12"/>
+  <text class="tb" x="251" y="96.5">Quantum threat</text>
+  <text class="ts" x="251" y="121.5">Shor, Grover, harvest</text>
+  <path class="a" d="M163,102 L174,102"/>
+  <rect class="b" x="340" y="55" width="152" height="95" rx="12"/>
+  <text class="tb" x="416" y="96.5">PQC families</text>
+  <text class="ts" x="416" y="121.5">KEM vs signature</text>
+  <path class="a" d="M328,102 L339,102"/>
+  <rect class="bg" x="505" y="55" width="152" height="95" rx="12"/>
+  <text class="t" x="581" y="96.5">Basics 2</text>
+  <text class="ts" x="581" y="121.5">hash, bits and hex</text>
+  <path class="a" d="M493,102 L504,102"/>
+  <rect class="bo" x="670" y="55" width="152" height="95" rx="12"/>
+  <text class="to" x="746" y="96.5">Lamport</text>
+  <text class="ts" x="746" y="121.5">a one-time key</text>
+  <path class="a" d="M658,102 L669,102"/>
+  <rect class="bo" x="835" y="55" width="152" height="95" rx="12"/>
+  <text class="to" x="911" y="96.5">Lab</text>
+  <text class="ts" x="911" y="121.5">sign twice, forge, fix</text>
+  <path class="a" d="M823,102 L834,102"/>
 </svg>

@@ -13,13 +13,13 @@ keys, hash-based signatures (SPHINCS+/XMSS) · **Weakness:** one-time signing-ke
 
 ## 100-minute class and assigned worksheet version
 
-**In class:** 10 min Week 14 retrieval quiz/review + 10 min brief explanation + 70 min guided practice + 10 min evidence review/exit = 100 min. The scored Week 15 quiz opens in Week 16.
+**In class:** 10 min Week 14 retrieval quiz/review + 20 min basics and brief explanation + 60 min guided practice + 10 min evidence review/exit = 100 min. The scored Week 15 quiz opens in Week 16.
 
 **Shared core — every student:** Collect fresh Lamport signatures in class, assemble the forgery, test it, compare the one-time-enforcement control and explain the confidentiality/signature migration distinction.
 
 **Preparation and extensions:** Before class, prepare images/dependencies and read the construction only. Collect live key material in class after startup. Complete the longer analysis and the assigned version-specific work outside the core block. The HNDL companion is optional and adds no points.
 
-**70-minute practice:** collect fresh signatures 15; assemble/test the forgery 25; verify the one-time control 20; reasoning 10. Do not spend the fixed server's one signing opportunity during preparation; recreate its state for a new controlled run.
+**60-minute practice:** collect fresh signatures 15; assemble/test the forgery 20; verify the one-time control 15; reasoning 10. Do not spend the fixed server's one signing opportunity during preparation; recreate its state for a new controlled run.
 
 
 **Assessment:** everyone completes the shared core (60 points) plus **one assigned version** (40 points): Conventional written analysis, or AIR-Sec Audit-the-AI 20 + EiPE 10 + Prompt Problem 10. Both versions total 100. All questions remain available; complete the assigned version's full questions, using out-of-class time for extended responses. The other version is ungraded reference practice, not an additional requirement. Viva/micro-demo questions are formative checks of the submitted explanation, with no separate points or automatic pass/fail score gate.

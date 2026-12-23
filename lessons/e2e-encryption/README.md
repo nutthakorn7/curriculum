@@ -6,7 +6,7 @@
 
 ## 100-minute class and assigned worksheet version
 
-**In class:** 10 min Week 12 retrieval/review + 10 min brief + 60 min lab + 15 min debrief + 5 min evidence = 100 min. The scored Week 13 quiz is given at the start of Week 14.
+**In class:** 10 min Week 12 retrieval/review + 20 min basics and brief + 50 min lab + 15 min debrief + 5 min evidence = 100 min. The scored Week 13 quiz is given at the start of Week 14.
 
 **Common part — every student (60 points):** three guided tasks: A1 the TLS-only mode, where the server logs `SERVER SAW: meet at pier 39 at midnight`; A2 the client-side encryption (E2EE) mode, where the server logs unreadable base64 and Bob prints `BOB DECRYPTED: ...`; A3 find the two lines in `alice.py` that differ (`payload = hybrid_encrypt(...)` vs `payload = SECRET_MESSAGE`) and explain what the lab does **not** prove (Alice trusts the public key the server relays).
 

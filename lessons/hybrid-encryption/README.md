@@ -6,7 +6,7 @@ local demo only. (Weeks 2–6 and 11–15 follow the same pattern.)
 
 ## 100-minute class and assigned worksheet version
 
-**In class:** 10 min retrieval review + 10 min brief + 60 min lab + 15 min debrief + 5 min evidence capture = 100 min. The Week 10 scored quiz opens Week 11.
+**In class:** 10 min retrieval review + 20 min basics and brief + 50 min lab + 15 min debrief + 5 min evidence capture = 100 min. The Week 10 scored quiz opens Week 11.
 
 **Common part — every student (60 points):** three guided tasks with `demo.py`: A1 watch Bob send two messages to Alice (new nonce each time),
 A2 Bob reuses the nonce and Eve reads the secret without any key, A3 new nonces and Eve reads nothing, then compare the two lines of code.

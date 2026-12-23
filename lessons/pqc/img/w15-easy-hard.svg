@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="760" height="190" role="img" aria-label="Multiplying 61 and 53 to get 3233 is instant. Going back from 3233 to the two numbers takes many tries. The number in RSA-2048 has 617 digits, and no normal computer can go back in any useful time.">
+  <title>Easy one way, hard to go back</title>
+  <style>
+    .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
+    .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
+    .bg { fill: #f3f4f6; stroke: #6b7280; stroke-width: 1.5 }
+    .bgr{ fill: #eef8f0; stroke: #2f855a; stroke-width: 2 }
+    .br { fill: #fdeeee; stroke: #c53030; stroke-width: 2 }
+    .t  { font: 700 18px system-ui, sans-serif; fill: #16191d; text-anchor: middle }
+    .ts { font: 500 14px system-ui, sans-serif; fill: #374151; text-anchor: middle }
+    .tm { font: 600 14px ui-monospace, Menlo, monospace; fill: #16191d; text-anchor: middle }
+    .tb { font: 700 16px system-ui, sans-serif; fill: #017BC4; text-anchor: middle }
+    .to { font: 700 16px system-ui, sans-serif; fill: #E35205; text-anchor: middle }
+    .tg { font: 700 16px system-ui, sans-serif; fill: #2f855a; text-anchor: middle }
+    .tr { font: 700 16px system-ui, sans-serif; fill: #c53030; text-anchor: middle }
+    .a  { stroke: #16191d; stroke-width: 1.8; fill: none; marker-end: url(#ar) }
+    .ao { stroke: #E35205; stroke-width: 2.2; fill: none; marker-end: url(#aro) }
+    .ab { stroke: #017BC4; stroke-width: 2.2; fill: none; marker-end: url(#arb) }
+    .ad { stroke: #E35205; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; marker-end: url(#aro) }
+    @media (prefers-color-scheme: dark) {
+      .b  { fill: #151a20; stroke: #4aa3dd } .bo { fill: #2a1c14; stroke: #ff7a3d }
+      .bg { fill: #22262b; stroke: #9aa3ad } .bgr { fill: #14251a; stroke: #5fbf8a } .br { fill: #2a1515; stroke: #f08080 }
+      .t, .tm { fill: #e6e8ea } .ts { fill: #b8c0c8 }
+      .tb { fill: #4aa3dd } .to { fill: #ff7a3d } .tg { fill: #5fbf8a } .tr { fill: #f08080 }
+      .a  { stroke: #c9ced3 } .ao, .ad { stroke: #ff7a3d } .ab { stroke: #4aa3dd }
+      [fill="#16191d"] { fill: #c9ced3 }
+    }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+    <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  </defs>
+  <text class="t" x="500" y="28">Easy one way, hard to go back</text>
+  <rect class="b" x="15" y="65" width="200" height="85" rx="12"/>
+  <text class="tb" x="115" y="101.5">two secret primes</text>
+  <text class="tm" x="115" y="126.5">61 and 53</text>
+  <rect class="bo" x="400" y="65" width="200" height="85" rx="12"/>
+  <text class="to" x="500" y="101.5">public number</text>
+  <text class="tm" x="500" y="126.5">3233</text>
+  <path class="ab" d="M218,92 L396,92"/>
+  <path class="ad" d="M396,126 L218,126"/>
+  <text class="tb" x="307" y="82">multiply: easy</text>
+  <text class="to" x="307" y="150">go back: hard</text>
+  <rect class="bgr" x="685" y="65" width="300" height="85" rx="12"/>
+  <text class="tg" x="835" y="101.5">RSA-2048 number</text>
+  <text class="ts" x="835" y="126.5">617 digits: nobody can go back today</text>
+  <path class="a" d="M603,108 L681,108"/>
+  <text class="ts" x="642" y="98">bigger</text>
+  <text class="ts" x="500" y="205">The private key hides behind the hard direction.</text>
+  <text class="ts" x="500" y="230">If somebody finds a fast way back, the public key gives the private key away.</text>
+</svg>

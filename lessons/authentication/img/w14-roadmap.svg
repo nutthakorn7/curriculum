@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" width="760" height="144" role="img" aria-label="Today in order: who sees the password even over TLS, what the plain login logs, a challenge-response login that sends a proof, what the demo does not give you, and then the lab where you watch both modes.">
-  <title>Today's road</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 165" width="760" height="125" role="img" aria-label="Today in order: the basics of login, who sees the password even over TLS, what the plain login logs, how a proof replaces the password, the limits of the demo, and then the lab.">
+  <title>Today’s road: from the password to a proof</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
     .bo { fill: #fff6f0; stroke: #E35205; stroke-width: 2 }
@@ -31,24 +31,28 @@
     <marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
     <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
   </defs>
-  <text class="t" x="500" y="28">Today's road: from the password to a proof</text>
-  <rect class="bo" x="20" y="55" width="170" height="90" rx="12"/>
-  <text class="to" x="105" y="92">Who sees it?</text>
-  <text class="ts" x="105" y="120">even over TLS</text>
-  <rect class="br" x="215" y="55" width="170" height="90" rx="12"/>
-  <text class="tr" x="300" y="92">Plain login</text>
-  <text class="ts" x="300" y="120">the log shows it</text>
-  <rect class="b" x="410" y="55" width="170" height="90" rx="12"/>
-  <text class="tb" x="495" y="92">Proof</text>
-  <text class="ts" x="495" y="120">nonce + proof</text>
-  <rect class="bo" x="605" y="55" width="170" height="90" rx="12"/>
-  <text class="to" x="690" y="92">Limits</text>
-  <text class="ts" x="690" y="120">not a full PAKE</text>
-  <rect class="bgr" x="800" y="55" width="170" height="90" rx="12"/>
-  <text class="tg" x="885" y="92">Lab</text>
-  <text class="ts" x="885" y="120">watch both modes</text>
-  <path class="a" d="M192,100 H213"/>
-  <path class="a" d="M387,100 H408"/>
-  <path class="a" d="M582,100 H603"/>
-  <path class="a" d="M777,100 H798"/>
+  <text class="t" x="500" y="28">Today’s road: from the password to a proof</text>
+  <rect class="bg" x="15" y="55" width="148" height="90" rx="12"/>
+  <text class="t" x="89" y="94">Basics</text>
+  <text class="ts" x="89" y="119">login, challenge</text>
+  <rect class="bo" x="179" y="55" width="148" height="90" rx="12"/>
+  <text class="to" x="253" y="94">Who sees it?</text>
+  <text class="ts" x="253" y="119">even over TLS</text>
+  <path class="a" d="M164,100 L177,100"/>
+  <rect class="br" x="343" y="55" width="148" height="90" rx="12"/>
+  <text class="tr" x="417" y="94">Plain login</text>
+  <text class="ts" x="417" y="119">the log shows it</text>
+  <path class="a" d="M328,100 L341,100"/>
+  <rect class="b" x="507" y="55" width="148" height="90" rx="12"/>
+  <text class="tb" x="581" y="94">Proof</text>
+  <text class="ts" x="581" y="119">nonce + proof</text>
+  <path class="a" d="M492,100 L505,100"/>
+  <rect class="bo" x="671" y="55" width="148" height="90" rx="12"/>
+  <text class="to" x="745" y="94">Limits</text>
+  <text class="ts" x="745" y="119">not a full PAKE</text>
+  <path class="a" d="M656,100 L669,100"/>
+  <rect class="bgr" x="835" y="55" width="148" height="90" rx="12"/>
+  <text class="tg" x="909" y="94">Lab</text>
+  <text class="ts" x="909" y="119">watch both modes</text>
+  <path class="a" d="M820,100 L833,100"/>
 </svg>
