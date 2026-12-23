@@ -1,8 +1,9 @@
 # Worksheet — {{ slot_label }}: AWS Config + Lambda Auto-Remediation
 
-This lesson is **Block 2** per `course-plan.md`'s block table. Section A = Block 2 **Conventional**;
-Section B = Block 2 **AIR-Sec** (reversed from Block 1). Complete only the part assigned to your
-section this block. ({{ slot_label }} falls in Block 2.)
+This lesson is **Block 2** per `course-plan.md`'s block table. **C5R2 does Part 1** (Conventional)
+and **C5R1 does Part 2** (AIR-Sec). Complete only the Part for your room.
+
+**When:** AWS Lab 7.1 is in the last class, Tue 2 Mar 2027. This worksheet is homework after it.
 
 **Language:** you may answer in Thai or English. Keep AWS names (AWS Config, Lambda, security
 group, COMPLIANT / NON_COMPLIANT) in English. Short, clear answers are enough: 2–4 sentences per
@@ -34,7 +35,8 @@ Answer in your own words (no AI-resilience layer, no flag — graded on the writ
 ## Part 2 — AIR-Sec arm
 
 The Docker lab needs no personal `.env`. Any `FLAG{…}` shown is a shared demo marker. Grading
-uses your complete commands, before/after responses, explanation, and a live spot-check.
+uses your complete commands, before/after responses and explanation. Your teacher may ask you to
+explain your work.
 
 ### 2a. The lab
 Do the lab with the **Step-by-step** section of `README.md` ("The Inverted Allowlist"). Write down:
@@ -75,9 +77,10 @@ network exposed? And why is that scarier than the automation simply failing loud
 
 ## Submit
 Write your answers on the **Local10 Answer Sheet** that Classroom copies for you, then click
-**Turn in** on Local 10 (no PDF needed). AIR-Sec-arm students fill in Part 2: the 2a lab evidence
-plus the 2b and 2c answers. Conventional-arm students fill in Part 1 only.
+**Turn in** on Local 10 (no PDF needed). C5R1 fills in Part 2: the 2a lab evidence plus the 2b and
+2c answers. C5R2 fills in Part 1 only.
 
 - **Due and close:** Mon 8 Mar 2027, 23:59 (Asia/Bangkok), as on the Classroom assignment.
-  This is the last worksheet; there is no next class or late-submission window. For a documented
-  extension, contact the instructor before the cutoff if possible. Full rules in SUBMISSION.md.
+- **Late:** none. Submissions close at the due time, so hand in what you have before then. If you
+  are ill or have a technical problem you can show, tell your teacher before the due time if you
+  can. Full rules in SUBMISSION.md.

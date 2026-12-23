@@ -14,10 +14,11 @@ CWE-284 (Improper Access Control).
    complete Lab 7.1 (*Remediating an Incident by Using AWS Config and Lambda*) in the scheduled
    75-minute Learner Lab block. Use it to learn the AWS console UI: Config rules, compliance
    timeline, Lambda console, and CloudWatch Logs. Keep before/after security-group observations.
-2. **After that class (45–60 min outside class)** — read the Week 18 course bridge's Local 10
-   slides, then run a local, from-scratch simulation of the same remediation idea. A tiny Flask
-   API stands in for a security group and a remediation function you can inspect without an AWS
-   account. Follow **Step-by-step** below (kickoff: `docker compose up -d --build`).
+2. **After that class (45–60 min outside class)** — C5R2 answers worksheet Part 1 and does not need
+   Docker. C5R1 does worksheet Part 2: run a local, from-scratch simulation of the same
+   remediation idea. A tiny Flask API stands in for a security group and a remediation function
+   you can inspect without an AWS account. Follow **Step-by-step** below (kickoff:
+   `docker compose up -d --build`).
 3. **Submit** — worksheet evidence and explanation → see [SUBMISSION.md](../../SUBMISSION.md).
 
 ## Objectives
@@ -141,7 +142,8 @@ vulnerable app gives the flag only after its remediation has run.
    ```
 
 You can repeat steps 3–6 at any time: `/reset` puts the starting rules back. If a step doesn't
-match, check that Docker Desktop is running and that you are in this lab folder, then ask in class.
+match, check that Docker Desktop is running and that you are in this lab folder. Still stuck? Ask in
+a private comment on Local 10 before Mon 8 Mar 2027, 23:59. There is no class after Tue 2 Mar.
 
 ## Run it
 ```bash
