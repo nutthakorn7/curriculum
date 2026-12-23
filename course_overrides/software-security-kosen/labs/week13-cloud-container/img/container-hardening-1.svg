@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 343" role="img" aria-label="Insecure and hardened image compared, part 1: base image tag, secret in ENV, and runtime user. Trivy has a rule for all three.">
+<title>Same app, shipped twice: the three rows that Trivy flags</title>
+<style>
+svg { font-family: system-ui, sans-serif; }
+.bg      { fill: #ffffff; }
+.h1      { fill: #111827; font-size: 16px; font-weight: 700; }
+.h2      { fill: #6b7280; font-size: 11.5px; }
+.leg     { fill: #4b5563; font-size: 11px; }
+
+.frameA  { fill: #fffaf7; stroke: #E35205; stroke-width: 1.6; }
+.frameB  { fill: #f7fbfe; stroke: #017BC4; stroke-width: 1.6; }
+.bandA   { fill: #fdece5; }
+.bandB   { fill: #e8f3fb; }
+.capA    { fill: #a03c05; font-size: 13px; font-weight: 700; }
+.capB    { fill: #01609a; font-size: 13px; font-weight: 700; }
+.capf    { fill: #6b7280; font-size: 11px; }
+
+.code    { fill: #111827; font-size: 11.5px; }
+.sub     { fill: #6b7280; font-size: 11px; }
+.note    { fill: #01609a; font-size: 11px; }
+.concern { fill: #111827; font-size: 11.5px; font-weight: 700; }
+.cwe     { fill: #6b7280; font-size: 11px; }
+.rule    { stroke: #e5e7eb; stroke-width: 1; }
+.hrule   { stroke: #cbd5e1; stroke-width: 1; }
+
+.pillA   { fill: #fdece5; stroke: #E35205; stroke-width: 1.6; }
+.pillAt  { fill: #9a3803; font-size: 11px; font-weight: 700; }
+.pillB   { fill: none; stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.pillBt  { fill: #4b5563; font-size: 11px; font-weight: 700; }
+
+.sect    { fill: #6b7280; font-size: 11.5px; font-weight: 700; }
+.punch   { fill: #E35205; font-size: 12.5px; font-weight: 700; }
+.punch2  { fill: #111827; font-size: 11.5px; }
+
+@media (prefers-color-scheme: dark) {
+  .bg      { fill: #0f1419; }
+  .h1      { fill: #e5e7eb; }
+  .h2      { fill: #9aa3ad; }
+  .leg     { fill: #9aa3ad; }
+  .frameA  { fill: #1d1410; stroke: #ff7a3d; }
+  .frameB  { fill: #101d27; stroke: #4aa3dd; }
+  .bandA   { fill: #3a1c10; }
+  .bandB   { fill: #10293c; }
+  .capA    { fill: #ff9f6e; }
+  .capB    { fill: #4aa3dd; }
+  .capf    { fill: #9aa3ad; }
+  .code    { fill: #e5e7eb; }
+  .sub     { fill: #9aa3ad; }
+  .note    { fill: #4aa3dd; }
+  .concern { fill: #e5e7eb; }
+  .cwe     { fill: #9aa3ad; }
+  .rule    { stroke: #2c3742; }
+  .hrule   { stroke: #3b4756; }
+  .pillA   { fill: #3a1c10; stroke: #ff7a3d; }
+  .pillAt  { fill: #ff9f6e; }
+  .pillB   { stroke: #6b7684; }
+  .pillBt  { fill: #9aa3ad; }
+  .sect    { fill: #9aa3ad; }
+  .punch   { fill: #ff7a3d; }
+  .punch2  { fill: #e5e7eb; }
+}
+
+/* Emphasis only: every element remains complete without animation.
+   Stroke/fill colours inherit the light and dark house palettes above. */
+rect.frameB { animation: lesson-emphasis 6s ease-in-out infinite; }
+@keyframes lesson-emphasis {
+  0%, 100% { stroke-width: 1.6; }
+  50% { stroke-width: 2.8; }
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect class="bg" x="0" y="0" width="720" height="343"/>
+<text class="h1" x="24" y="30">Same app, shipped twice — the scanner sees only three rows</text>
+<text class="h2" x="24" y="49">OWASP 2025 A02 Security Misconfiguration · trivy config --severity MEDIUM,HIGH,CRITICAL</text>
+<rect class="pillA" x="24" y="55" width="14" height="14" rx="4"/>
+<text class="leg" x="44" y="66">flagged by trivy config</text>
+<rect class="pillB" x="204" y="55" width="14" height="14" rx="4"/>
+<text class="leg" x="224" y="66">found only by reading the file</text>
+<rect class="frameA" x="24" y="84" width="260" height="482" rx="10"/>
+<rect class="frameB" x="436" y="84" width="260" height="482" rx="10"/>
+<text class="capA" x="36" y="102">INSECURE IMAGE</text>
+<text class="capf" x="36" y="117">Dockerfile.insecure</text>
+<text class="capB" x="448" y="102">HARDENED IMAGE</text>
+<text class="capf" x="448" y="117">Dockerfile.hardened</text>
+<line class="rule" x1="24" y1="195" x2="284" y2="195"/><line class="rule" x1="436" y1="195" x2="696" y2="195"/>
+<line class="rule" x1="24" y1="269" x2="284" y2="269"/><line class="rule" x1="436" y1="269" x2="696" y2="269"/>
+<text class="concern" x="292" y="144">Base image tag</text>
+<text class="cwe"     x="292" y="161">CWE-16</text>
+<text class="code" x="36"  y="140">FROM python:latest</text>
+<text class="sub"  x="36"  y="156">mutable tag — rebuild ≠ same image</text>
+<rect class="pillA" x="36" y="164" width="176" height="21" rx="6"/>
+<text class="pillAt" x="48" y="179">SCANNER · Trivy DS-0001</text>
+<text class="code" x="448" y="140">FROM python:3.11-slim@sha256:cdbd05…</text>
+<text class="sub"  x="448" y="156">multi-stage: build stage is discarded</text>
+<text class="note" x="448" y="179">digest pin — same bytes every rebuild</text>
+<text class="concern" x="292" y="218">Baked-in secret</text>
+<text class="cwe"     x="292" y="235">CWE-526 · CWE-200</text>
+<text class="code" x="36"  y="214">ENV API_TOKEN=sk_live_supersecret_…</text>
+<text class="sub"  x="36"  y="230">docker history prints it back</text>
+<rect class="pillA" x="36" y="238" width="176" height="21" rx="6"/>
+<text class="pillAt" x="48" y="253">SCANNER · Trivy DS-0031</text>
+<text class="code" x="448" y="214">no ENV secret in any layer</text>
+<text class="sub"  x="448" y="230">AWS_SECRET_ACCESS_KEY gone too</text>
+<text class="note" x="448" y="253">injected at runtime, never baked in</text>
+<text class="concern" x="292" y="292">Runtime user</text>
+<text class="cwe"     x="292" y="309">CWE-250</text>
+<text class="code" x="36"  y="288">no USER — runs as root</text>
+<text class="sub"  x="36"  y="304">uid 0: RCE or escape starts as root</text>
+<rect class="pillA" x="36" y="312" width="176" height="21" rx="6"/>
+<text class="pillAt" x="48" y="327">SCANNER · Trivy DS-0002</text>
+<text class="code" x="448" y="288">USER 65532:65532</text>
+<text class="sub"  x="448" y="304">the distroless "nonroot" uid</text>
+<text class="note" x="448" y="327">an escape lands unprivileged</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 343" role="img" aria-label="Insecure and hardened image compared, part 2: build context, folder permissions and dependency install. Trivy has no rule for these or for the IAM policy; read the file.">
+<title>Same app, shipped twice: the rows you find by reading</title>
+<style>
+svg { font-family: system-ui, sans-serif; }
+.bg      { fill: #ffffff; }
+.h1      { fill: #111827; font-size: 16px; font-weight: 700; }
+.h2      { fill: #6b7280; font-size: 11.5px; }
+.leg     { fill: #4b5563; font-size: 11px; }
+
+.frameA  { fill: #fffaf7; stroke: #E35205; stroke-width: 1.6; }
+.frameB  { fill: #f7fbfe; stroke: #017BC4; stroke-width: 1.6; }
+.bandA   { fill: #fdece5; }
+.bandB   { fill: #e8f3fb; }
+.capA    { fill: #a03c05; font-size: 13px; font-weight: 700; }
+.capB    { fill: #01609a; font-size: 13px; font-weight: 700; }
+.capf    { fill: #6b7280; font-size: 11px; }
+
+.code    { fill: #111827; font-size: 11.5px; }
+.sub     { fill: #6b7280; font-size: 11px; }
+.note    { fill: #01609a; font-size: 11px; }
+.concern { fill: #111827; font-size: 11.5px; font-weight: 700; }
+.cwe     { fill: #6b7280; font-size: 11px; }
+.rule    { stroke: #e5e7eb; stroke-width: 1; }
+.hrule   { stroke: #cbd5e1; stroke-width: 1; }
+
+.pillA   { fill: #fdece5; stroke: #E35205; stroke-width: 1.6; }
+.pillAt  { fill: #9a3803; font-size: 11px; font-weight: 700; }
+.pillB   { fill: none; stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.pillBt  { fill: #4b5563; font-size: 11px; font-weight: 700; }
+
+.sect    { fill: #6b7280; font-size: 11.5px; font-weight: 700; }
+.punch   { fill: #E35205; font-size: 12.5px; font-weight: 700; }
+.punch2  { fill: #111827; font-size: 11.5px; }
+
+@media (prefers-color-scheme: dark) {
+  .bg      { fill: #0f1419; }
+  .h1      { fill: #e5e7eb; }
+  .h2      { fill: #9aa3ad; }
+  .leg     { fill: #9aa3ad; }
+  .frameA  { fill: #1d1410; stroke: #ff7a3d; }
+  .frameB  { fill: #101d27; stroke: #4aa3dd; }
+  .bandA   { fill: #3a1c10; }
+  .bandB   { fill: #10293c; }
+  .capA    { fill: #ff9f6e; }
+  .capB    { fill: #4aa3dd; }
+  .capf    { fill: #9aa3ad; }
+  .code    { fill: #e5e7eb; }
+  .sub     { fill: #9aa3ad; }
+  .note    { fill: #4aa3dd; }
+  .concern { fill: #e5e7eb; }
+  .cwe     { fill: #9aa3ad; }
+  .rule    { stroke: #2c3742; }
+  .hrule   { stroke: #3b4756; }
+  .pillA   { fill: #3a1c10; stroke: #ff7a3d; }
+  .pillAt  { fill: #ff9f6e; }
+  .pillB   { stroke: #6b7684; }
+  .pillBt  { fill: #9aa3ad; }
+  .sect    { fill: #9aa3ad; }
+  .punch   { fill: #ff7a3d; }
+  .punch2  { fill: #e5e7eb; }
+}
+
+/* Emphasis only: every element remains complete without animation.
+   Stroke/fill colours inherit the light and dark house palettes above. */
+rect.frameB { animation: lesson-emphasis 6s ease-in-out infinite; }
+@keyframes lesson-emphasis {
+  0%, 100% { stroke-width: 1.6; }
+  50% { stroke-width: 2.8; }
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect class="bg" x="0" y="0" width="720" height="343"/>
+<text class="capA" x="36" y="22">INSECURE IMAGE</text>
+<text class="capB" x="448" y="22">HARDENED IMAGE</text>
+<svg x="0" y="32" width="720" height="226" viewBox="0 342 720 226">
+<rect class="frameA" x="24" y="84" width="260" height="482" rx="10"/>
+<rect class="frameB" x="436" y="84" width="260" height="482" rx="10"/>
+<line class="rule" x1="24" y1="417" x2="284" y2="417"/><line class="rule" x1="436" y1="417" x2="696" y2="417"/>
+<line class="rule" x1="24" y1="491" x2="284" y2="491"/><line class="rule" x1="436" y1="491" x2="696" y2="491"/>
+<text class="concern" x="292" y="366">Build context</text>
+<text class="cwe"     x="292" y="383">CWE-538</text>
+<text class="code" x="36"  y="362">COPY . .</text>
+<text class="sub"  x="36"  y="378">.git, .env, keys, CI files ride along</text>
+<rect class="pillB" x="36" y="386" width="214" height="21" rx="6"/>
+<text class="pillBt" x="48" y="401">READ THE FILE · no Trivy rule</text>
+<text class="code" x="448" y="362">COPY app.py .</text>
+<text class="sub"  x="448" y="378">plus a .dockerignore</text>
+<text class="note" x="448" y="401">only the file the app actually needs</text>
+<text class="concern" x="292" y="440">Directory perms</text>
+<text class="cwe"     x="292" y="457">CWE-732</text>
+<text class="code" x="36"  y="436">RUN chmod -R 777 /app</text>
+<text class="sub"  x="36"  y="452">any process can rewrite the code</text>
+<rect class="pillB" x="36" y="460" width="214" height="21" rx="6"/>
+<text class="pillBt" x="48" y="475">READ THE FILE · no Trivy rule</text>
+<text class="code" x="448" y="436">default perms, not world-writable</text>
+<text class="sub"  x="448" y="452">run: --read-only --cap-drop ALL</text>
+<text class="note" x="448" y="475">nothing inside can rewrite app.py</text>
+<text class="concern" x="292" y="514">Dependency install</text>
+<text class="cwe"     x="292" y="531">CWE-16</text>
+<text class="code" x="36"  y="510">RUN pip install -r requirements.txt</text>
+<text class="sub"  x="36"  y="526">unpinned, as root, no --no-cache-dir</text>
+<rect class="pillB" x="36" y="534" width="214" height="21" rx="6"/>
+<text class="pillBt" x="48" y="549">READ THE FILE · no Trivy rule</text>
+<text class="code" x="448" y="510">venv built in a stage, then copied</text>
+<text class="sub"  x="448" y="526">distroless: no shell; venv still has pip</text>
+<text class="note" x="448" y="545">Fewer tools; Python still runs.<tspan x="448" y="559">RCE is still serious.</tspan></text>
+</svg>
+<svg x="0" y="256" width="720" height="86" viewBox="0 748 720 86">
+<line class="hrule" x1="24" y1="752" x2="696" y2="752"/>
+<text class="punch"  x="24" y="774">trivy config flags 3 rows. The other 4 you find by reading.</text>
+<text class="punch2" x="24" y="793">DS-0001 the tag · DS-0002 the root user · DS-0031 the ENV secret.</text>
+<text class="punch2" x="24" y="811">COPY . . , chmod 777, pip and the IAM JSON have no rule at all.</text>
+<text class="punch2" x="24" y="829">Core task 1 grades that split: the rule ID, or "manual review".</text>
+</svg>
+</svg>
