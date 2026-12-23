@@ -8,8 +8,7 @@ Insights. The local case below is an original simulation, **not** an AWS service
 of AWS Academy instructions. **Kind:** HYBRID.
 **Concepts:** detective controls, log-event aggregation keys, metric filters, alarm
 thresholds, password-spray vs. classic brute-force threat patterns · **Analogous bug class:**
-CWE-778 (Insufficient Logging) adjacent / detective-control logic error — the control exists
-and runs, but its aggregation key silently excludes the real attack shape.
+CWE-778 (Insufficient Logging) adjacent / detective-control logic error.
 
 ## This lesson — what to do
 1. **Homework from Tue 23 Feb 2027 (there is no Week 17 class meeting)** — use AWS Academy
@@ -32,34 +31,45 @@ Use the AWS lab to learn the services, then apply the idea to the local case:
 | Path | What each service does |
 |---|---|
 | Log-to-metric alarm | CloudTrail records the supported account event and can deliver it to CloudWatch Logs. A metric filter counts matching **new** log events; a CloudWatch alarm evaluates that metric over its configured periods and can notify SNS. |
-| Event routing | An EventBridge rule can match an eligible event and send it to a target such as SNS. This is a separate route; EventBridge need not sit after a CloudWatch alarm. |
+| Event routing | An EventBridge rule can match an eligible event and send it to a target such as SNS. |
 
-For Local 09, imagine 20 failed sign-ins from one IP to 20 usernames. A detector counting by
-`(source_ip, username)` sees twenty separate counts of 1 and misses a threshold of 3. A
-detector counting by `source_ip` sees the third attempt cross that threshold. Counting by
-username instead sees repeated attempts against one account, including attempts from several
-IPs. No single grouping detects every attack pattern, and a count of failures does not prove
-that a credential was stolen. The Docker app uses in-memory counters and a client-supplied IP;
-real CloudWatch alarms evaluate metrics over time periods and CloudTrail records the event
-source. In production,
-high-cardinality dimensions such as IP address can create charges and may cause AWS to disable
-a metric filter. Reason about the threat model without deploying this toy design to AWS.
+### Count by what? The aggregation key
+
+A detector does not only count. First it puts the records into groups, then it counts each group.
+The field (or fields) that make the groups are called the **aggregation key**.
+
+Here is an example with lunch orders, not logins. The canteen writes one line for each order: the
+food and the time. Today there are 12 orders, and an alarm has a limit of 10.
+
+| Aggregation key | Counters | Does one counter reach 10? |
+|---|---|---|
+| Food | Rice 5 · Noodles 4 · Soup 3 | No |
+| Hour | 11:00 = 2 · 12:00 = 10 | Yes, 12:00 |
+
+The 12 records are the same in both rows. Only the key changed. For any detector, ask:
+
+1. Which field or fields make the groups?
+2. Which records go into the same counter?
+3. Does one counter reach the limit?
+
+In Local 09 you use these three questions on failed logins. The Docker app uses in-memory
+counters and a client-supplied IP; real CloudWatch alarms evaluate metrics over time periods and
+CloudTrail records the event source. In production, high-cardinality dimensions such as IP
+address can create charges and may cause AWS to disable a metric filter. Reason about the threat
+model without deploying this toy design to AWS.
 
 ## Signature exercise — "The Spray That Never Alerts"
 
-Two Flask targets, same endpoint, one aggregation-key difference in how failed logins are
-counted:
+Two Flask targets with the same endpoint. Both count failed logins, and both alert when one
+counter reaches **3** failures. The only difference is the aggregation key.
 
-| Service | Port | Failed-login counter keyed by | 20x rotating-username spray from one IP triggers alert? |
-|---|---|---|---|
-| `vulnerable_app.py` | `:8111` | `(source_ip, username)` | **No** |
-| `fixed_app.py` | `:8112` | `source_ip` alone | **Yes — on the 3rd attempt** |
+| Service | Port | `mode` in `/ping` |
+|---|---|---|
+| `vulnerable_app.py` | `:8111` | `vulnerable` |
+| `fixed_app.py` | `:8112` | `fixed` |
 
-**Why it's exciting:** the detective control is not missing, misconfigured-off, or crashing —
-it runs on every single request and faithfully counts failures. It just counts them against
-the wrong key, so a very common real attack pattern (password spraying: many different
-usernames, same attacking IP, only 1–2 failures against any *one* username) never crosses any
-individual counter's threshold, no matter how many total attempts the attacker makes.
+You send the same 20 failed logins to both apps and compare the answers. An answer without an
+alert has a `note` field: it tells you what the app counts by.
 
 ### Endpoint
 
@@ -75,7 +85,7 @@ Response (no alert yet):
 {"status": "recorded", "alert": false, "count_for_key": 2, "note": "..."}
 ```
 
-Response (alert fires — fixed app only, once threshold is reached):
+Response (alert; only the fixed app adds the `flag` field):
 ```json
 {"status": "recorded", "alert": true, "reason": "...", "flag": "FLAG{...}"}
 ```
@@ -86,26 +96,6 @@ matching failure events, and its alarm sums those over a fixed evaluation window
 produces no datapoint; it does **not** zero or pause the count, so failures on either side of an
 intervening success within the same window still add up. Real reset-on-success would need custom
 logic, e.g. an EventBridge → Lambda rule.)
-
-### The vulnerability
-
-`vulnerable_app.py` tracks the failed-attempt counter keyed by the **tuple**
-`(source_ip, username)`. Threshold is 3 failures. An attacker who tries `admin1`, `admin2`,
-`admin3`, ... from the same IP never accumulates more than 1 failure against any single
-`(ip, username)` pair — even after 20+ total failed attempts from that one IP, **no counter
-ever reaches 3, and no alert ever fires.** (A negative-control check: the *same username*
-repeated 3x from the same IP against the vulnerable app *does* alert — its counting logic is
-not broken, only its choice of key. It correctly never returns a flag either way, since
-`FLAG_MONITOR` is only configured on the fixed service.)
-
-### The fix
-
-`fixed_app.py` tracks the failed-attempt counter keyed by `source_ip` **alone**, ignoring
-username. The exact same 20-attempt rotating-username spray now correctly accumulates against
-one key and fires the alert on the 3rd failed attempt, regardless of which usernames were
-tried — because from a detection standpoint, "one IP, many failed usernames" and "one IP, many
-failed attempts at one username" are the same underlying threat (someone at that IP is
-guessing credentials) and should trip the same control.
 
 ## Step-by-step (copy these commands)
 **First, get this lab onto your computer.** You need your own copy of the course files. You download them once, then update them each
@@ -169,25 +159,27 @@ when its alert fires; the vulnerable app never gives one.
    ```bash
    for i in $(seq 1 20); do printf 'attempt %s: ' "$i"; curl -s -X POST http://localhost:8111/login-attempt -H 'Content-Type: application/json' -d '{"username": "admin'"$i"'", "success": false, "source_ip": "203.0.113.20"}'; done
    ```
-   All 20 answers say `"alert":false` and `"count_for_key":1`. The vulnerable app counts each
-   (IP, username) pair on its own, so no counter ever reaches the threshold of 3, and it never
-   alerts. Copy the loop command and the last answer into the worksheet.
+   You should see 20 lines, `attempt 1:` to `attempt 20:`, and `"status":"recorded"` in every
+   answer. On a fresh start, attempt 1 says `"count_for_key":1`. Now read `alert`,
+   `count_for_key` and `note` in all the answers. Does the count go up? Is there an alert? Write
+   down what you see, and copy the loop command and the last answer into the worksheet.
 4. **The same spray on the fixed app:**
    ```bash
    for i in $(seq 1 20); do printf 'attempt %s: ' "$i"; curl -s -X POST http://localhost:8112/login-attempt -H 'Content-Type: application/json' -d '{"username": "admin'"$i"'", "success": false, "source_ip": "203.0.113.20"}'; done
    ```
-   Attempts 1 and 2 say `"alert":false` with `"count_for_key"` 1 and then 2. On **attempt 3**
-   the answer says `"alert":true` and contains `"flag":"FLAG{...}"`: the fixed app counts by IP
-   alone, so the third failure from that IP fires the alert. Every later attempt alerts too. That
-   response is the evidence: record it with the loop command and the attempt number where
-   the first alert appeared.
+   You should see 20 lines again. Find the **first** answer with `"alert":true`; it also has
+   `"flag":"FLAG{...}"`. That response is the evidence: record it with the loop command and the
+   attempt number where the first alert appeared. The number is right only on a fresh start. If
+   attempt 1 does not say `"count_for_key":1`, the app still remembers old attempts: run
+   `docker compose restart vulnerable fixed`, wait about 10 seconds, and send the loop again.
 5. **Check that the vulnerable app's counter itself works:** the same username fails 3 times from
    one IP.
    ```bash
    for i in 1 2 3; do printf 'attempt %s: ' "$i"; curl -s -X POST http://localhost:8111/login-attempt -H 'Content-Type: application/json' -d '{"username": "alice", "success": false, "source_ip": "198.51.100.7"}'; done
    ```
-   On attempt 3 you should see `"alert":true`, with no flag. The vulnerable app *can* alert; it
-   just counts by the wrong key, so a spray across many usernames slips past it.
+   On attempt 3 you should see `"alert":true`, with no flag. So the vulnerable app *can* alert.
+   Compare these three requests with the requests in step 3. What is different? Use your answer
+   when you write 2b.
 6. **Stop the apps when you finish.**
    ```bash
    docker compose down
@@ -206,38 +198,17 @@ python3 -m pip install requests             # once, on the host
 python3 exploit.py
 ```
 `exploit.py` runs the main checks in one go (an optional self-check, not a replacement for the
-steps above; the Step-by-step needs no Python). Run it on freshly started apps (`docker compose
-restart vulnerable fixed` first): it picks a random `203.0.113.x` address on each run, so its IP
-will differ from the transcript below, and an address the apps have already seen would make its
-checks fail. Expect two `PASS` lines and exit `0`: the vulnerable app never
-alerts across 20 rotating-username attempts from one IP (no flag leaked), and the fixed app alerts
-exactly on the 3rd attempt with the flag.
+steps above; the Step-by-step needs no Python). It prints the results of the lab, so run it only
+after you finish the steps. Run it on freshly started apps (`docker compose restart vulnerable
+fixed` first): it picks a random `203.0.113.x` address on each run, and an address the apps have
+already seen would make its checks fail. Expect two `PASS` lines and exit `0`.
 
-**Verified (2026-11-04):** The "get this lab" commands (A, B and C) were run as written on 2026-11-08, in bash and in zsh, on a fresh clone. `docker compose up -d --build` was run on this machine (macOS) and
-every command in Step-by-step was run as written, in bash and in zsh (the macOS default shell).
-Windows Git Bash was not tested. The optional environment override was tested; the public default is a shared marker.
-`docker compose restart vulnerable fixed` reset both counters. `exploit.py` then ran from the host
-against the published ports. Real captured output, flag value masked:
-```
-=== VULNERABLE (counter keyed by (source_ip, username)) (http://localhost:8111) — source_ip=203.0.113.20 ===
-[*] attempt  1 username=admin1     -> 200 {'alert': False, 'count_for_key': 1, 'note': 'counter tracked per (source_ip, username) pair', 'status': 'recorded'}
-[*] attempt  2 username=admin2     -> 200 {'alert': False, 'count_for_key': 1, 'note': 'counter tracked per (source_ip, username) pair', 'status': 'recorded'}
-[*] attempt  3 username=admin3     -> 200 {'alert': False, 'count_for_key': 1, 'note': 'counter tracked per (source_ip, username) pair', 'status': 'recorded'}
-...
-[*] attempt 20 username=admin20    -> 200 {'alert': False, 'count_for_key': 1, 'note': 'counter tracked per (source_ip, username) pair', 'status': 'recorded'}
-PASS: vulnerable app never alerted across 20 password-spray attempts from a single source_ip (rotating usernames), no flag leaked
-
-=== FIXED (counter keyed by source_ip alone) (http://localhost:8112) — source_ip=203.0.113.20 ===
-[*] attempt  1 username=admin1     -> 200 {'alert': False, 'count_for_key': 1, 'note': 'counter tracked per source_ip only', 'status': 'recorded'}
-[*] attempt  2 username=admin2     -> 200 {'alert': False, 'count_for_key': 2, 'note': 'counter tracked per source_ip only', 'status': 'recorded'}
-[*] attempt  3 username=admin3     -> 200 {'alert': True, 'flag': 'FLAG{aggregation_key_must_match_the_threat_model}', 'reason': "3 failed attempts from source_ip='203.0.113.20' (usernames vary)", 'status': 'recorded'}
-PASS: fixed app correctly alerted on attempt 3 (3rd failed attempt from source_ip=203.0.113.20), flag = FLAG{aggregation_key_must_match_the_threat_model}
-```
-Exit code `0`. (Attempts 4–19 elided above for brevity — the full attempt-by-attempt lines,
-identically shaped, are in the actual run output.) Negative control confirmed separately:
-3 identical-username failed attempts from one IP against the vulnerable app **does** alert
-(`alert: true`), proving its counter mechanics work — it is specifically the `(ip, username)`
-key choice that misses the password-spray pattern, not a broken counter.
+**Verified (2026-12-23):** `docker compose up -d --build` and every command in Step-by-step were
+run as written on macOS, in bash and in zsh (the macOS default shell). `docker compose restart
+vulnerable fixed` reset both counters. `exploit.py` then ran from the host against the published
+ports: two `PASS` lines, exit code `0`. The "get this lab" commands (A, B and C) were run as
+written on 2026-11-08, in bash and in zsh, on a fresh clone. Windows Git Bash was not tested. This
+page does not show the results of steps 3 and 4: finding them is your task.
 
 **Shared demonstration marker.** No personal `.env` or individual flag is required. Any
 `flag` printed by this simulation is a public example marker; it does not identify the student
@@ -246,11 +217,12 @@ vulnerable and fixed responses, and your own explanation of the security effect.
 may ask you to reproduce and explain the result live. Do not use real credentials in evidence.
 
 ## Deliverable
-The complete vulnerable/fixed response evidence + the attempt number on which the alert fired + a one-paragraph explanation of why
-`(source_ip, username)` is the wrong aggregation key for detecting a password-spray attack,
-while `source_ip` alone correctly catches it. You may answer in Thai or English. Write your
-answers on the **Local09 Answer Sheet** copy in Classroom and click Turn in (no PDF needed). Full
-tasks: `worksheet.md`.
+- **C5R1 (Part 2):** the evidence for 2a (your loop commands, the answers from both apps, and the
+  attempt number of the first alert) and your answer to 2b.
+- **C5R2 (Part 1):** your answers to questions 1–5.
+
+Use your own words. You may answer in Thai or English. Write your answers on the **Local09 Answer
+Sheet** copy in Classroom and click Turn in (no PDF needed). Full tasks: `worksheet.md`.
 
 ## References
 - [CloudTrail event history and console sign-in events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html).
