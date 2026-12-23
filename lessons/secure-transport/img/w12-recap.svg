@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="Week 10: hybrid encryption is good, but a nonce must not repeat. Week 11: a valid signature does not mean it is the same transaction. Week 12, today: a valid encrypted channel does not mean it is the right endpoint. Each week is a good primitive with a missing check.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="760" height="228" role="img" aria-label="Week 10: hybrid encryption is good, but a nonce must not repeat. Week 11: a valid signature does not mean it is a new transaction. Week 12, today: a valid encrypted channel does not mean it is the right endpoint. Each week is a good primitive with a missing check.">
   <title>A good primitive and a missing check</title>
   <style>
     .b  { fill: #fffdf9; stroke: #017BC4; stroke-width: 2 }
@@ -40,8 +40,8 @@
   <rect class="b" x="355" y="60" width="290" height="180" rx="12"/>
   <text class="tb" x="500" y="95">Week 11</text>
   <text class="t" x="500" y="138">a valid signature</text>
-  <text class="ts" x="500" y="170">is not the same</text>
-  <text class="ts" x="500" y="195">transaction</text>
+  <text class="ts" x="500" y="170">does not mean a</text>
+  <text class="ts" x="500" y="195">new transaction</text>
   <rect class="bo" x="685" y="60" width="290" height="180" rx="12"/>
   <text class="to" x="830" y="95">Week 12 (today)</text>
   <text class="t" x="830" y="138">a valid encrypted channel</text>

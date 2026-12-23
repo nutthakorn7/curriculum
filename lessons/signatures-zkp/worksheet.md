@@ -7,7 +7,7 @@
 
 ## Read this first
 
-**What you will do today:** An ECDSA digital signature is two numbers `(r, s)`. Strangely, if `(r, s)` is valid, then there is a **"twin signature" `(r, n−s)`** that is valid in the same way, for the same message and the same key. A pretend bank uses the **hash of the signature** as the transaction number, so it sees the twin as a "new transaction", even though the owner allowed the withdrawal only **once**. You will withdraw again with the twin signature, and then see how the other bank, which accepts only one form of signature, stops it. Remember this: **a valid signature does not always mean the same transaction.**
+**What you will do today:** An ECDSA digital signature is two numbers `(r, s)`. Strangely, if `(r, s)` is valid, then there is a **"twin signature" `(r, n−s)`** that is valid in the same way, for the same message and the same key. A pretend bank uses the **hash of the signature** as the transaction number, so it sees the twin as a "new transaction", even though the owner allowed the withdrawal only **once**. You will withdraw again with the twin signature, and then see how the other bank, which accepts only one form of signature, stops it. Remember this: **a valid signature does not always mean a new transaction.**
 
 **Every step is written the same way:**
 
