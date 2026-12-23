@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 462" role="img" aria-label="You type a message. The app puts it together with the system prompt and sends the text to the model. The model writes a reply. The app puts the reply into an HTML page and your browser shows it.">
+<title>One message through a chatbot app</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="462" fill="#ffffff"/>
+<text class="smb" x="10" y="30" text-anchor="start">YOU TYPE</text>
+<rect class="box" x="10" y="42" width="190" height="150" rx="9"/>
+<text class="txb" x="26" y="76" text-anchor="start">Your message</text>
+<text class="code" x="26" y="108" text-anchor="start">Do you have tea?</text>
+<text class="smb" x="290" y="30" text-anchor="start">THE APP BUILDS THE PROMPT</text>
+<rect class="boxg" x="290" y="42" width="380" height="150" rx="9"/>
+<rect class="boxb" x="302" y="54" width="356" height="70" rx="9"/>
+<text class="bl" x="316" y="78" text-anchor="start">System prompt (the developer)</text>
+<text class="code" x="316" y="99" text-anchor="start">You are CafeBot.</text>
+<text class="code" x="316" y="116" text-anchor="start">Talk only about our menu.</text>
+<rect class="box" x="302" y="130" width="356" height="52" rx="9"/>
+<text class="txb" x="316" y="152" text-anchor="start">User message (you)</text>
+<text class="code" x="316" y="172" text-anchor="start">Do you have tea?</text>
+<text class="smb" x="770" y="30" text-anchor="start">THE MODEL</text>
+<rect class="box" x="770" y="42" width="220" height="330" rx="9"/>
+<text class="txb" x="880" y="170" text-anchor="middle">LLM</text>
+<text class="tx" x="880" y="200" text-anchor="middle">reads text</text>
+<text class="tx" x="880" y="224" text-anchor="middle">writes text</text>
+<text class="sm" x="880" y="262" text-anchor="middle">It does not open files,</text>
+<text class="sm" x="880" y="282" text-anchor="middle">pages or databases itself.</text>
+<text class="smb" x="290" y="240" text-anchor="start">THE APP BUILDS THE PAGE</text>
+<rect class="boxg" x="290" y="252" width="380" height="120" rx="9"/>
+<rect class="boxb" x="302" y="264" width="356" height="52" rx="9"/>
+<text class="bl" x="316" y="286" text-anchor="start">Reply (from the model)</text>
+<text class="code" x="316" y="306" text-anchor="start">Yes, green tea and black tea.</text>
+<text class="tx" x="316" y="350" text-anchor="start">The app puts the reply into HTML.</text>
+<text class="smb" x="10" y="240" text-anchor="start">YOUR BROWSER</text>
+<rect class="box" x="10" y="252" width="190" height="120" rx="9"/>
+<text class="txb" x="26" y="286" text-anchor="start">The page</text>
+<text class="sm" x="26" y="310" text-anchor="start">shows the reply</text>
+<path class="arr" d="M204,117 L286,117"/>
+<path class="arr" d="M674,117 L766,117"/>
+<path class="arr" d="M766,312 L674,312"/>
+<path class="arr" d="M286,312 L204,312"/>
+<text class="or" x="245" y="104" text-anchor="middle">check 1</text>
+<text class="or" x="720" y="299" text-anchor="middle">check 2</text>
+<text class="sm" x="720" y="104" text-anchor="middle">prompt</text>
+<text class="sm" x="720" y="332" text-anchor="middle">reply</text>
+<text class="sm" x="245" y="332" text-anchor="middle">HTML</text>
+<rect class="boxo" x="10" y="394" width="980" height="58" rx="9"/>
+<text class="txb" x="28" y="429" text-anchor="start">The app has two places to check:</text>
+<text class="tx" x="290" y="429" text-anchor="start">before the model (1) and after the model (2). Both checks are normal code that you write.</text>
+</svg>
