@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 486" role="img" aria-label="The OWASP Top 10 for LLM Applications, 2025 edition, as a map of where each item shows up in this week. Solid orange tiles are the shared local mock core, dashed blue tiles are written or discussion only, grey tiles are not covered this week. LLM01 Prompt Injection, hands-on: Task 1 on port 8082; Agent Breaker and indirect-injection Task 3 are optional extensions. LLM02 Sensitive Information Disclosure, hands-on: Task 1 leaks the FLAG; the fix, redact_secret, is checked in Task 5. LLM03 Supply Chain: not this week; software supply chain was Week 12. LLM04 Data and Model Poisoning: not this week. LLM05 Improper Output Handling, hands-on: Task 2 reflected XSS; the fix, escape, is checked in Task 5. LLM06 Excessive Agency, written: worksheet Part 2 question 5, on tools, MCP and least privilege. LLM07 System Prompt Leakage, new in 2025: it is why Task 1 works, because the secret sits in SYSTEM_PROMPT, local mock observation: LLM01 leading to LLM02. LLM08 Vector and Embedding Weaknesses: discussion, the RAG side of optional Task 3. LLM09 Misinformation: not this week. LLM10 Unbounded Consumption: discussion only, runaway agent cost, no task. Footer: use the 2025 taxonomy for this course; local mock results do not establish real LLM, RAG or tool security.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 486" role="img" aria-label="The OWASP Top 10 for LLM Applications, 2025 edition, as a map of where each item shows up in this week. Solid orange tiles are the shared local mock core, dashed blue tiles are written or discussion only, grey tiles are not covered this week. LLM01 Prompt Injection, hands-on: Core task 1 on port 8082; Agent Breaker and indirect-injection optional Task 3 are optional extensions. LLM02 Sensitive Information Disclosure, hands-on: Core task 1 leaks the FLAG; the fix, redacting the secret, is Core tasks 3 and 4. LLM03 Supply Chain: not this week; software supply chain was Week 12. LLM04 Data and Model Poisoning: not this week. LLM05 Improper Output Handling, hands-on: Core task 2 reflected XSS; the fix, escaping the reply, is Core tasks 3 and 4. LLM06 Excessive Agency, written: worksheet Part 2 question 5, on tools, MCP and least privilege. LLM07 System Prompt Leakage, new in 2025: it is why Core task 1 works, because the secret sits in SYSTEM_PROMPT, local mock observation: LLM01 leading to LLM02. LLM08 Vector and Embedding Weaknesses: discussion, the RAG side of optional Task 3. LLM09 Misinformation: not this week. LLM10 Unbounded Consumption: discussion only, runaway agent cost, no task. Footer: use the 2025 taxonomy for this course; local mock results do not establish real LLM, RAG or tool security.">
   <title>OWASP LLM Top 10 (2025) — where each one shows up this week</title>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -62,13 +62,13 @@
   <!-- LEFT COLUMN: LLM01-05 -->
   <rect class="box hands lesson-step" x="16" y="70" width="336" height="66" rx="8"/>
   <text class="idO"  x="28" y="91">LLM01</text><text class="nm" x="80" y="91">Prompt Injection</text>
-  <text class="chipO" x="28" y="110">Task 1 — local mock (:8082)</text>
-  <text class="note"  x="28" y="127">Task 3 / Agent Breaker: optional</text>
+  <text class="chipO" x="28" y="110">Core task 1 — local mock (:8082)</text>
+  <text class="note"  x="28" y="127">optional: Task 3, Agent Breaker</text>
 
   <rect class="box hands lesson-step lesson-second" x="16" y="144" width="336" height="66" rx="8"/>
   <text class="idO"  x="28" y="165">LLM02</text><text class="nm" x="80" y="165">Sensitive Information Disclosure</text>
-  <text class="chipO" x="28" y="184">Task 1 leaks FLAG{…}</text>
-  <text class="note"  x="28" y="201">fix redact_secret() — checked in Task 5</text>
+  <text class="chipO" x="28" y="184">Core task 1 leaks FLAG{…}</text>
+  <text class="note"  x="28" y="201">fix: redact the secret — Core tasks 3 and 4</text>
 
   <rect class="box none" x="16" y="218" width="336" height="66" rx="8"/>
   <text class="idN"  x="28" y="239">LLM03</text><text class="nmN" x="80" y="239">Supply Chain</text>
@@ -81,8 +81,8 @@
 
   <rect class="box hands lesson-step lesson-third" x="16" y="366" width="336" height="66" rx="8"/>
   <text class="idO"  x="28" y="387">LLM05</text><text class="nm" x="80" y="387">Improper Output Handling</text>
-  <text class="chipO" x="28" y="406">Task 2 — reflected XSS on :8082</text>
-  <text class="note"  x="28" y="423">fix escape() — checked in Task 5</text>
+  <text class="chipO" x="28" y="406">Core task 2 — reflected XSS on :8082</text>
+  <text class="note"  x="28" y="423">fix: escape the reply — Core tasks 3 and 4</text>
 
   <!-- RIGHT COLUMN: LLM06-10 -->
   <rect class="box talk" x="368" y="70" width="336" height="66" rx="8"/>
@@ -93,13 +93,13 @@
   <rect class="box talk" x="368" y="144" width="336" height="66" rx="8"/>
   <text class="idB"  x="380" y="165">LLM07</text><text class="nm" x="432" y="165">System Prompt Leakage</text>
   <rect class="newb" x="604" y="154" width="38" height="15" rx="3"/><text class="newt" x="623" y="165" text-anchor="middle">NEW</text>
-  <text class="chipB" x="380" y="184">why Task 1 works: secret in SYSTEM_PROMPT</text>
+  <text class="chipB" x="380" y="184">why Core task 1 works: secret in SYSTEM_PROMPT</text>
   <text class="note"  x="380" y="201">local mock: LLM01 → LLM02</text>
 
   <rect class="box talk" x="368" y="218" width="336" height="66" rx="8"/>
   <text class="idB"  x="380" y="239">LLM08</text><text class="nm" x="432" y="239">Vector &amp; Embedding Weaknesses</text>
-  <text class="chipB" x="380" y="258">discussion: the RAG side of Task 3</text>
-  <text class="note"  x="380" y="275">Task 3: optional design exercise</text>
+  <text class="chipB" x="380" y="258">discussion: documents the bot reads (RAG)</text>
+  <text class="note"  x="380" y="275">optional Task 3: design exercise</text>
 
   <rect class="box none" x="368" y="292" width="336" height="66" rx="8"/>
   <text class="idN"  x="380" y="313">LLM09</text><text class="nmN" x="432" y="313">Misinformation</text>

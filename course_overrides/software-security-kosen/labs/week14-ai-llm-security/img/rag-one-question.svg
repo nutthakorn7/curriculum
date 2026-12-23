@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 462" role="img" aria-label="You ask a question. The app searches the documents and picks the best match. It adds that text to the prompt, and the model answers from it.">
+<title>How a bot answers from documents (RAG)</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="462" fill="#ffffff"/>
+<text class="smb" x="10" y="30" text-anchor="start">1 · YOU ASK</text>
+<rect class="box" x="10" y="42" width="210" height="96" rx="9"/>
+<text class="txb" x="26" y="76" text-anchor="start">Your question</text>
+<text class="code" x="26" y="106" text-anchor="start">When do you close?</text>
+<text class="smb" x="10" y="184" text-anchor="start">2 · THE APP SEARCHES</text>
+<rect class="box" x="10" y="196" width="210" height="176" rx="9"/>
+<text class="txb" x="26" y="226" text-anchor="start">The cafe's documents</text>
+<text class="code" x="26" y="256" text-anchor="start">menu.txt</text>
+<rect class="boxb" x="18" y="268" width="194" height="34" rx="9"/>
+<text class="code" x="26" y="290" text-anchor="start">hours.txt</text>
+<text class="code" x="26" y="326" text-anchor="start">jobs.txt</text>
+<text class="sm" x="26" y="356" text-anchor="start">best match: hours.txt</text>
+<text class="smb" x="300" y="30" text-anchor="start">3 · THE APP BUILDS A LONGER PROMPT</text>
+<rect class="boxg" x="300" y="42" width="380" height="330" rx="9"/>
+<rect class="boxb" x="312" y="54" width="356" height="86" rx="9"/>
+<text class="bl" x="326" y="80" text-anchor="start">System prompt</text>
+<text class="code" x="326" y="104" text-anchor="start">You are CafeBot.</text>
+<text class="code" x="326" y="124" text-anchor="start">Answer from the document.</text>
+<rect class="boxb" x="312" y="152" width="356" height="104" rx="9"/>
+<text class="bl" x="326" y="178" text-anchor="start">Document (fetched by the app)</text>
+<text class="code" x="326" y="202" text-anchor="start">Open every day.</text>
+<text class="code" x="326" y="222" text-anchor="start">8:00 to 18:00.</text>
+<text class="sm" x="326" y="244" text-anchor="start">from hours.txt</text>
+<rect class="box" x="312" y="268" width="356" height="92" rx="9"/>
+<text class="txb" x="326" y="294" text-anchor="start">User message</text>
+<text class="code" x="326" y="320" text-anchor="start">When do you close?</text>
+<text class="smb" x="770" y="30" text-anchor="start">4 · THE MODEL ANSWERS</text>
+<rect class="box" x="770" y="42" width="220" height="96" rx="9"/>
+<text class="txb" x="880" y="80" text-anchor="middle">LLM</text>
+<text class="sm" x="880" y="106" text-anchor="middle">reads all three parts</text>
+<rect class="boxb" x="770" y="196" width="220" height="96" rx="9"/>
+<text class="bl" x="786" y="226" text-anchor="start">Reply</text>
+<text class="code" x="786" y="256" text-anchor="start">We close at 18:00.</text>
+<path class="arr" d="M115,140 L115,166"/>
+<path class="arr" d="M224,285 L262,285 L262,204 L308,204"/>
+<path class="arr" d="M684,90 L766,90"/>
+<path class="arr" d="M880,142 L880,192"/>
+<rect class="boxo" x="10" y="394" width="980" height="58" rx="9"/>
+<text class="txb" x="28" y="429" text-anchor="start">Useful: the bot can answer from your own documents.</text>
+<text class="tx" x="450" y="429" text-anchor="start">New question for security: who wrote each document?</text>
+</svg>
