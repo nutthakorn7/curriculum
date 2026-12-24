@@ -1,7 +1,7 @@
 # Worksheet — {{ slot_label }}: Load Balancing & Auto-Scaling Under Load
 
-This lesson is **Block 1** per `course-plan.md`'s block table. Section A = Block 1 **AIR-Sec**;
-Section B = Block 1 **Conventional**. Complete only the part assigned to your section this block.
+**Your part:** room **C5R1** does **Part 1 (Conventional)**. Room **C5R2** does **Part 2
+(AIR-Sec)**. Do only the part for your room.
 
 **Language:** you may answer in Thai or English. Keep AWS names (load balancer, target group, Auto
 Scaling Group) and the endpoint names (`/generate-load`, `X-Api-Key`) in English. Short, clear
@@ -56,10 +56,9 @@ radius") one leaked key can do?
 
 ## Submit
 Write your answers on the **Local05 Answer Sheet** that Classroom copies for you, then click
-**Turn in** on Local 05 (no PDF needed). AIR-Sec-arm students fill in Part 2: the 2a lab
-evidence, plus the 2b and 2c answers. Conventional-arm students fill in Part 1
-only.
+**Turn in** on Local 05 (no PDF needed). Room C5R1 fills in Part 1 only. Room C5R2 fills in Part 2:
+the 2a lab evidence, plus the 2b and 2c answers.
 
-- **Due:** before the start of the next week's class (the due date on the Classroom assignment).
+- **Due:** Monday 18 January 2027, 23:59 (the due date on the Classroom assignment).
 - **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.

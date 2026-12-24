@@ -19,12 +19,15 @@ bug) / general data-protection misconfiguration category.
 2. **Week 08** — study Cloud Foundations Module 9 and use the Week 08 S3 supplement slide for
    replication and recovery. Complete the remaining questions in your assigned Part during the
    45–60 minute local workshop. This add-on needs no extra AWS console lab or Docker.
-3. **Submit** — complete the Local04 Answer Sheet in the Week 08 Classroom Assignment by its
-   posted deadline; see [SUBMISSION.md](../../SUBMISSION.md).
+3. **Submit by Mon 4 Jan 2027, 23:59** — fill in the **Local04 Answer Sheet** copy in Classroom
+   (Local 04, under Week 08) → see [SUBMISSION.md](../../SUBMISSION.md).
 
-For Week 07, Conventional students can work on Part 1 Questions 1, 2 and 4. AIR-Sec students
-can find their variant and work on its versioning or lifecycle claim if applicable. Leave the
-replication and recovery questions or claim until the Week 08 workshop teaches them.
+**Your part:** room **C5R1** does **Part 1 (Conventional)**. Room **C5R2** does **Part 2
+(AIR-Sec)**.
+
+For Week 07, room C5R1 can work on Part 1 Questions 1, 2 and 4. Room C5R2 can find their variant
+and work on it if it is about versioning or lifecycle. Leave the replication and recovery
+questions or claim until the Week 08 workshop teaches them.
 
 ## Get this lab onto your computer
 You need your own copy of the course files. You download them once, then update them each

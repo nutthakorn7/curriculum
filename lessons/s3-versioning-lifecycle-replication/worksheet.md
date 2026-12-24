@@ -1,7 +1,7 @@
 # Worksheet — {{ slot_label }}: S3 Versioning, Lifecycle, and Cross-Region Replication
 
-This lesson is **Block 1** per `course-plan.md`'s block table. Section A = Block 1 **AIR-Sec**;
-Section B = Block 1 **Conventional**. Complete only the part assigned to your section this block.
+**Your part:** room **C5R1** does **Part 1 (Conventional)**. Room **C5R2** does **Part 2
+(AIR-Sec)**. Do only the part for your room.
 
 **Language:** you may answer in Thai or English. Keep AWS names (S3, versioning, lifecycle rule,
 storage class, cross-region replication) in English. Short, clear answers are enough: 2–4
@@ -10,13 +10,13 @@ sentences per question.
 ## Weekly scope
 
 - **Week 07:** Complete the assigned Cloud Foundations Module 8 database lab. In the local
-  workshop, learn versioning and lifecycle from the Week 07 S3 supplement slides. Conventional
-  students can answer Part 1 Questions 1, 2 and 4. AIR-Sec students can identify their variant
-  and work on a versioning or lifecycle claim if that is their assigned variant.
+  workshop, learn versioning and lifecycle from the Week 07 S3 supplement slides. Room C5R1 can
+  answer Part 1 Questions 1, 2 and 4. Room C5R2 can find their variant and work on it if it is
+  about versioning or lifecycle.
 - **Week 08:** Study Cloud Foundations Module 9. Learn replication and recovery from the Week 08
-  S3 supplement slide before answering those questions. Conventional students complete Part 1
-  Question 3; AIR-Sec students finish Part 2a and 2b and prepare for the Part 2c viva. Submit
-  only your assigned Part in the Week 08 Classroom Assignment by its posted deadline.
+  S3 supplement slide before answering those questions. Room C5R1 completes Part 1 Question 3.
+  Room C5R2 finishes Part 2a and 2b and prepares for the Part 2c viva. Submit only the part for
+  your room, in Local 04 under Week 08 in Classroom, by **Monday 4 January 2027, 23:59**.
 
 ## Part 1 — Conventional arm (short answers)
 
@@ -95,10 +95,10 @@ assumption was wrong?"
 
 ## Submit
 Write your answers on the **Local04 Answer Sheet** that Classroom copies for you, then click
-**Turn in** on Local 04 (no PDF needed). AIR-Sec-arm students fill in Part 2: the variant, the
-error and its correction from 2a, plus the 2b answer. The viva (2c) is a live spot-check during
-lab time or office hours, not a written answer. Conventional-arm students fill in Part 1 only.
+**Turn in** on Local 04 (no PDF needed). Room C5R1 fills in Part 1 only. Room C5R2 fills in Part 2:
+the variant, the error and its correction from 2a, plus the 2b answer. The viva (2c) is a live
+spot-check during lab time or office hours, not a written answer.
 
-- **Due:** before the start of the next week's class (the due date on the Classroom assignment).
+- **Due:** Monday 4 January 2027, 23:59 (the due date on the Classroom assignment).
 - **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.

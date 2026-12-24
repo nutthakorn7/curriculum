@@ -20,9 +20,10 @@ outright.
    learn the actual ALB, target-group and ASG console workflow. Then start this local simulation
    with the **Step-by-step** below (`docker compose up -d --build`). Its Flask counter stands in
    for an Auto Scaling Group's `current_instances`; it does not create real AWS capacity.
-3. **Week 10 and submission** — finish your assigned Part and submit the Local05 Answer Sheet in
-   Classroom by its posted deadline. The Conventional room does Part 1; the AIR-Sec room does
-   Part 2 and submits the request/response evidence. See [SUBMISSION.md](../../SUBMISSION.md).
+3. **Submit by Mon 18 Jan 2027, 23:59** — finish at home (Week 10 has no class) and fill in the
+   **Local05 Answer Sheet** copy in Classroom. Room **C5R1** does **Part 1 (Conventional)**. Room
+   **C5R2** does **Part 2 (AIR-Sec)** and includes the request/response evidence. See
+   [SUBMISSION.md](../../SUBMISSION.md).
 
 ## Objectives
 - Explain, in your own words, how a **load balancer**, its **target group(s)**, and an
