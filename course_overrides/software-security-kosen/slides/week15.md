@@ -3,6 +3,12 @@ marp: true
 theme: default
 paginate: true
 header: "Software Security 2 · 02005094 · Week 15"
+style: |
+  section.pic { padding: 58px 36px 12px; }
+  section.pic h2 { font-size: 30px; margin: 0 0 4px; }
+  section.pic img { height: 556px; width: auto; }
+  section.fit22 { font-size: 22px; }
+  section.fit22 td, section.fit22 th { padding: 5px 10px; }
 ---
 
 <!-- Current KOSEN class: 150 minutes = quiz/review10 + brief15 + shared practical100 + debrief20 + capture5. Full deck is pre-class/reference; select only the short live explanation. Both versions: common60 plus Conventional40 OR AIR20/10/10. Viva verifies existing work, no extra score or automatic-zero gate. -->
@@ -18,15 +24,38 @@ Software Security 2 · Tuesday 16 February 2027, 09:05–11:50
 
 ## Today
 
-- Security in the CI/CD pipeline
+- Security checks that run by themselves after every push (**CI**)
 - Logging, monitoring & alerting
 - Failing safely
 - Vulnerability mgmt & disclosure
-- 🎮 Game: **Break the Build** (Red vs Blue)
+- 🎮 Optional game: **Break the Build** (Red vs Blue), 0 points
 
-<!-- Roadmap, 1 min. The required local core compares fail-open and fail-closed behavior, implements a student authorization/logging control, and records the same checker red then green. The full Red/Blue scanner game is extension practice. -->
+<!-- Roadmap. Path for the 15 minutes: Start here 1, One push 1.5, Red or green 1.5, Two questions 1, Log line 2, Exception 2, When the check breaks 2, Today's lab 2. That is 13 minutes, and 2 for questions and changing slides. The other slides are for reading at home, for the lab and for the debrief. The required local core compares fail-open and fail-closed behavior, implements a student authorization/logging control, and records the same checker red then green. The full Red/Blue scanner game is extension practice. -->
 
 ---
+
+<!-- _class: fit22 -->
+
+## Start here: words for a pipeline
+
+| Word | In plain words | Example |
+|---|---|---|
+| **Commit** | one saved change in git | "tea costs 45 now" |
+| **Push** | send your commits to GitHub | `git push` |
+| **Pull request (PR)** | "please add my change to the main code" | a page on GitHub |
+| **CI** | a computer runs your checks after every push | GitHub Actions |
+| **Pipeline** | the list of all checks | `security-ci.yml` |
+| **Job**, **step** | a job is a list of steps, done in order | get the code, run the tests |
+| **Green**, **red** | every check that ran passed, or one said no | ✓ or ✗ next to your commit |
+| **Gate** | a check that can turn the run red | "any test fails: red" |
+
+> **DevSecOps** = put the security checks into the pipeline, next to the normal tests
+
+<!-- FOUNDATION, in-class core, ~1 min. Students have pushed code to their fork every week, so commit and push are known. New today: a computer reacts to the push. CI is short for continuous integration. Ask: who runs your checks now, and what happens on the day you forget? -->
+
+---
+
+<!-- _class: fit22 -->
 
 ## The whole course in one pipeline
 
@@ -39,6 +68,39 @@ Software Security 2 · Tuesday 16 February 2027, 09:05–11:50
 <!-- The story spine one last time: W13's image and IAM mistakes and W14's injection and XSS are exactly what this pipeline is built to catch on every push. The synthesis slide — walk back through the term: every tool we used by hand now runs automatically on every PR. Manual scanning doesn't scale and humans forget; pipelines don't. ~4 min. -->
 
 ---
+
+<!-- _class: pic -->
+
+## One push, step by step
+
+![You change the code, commit and push. A clean computer starts and runs one job, step by step: get your code, install what the code needs, run the check. If every check that ran passed, you see green. If a check said no, you see red and the log shows which one. You fix it and push again. A pipeline can have many jobs, and they run side by side.](img/ci-one-push.svg)
+
+<!-- FOUNDATION, in-class core, ~1.5 min. Follow one small change from left to right. The clean computer matters: "it works on my laptop" is not enough, because nothing from your laptop is there except the code you pushed. Step 3 is an ordinary command that students can type themselves; that is exactly what they do today. Red is not a punishment: it is the pipeline working. Steps inside one job run in order, and jobs normally run side by side; a later picture shows three jobs. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result: how CI knows red or green
+
+Every program gives a number when it ends: the **exit code**. Type `echo $?` right after the command to see it.
+
+| We ran | Exit code | As a step in CI |
+|---|---|---|
+| `python3 -c 'print("tea")'` | 0 | green |
+| `python3 -c 'print(1/0)'` | 1 | red |
+| `python3 check_student.py`, nothing written yet | 1 | red |
+| `python3 check_student.py`, finished code | 0 | green |
+
+- **0** = success. Any other number = failure
+- CI does not read the text on the screen. It looks at this number
+- Today you run the check yourself. In CI, the same command is one step
+
+<!-- EVIDENCE, in-class core, ~1.5 min. Exit codes from a real run on 2026-12-24; the last column is the GitHub Actions rule (zero = success, any other number = failure, see "Setting exit codes for actions" in the GitHub docs), not a run on GitHub. Say it with the hands: the program ends, the number goes to CI, the light changes. The file student-check-ci.yml in the lab folder has exactly this step, and it is optional. -->
+
+---
+
+<!-- _class: pic -->
 
 ## One push, three jobs
 
@@ -83,6 +145,33 @@ gate-check
 
 ---
 
+## Two questions at the door
+
+You know this from Week 6. A cafe has a room for managers.
+
+| | Who are you? | May you go in? | Door |
+|---|---|---|---|
+| **No card** | we do not know | not asked | closed |
+| **bob**, works here | bob | no, not a manager | closed |
+| **alice**, manager | alice | yes | open |
+
+- Question 1 = **authentication** (authn) · question 2 = **authorization** (authz)
+- In the lab log, `event=authz_failure` means "the door said no", and `reason=` says why
+
+<!-- FOUNDATION, in-class core, ~1 min. Recap of Week 6. A token is like a card: first see who holds it, then check what this person may do. The same two names come back in the lab as alice-token and bob-token, and "manager" is "admin" there. The last bullet prevents a common question about the word authz in the lab log: the event is the decision at the door; the reason says which question had no good answer. -->
+
+---
+
+<!-- _class: pic -->
+
+## How to read a log line
+
+![One log line from the door of a cafe, split into six parts. When: 2027-02-16 02:20:11, in UTC. How important: level=WARNING. What happened: event=entry. What was the answer: outcome=deny. Who: subject=bob. Why: reason=not_a_manager. The same names come back in many lines, so a program can search the log, count the lines and send an alert.](img/log-line.svg)
+
+<!-- FOUNDATION, in-class core, ~2 min. Read the grey line once as a whole, then box by box. Ask: which box would you count to find somebody who tries the door 200 times in one night? A log is a record of what happened, monitoring means that somebody or something reads it, and an alert says "look at this now". A line has only the fields that fit: not every line has a subject or a reason. The lab containers write the time in UTC, so a line from 09:20 Thai time says 02:20; the students' own stamp says +07. In the lab there is one more field, src_ip, the address that the service saw. -->
+
+---
+
 ## Logging, monitoring, alerting
 
 - **A09:2025** — without logs you can't detect or respond
@@ -91,6 +180,27 @@ gate-check
 - Alert on suspicious patterns
 
 <!-- Shift from prevention to detection. A09 (logging/monitoring failures) is a Top 10 risk because you can't respond to what you can't see. The CWE-532 point is graded (Part 2 Q4) and easy to skip if you only say "log security events" — a log line that captures the bad token has just created a new secrets-in-logs problem. Recall W6: we read attacker actions FROM logs — but only if they were logged. ~4 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## What stays out of the log
+
+Many people and programs read a log, and it is kept for a long time.
+
+| Write this | Leave this out |
+|---|---|
+| when it happened | the password or the token |
+| who: a user name | the whole request |
+| the answer: allow or deny | the text of an error message |
+| why: one short, fixed word | personal data that nobody needs |
+| the type of an error | |
+
+- Test for every field: "Can I still use this line if a stranger reads it?"
+- An error message can repeat what the user typed. The exception page shows an example
+
+<!-- FOUNDATION, reference, ~1.5 min. A log helps only if it has enough to act on and nothing worth stealing. Ask: who can open the log of your own project? Many teams log too much on the first day, because they copy the whole request. -->
 
 ---
 
@@ -130,6 +240,42 @@ gate-check
 
 ---
 
+<!-- _class: fit22 -->
+
+## What is an exception?
+
+An **exception** is an error while the program runs. If your code does not catch it, the script stops.
+
+```python
+prices = {"tea": 40, "cake": 65}
+print(prices["tea"])           # 40
+print(prices.get("juice"))     # None
+try:
+    print(prices["juice"])
+except Exception as e:
+    print(type(e).__name__)    # KeyError
+    print(e)                   # 'juice'
+print("still running")         # still running
+```
+
+- `prices["juice"]`: there is no juice, so Python raises an exception
+- `prices.get("juice")`: there is no juice, so you get `None`. No exception
+- `except` says what happens next. **You** write that decision
+
+<!-- FOUNDATION, in-class core, ~2 min. The comments are the real output, run on 2026-12-24. Go line by line and let students say the output first. Two small points for later: the same missing item gives None in one style and an exception in the other, and the message is the word that was typed, so a log should keep the type and not the message. Ask: what should a cafe do when the price is missing, sell it for free or not sell it? -->
+
+---
+
+<!-- _class: pic -->
+
+## When the check itself breaks
+
+![A door with a card reader and three cases. A manager's card: the door opens. A card we do not know: the door stays closed. The reader is broken: there is no answer at all, and the door can fail open, so it opens, or fail closed, so it stays closed. Somebody must choose case 3 before it happens. Question: what if the code treats an unknown card as an error?](img/check-breaks-door.svg)
+
+<!-- FOUNDATION, in-class core, ~2 min. Cases 1 and 2 are the check doing its job. Case 3 is different: there is no answer. Both choices can be right: a fire exit fails open, because people must get out; a room with money fails closed; a login or an admin page fails closed. The danger is when nobody chose. End with the question in the grey bar and do not answer it. Students find the answer in Core task 1, and they explain it in their own words. -->
+
+---
+
 ## Fail safely
 
 - **A10:2025** — mishandled errors leak info / fail open
@@ -137,6 +283,32 @@ gate-check
 - Don't expose stack traces / secrets in errors
 
 <!-- A design principle that recurs: when something breaks, DENY (fail closed), don't accidentally grant access (fail open). Verbose errors leak schema/secrets (recall W4 error-based enumeration). ~3 min. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result: bob is not an admin
+
+We sent bob's token to both lab services.
+
+```bash
+curl -s localhost:8090/admin -H 'Authorization: bob-token'
+curl -s localhost:8091/admin -H 'Authorization: bob-token'
+```
+
+| | :8090 insecure | :8091 secure |
+|---|---|---|
+| **Answer** | `{"error":"forbidden"}` (403) | `{"error":"forbidden"}` (403) |
+| **Web server log** | `"GET /admin HTTP/1.1" 403 -` | `"GET /admin HTTP/1.1" 403 -` |
+| **Security log** | nothing | `event=authz_failure outcome=deny subject=bob src_ip=… reason=not_admin` |
+
+- The check worked and said no, on both
+- Only one service wrote down **who** and **why**
+
+> In Core task 1 you send other requests. Do both services still agree?
+
+<!-- EVIDENCE, reference for the start of Core task 1, ~1.5 min. Show it for about 1 minute once most students have both services running, then go back to the task list. Real run on 2026-12-24, containers from this week's lab image. The two answers are the same, so a test with bob alone would say that both services are fine. That is the point of the question at the end. Do not answer it. -->
 
 ---
 
@@ -150,11 +322,104 @@ gate-check
 
 ---
 
+## Today's lab: four core tasks
+
+> 📋 **Worksheet 15** — `labs/week15-devsecops-pipeline/worksheet.md` · 100 minutes, on your own machine
+
+- **Core task 1 (20 min):** ask both services for `/admin` and compare the answers
+- **Core task 2 (30 min):** run `python3 check_student.py` before you edit: **red**. Write one line about each of its four tests
+- **Core task 3 (40 min):** write `authorize()` and `event_fields()` in `student_task.py`, then run the same check: **green**
+- **Core task 4 (10 min):** explain what green proves and does not prove, here and in CI
+- After that: your written section (40 points). The scanner pipeline is extra practice, 0 points
+
+<!-- In-class core, ~2 min: leave it up when the lab starts. Images were built before class: docker compose up --no-build --pull never. Window A keeps running and shows the logs; type the curl commands in a second window. Students keep the red result before they edit, because they need red and green in the evidence. Public demo flags are observations, not personal proof. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## How to read a test
+
+```python
+def test_known_item(self):
+    self.assertEqual(price("tea"), 40)
+```
+
+| Check | It passes when |
+|---|---|
+| `assertEqual(a, b)` | `a` and `b` are the same |
+| `assertTrue(x)` | `x` is true |
+| `assertFalse(x)` | `x` is false |
+| `assertNotIn(a, b)` | `a` is not inside `b` |
+
+- Read three parts: the **name** (`test_known_item`), the **call** (`price("tea")`), the **expected answer** (`40`)
+- **FAIL** = the check said no. **ERROR** = the code stopped with an exception
+
+> Which questions about `price()` does this test not ask?
+
+<!-- FOUNDATION, reference for Core task 2, ~2 min. Students write one line per test, so they need a way to read one: name, call, expected answer. The four checks in the table are the ones in check_student.py. FAIL and ERROR are known from Week 14. The question at the end prepares Core task 4: juice, an empty name, a broken price list. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Python you need for Core task 3
+
+```python
+def ask(lookup, item):             # lookup is a function: you can call it
+    return lookup(item)
+print(ask(prices.get, "tea"))      # 40
+
+def greet(name=None):              # no name given: name is None
+    print(name)
+greet()                            # None
+
+bill = {"item": "tea"}
+bill["note"] = "no sugar"          # add one key
+print(bill)                        # {'item': 'tea', 'note': 'no sugar'}
+
+print("tea" in {"tea", "cake"})    # True
+```
+
+- `try`, `except` and `type(e).__name__`: see "What is an exception?"
+- Use `return`, not `print`: the checker needs the value
+- Replace the line `raise NotImplementedError(...)` with your code
+
+<!-- FOUNDATION, reference for Core task 3, ~2 min. Four separate pieces, run on 2026-12-24, with prices from the exception page. They are not the solution: students decide how to put them together. The piece most students miss is the first one, a function that arrives as an argument. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## Result: what the checker says
+
+We ran `python3 check_student.py` on seven versions of `student_task.py`:
+
+| Version | Tests passed | Last line |
+|---|---|---|
+| 1 · nothing written yet | 0 of 4 | `FAILED (errors=4)` |
+| 2 · only `authorize()` finished | 3 of 4 | `FAILED (errors=1)` |
+| 3 · no `try` in `authorize()` | 3 of 4 | `FAILED (errors=1)` |
+| 4 · `authorize()` says yes to everyone | 2 of 4 | `FAILED (failures=2)` |
+| 5 · `authorize()` says no to everyone | 3 of 4 | `FAILED (failures=1)` |
+| 6 · the log record has the error message in it | 3 of 4 | `FAILED (failures=1)` |
+| 7 · both functions finished | 4 of 4 | `OK` |
+
+- In versions 3, 4 and 5, `event_fields()` was finished
+- The same last line can mean a different problem. Read the **test name** above it
+- "No to everyone" also locks out the people who must get in
+
+<!-- EVIDENCE, reference for Core task 3, ~2 min. Real runs on private copies, 2026-12-24. Use it when a student says "I have one error left": versions 2 and 3 end with the same line, but the work that is left is different. -->
+
+---
+
+<!-- _class: pic -->
+
 ## One decision, made twice
 
-![Two panels showing the same yes-or-no decision at two different times. Build time: the CI gate's HIGH/CRITICAL severity filter, not the scanner itself, decides what a build refuses — root user (DS-0002, HIGH) is caught, :latest (DS-0001, MEDIUM) slips past the filter. Run time: the /admin handler makes the identical decision on an exception — fail-open returns 200 and logs nothing (silent bypass, A09); fail-closed returns 403 and logs event=authz_failure without ever logging the token itself (CWE-532). At build time, letting MEDIUM through is a risk decision — fine if someone made it on purpose, a gap if nobody looked. At run time, the except branch that returns 200 is the actual fail-open bug: A10, CWE-636.](img/fail-closed.svg)
+![Two panels. Build time, the CI gate: a Dockerfile with USER root (DS-0002, HIGH) fails the build, while a base image tagged latest (DS-0001, MEDIUM) passes, because the Trivy gate only fails on HIGH and CRITICAL. Run time, GET /admin with no token: insecure_service.py raises KeyError and its except branch returns 200 with the flag; secure_service.py gets None, denies with 403 and logs event=authz_failure without the token. If something else breaks, its except branch also denies and logs only the error type.](img/fail-closed-slide.svg)
 
-<!-- The synthesis slide, and arguably the whole course's closing argument: "secure by default" means someone has to have DECIDED the default, twice here — once in YAML severity filters, once in an except block. Keep the two apart: a severity threshold is a policy someone can defend (or not), while an except branch that grants access on error is a bug (A10, CWE-636). Walk both panels, land on the bottom line before the game. ~5 min. -->
+<!-- Debrief slide: it shows the line that Core task 1 asks for, so show it after students have their own. Somebody has to decide the default, twice here: once in the severity filter of the gate, once in an except block. Keep the two apart. A threshold is a policy that somebody can defend, or not; an except branch that gives access is a bug (A10, CWE-636). In the secure service a missing token is not an error: .get() gives None and the code denies. Its except branch is for everything else, and it denies too. ~3 min. -->
 
 ---
 
@@ -166,7 +431,17 @@ Pick a token. Both real services answer, and you see what each one logs.
 fail-open
 ```
 
-<!-- Interactive companion to the diagram above; every response and log line was captured from the real :8090/:8091 containers. Click "no token" (8090 leaks, 8091 logs a WARNING), then "user, not admin" (both deny: the bug lives only on the error path), then "real admin" (both unlock). ~3 min. -->
+<!-- Debrief, after Core task 1. Interactive companion to the diagram above; every response and log line was captured from the real :8090/:8091 containers. Click "no token" (8090 leaks, 8091 logs a WARNING), then "user, not admin" (both deny: the bug lives only on the error path), then "real admin" (both unlock). ~3 min. -->
+
+---
+
+<!-- _class: pic -->
+
+## Core task 1 at a glance
+
+![Core task 1 at a glance. Build the lab image before class; Flask is already inside it. From the lab folder, docker compose up --no-build --pull never starts two containers from that image, both mounting the lab folder: insecure_service.py on localhost:8090 and secure_service.py on localhost:8091. Send both the same GET /admin with no token. :8090 answers 200 with the panel and the FLAG, because the USERS dictionary lookup raises KeyError and the except branch grants access; its log shows only a 200 access line. :8091 answers 403 forbidden and logs a WARNING on the security logger (event=authz_failure outcome=deny reason=unauthenticated). Then prove the fix keeps admins in: alice-token still unlocks :8091, and the local positive/negative controls check both. Submit the three responses, the log line and the line that fails open; a local run returns the public demo flag.](img/lab-at-a-glance-kosen.svg)
+
+<!-- Debrief slide: it shows the answers of Core task 1, so show it after students have their own. For the start of the lab use the task list. ~2 min. -->
 
 ---
 
@@ -177,9 +452,11 @@ fail-open
 - **Score:** Blue +1 per catch · Red +1 per defect that slips through (e.g. `chmod 777`, `FROM :latest` stay green) — then propose a rule that would catch it
 - **Flag:** leak it from the fail-open `/admin` in `insecure_service.py` (local run = public demo flag; personal flag only if an instance is actually issued)
 
-<!-- The full scanner game remains extended project practice. In class, capture one local bounded checker red result and a corrected green result; keep the legitimate-admin positive control and safe-log evidence. Game points do not add to the worksheet rubric. -->
+<!-- Optional, 0 points. The full scanner game remains extended project practice. In class, capture one local bounded checker red result and a corrected green result; keep the legitimate-admin positive control and safe-log evidence. Game points do not add to the worksheet rubric. -->
 
 ---
+
+<!-- _class: pic -->
 
 ## Break the Build — what each change turns red
 
@@ -201,28 +478,6 @@ red-team-pr
 
 ---
 
-## Task 1b at a glance
-
-![Task 1b at a glance. Build the lab image before class; Flask is already inside it. From the lab folder, docker compose up --no-build --pull never starts two containers from that image, both mounting the lab folder: insecure_service.py on localhost:8090 and secure_service.py on localhost:8091. Send both the same GET /admin with no token. :8090 answers 200 with the panel and the FLAG, because the USERS dictionary lookup raises KeyError and the except branch grants access; its log shows only a 200 access line. :8091 answers 403 forbidden and logs a WARNING on the security logger (event=authz_failure outcome=deny reason=unauthenticated). Then prove the fix keeps admins in: alice-token still unlocks :8091, and the local positive/negative controls check both. Submit the flag, both responses and the failing-open except line; a local run returns the public demo flag, a personal one applies only if an instance was actually issued.](img/lab-at-a-glance-kosen.svg)
-
-<!-- The lab briefing for the required local core: prebuild before class; start with docker compose up --no-build --pull never; compare both ports; inspect logs; verify alice-token still works. ~2 min. -->
-
----
-
-## Deliverable
-
-> 📋 **Worksheet 15** — `labs/week15-devsecops-pipeline/worksheet.md` · follow the 100-minute core run sheet.
-
-- Your bounded `student_task.py` fail-closed and safe-log change
-- `python3 check_student.py` results: deny missing/invalid/error cases while preserving legitimate admin access
-- One local `check_student.py` red result before your fix and a green result after it, under the same checks
-- Full scanner workflow and all three planted-defect families: extended project practice
-- **Assigned written version only:** Conventional Part 2/4 (20/20) or AIR Audit/EiPE/Prompt (20/10/10), after the shared practical 60.
-
-<!-- A hosted verifier/personal instance exists only when explicitly issued. Public demo flags are observations, not personal proof. The local bounded checker and the full Semgrep/Trivy/Gitleaks workflow have different scopes. -->
-
----
-
 ## Key takeaways
 
 - Automate security gates — humans forget, pipelines don't
@@ -238,7 +493,6 @@ Next week: Capstone studio & CTF warm-up
 
 <!-- Wrap: "Teaching is done — next is your capstone: ship something secure, then defend it in the final CTF. Bring your project to the studio." -->
 
-
 ---
 
 ## This week's hand-in
@@ -246,6 +500,6 @@ Next week: Capstone studio & CTF warm-up
 - **Class:** Tuesday 16 February 2027, 09:05–11:50 (150 minutes): quiz 10 + explanation/demo 15 + practical 100 + debrief 20 + evidence 5
 - **Everyone (60 points):** the four core tasks on your own machine: fail-open vs fail-closed, the red checker run, your `authorize()` and `event_fields()` with a green run, and the limits
 - **This week odd ID = AIR-Sec** (Audit-the-AI 20 + EiPE 10 + Prompt 10) · **even ID = Conventional** (Part 2 + Part 4, 40)
-- **Code link:** commit `student_task.py` to branch `wk15` in your fork
+- **Code link:** commit `student_task.py` to branch `wk15` in your fork and push
 - **Due:** Monday 22 February 2027, 23:59 · worksheet PDF to learn.zcr.ai/submit
 - The demo `FLAG{...}` is the same for everyone; nothing goes to ctf.zcr.ai. The GitHub pipeline and Break the Build are optional

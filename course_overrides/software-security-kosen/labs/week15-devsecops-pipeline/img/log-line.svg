@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 466" role="img" aria-label="One log line from the door of a cafe, split into parts: time, level, event, outcome, subject and reason. The same names come back in many lines, so a program can search and count them.">
+<title>How to read a log line</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="466" fill="#ffffff"/>
+<text class="smb" x="10" y="30" text-anchor="start">ONE LINE FROM THE DOOR OF A CAFE</text>
+<rect class="boxg" x="10" y="42" width="980" height="62" rx="9"/>
+<text class="code" x="28" y="80" text-anchor="start">2027-02-16 02:20:11  level=WARNING  event=entry  outcome=deny  subject=bob  reason=not_a_manager</text>
+<rect class="box" x="10" y="130" width="320" height="118" rx="9"/>
+<text class="txb" x="26" y="160" text-anchor="start">When?</text>
+<text class="codeb" x="26" y="192" text-anchor="start">2027-02-16 02:20:11</text>
+<text class="sm" x="26" y="224" text-anchor="start">UTC. Thai time is +7 hours.</text>
+<rect class="box" x="340" y="130" width="320" height="118" rx="9"/>
+<text class="txb" x="356" y="160" text-anchor="start">How important?</text>
+<text class="codeb" x="356" y="192" text-anchor="start">level=WARNING</text>
+<text class="sm" x="356" y="224" text-anchor="start">INFO, WARNING, ERROR</text>
+<rect class="box" x="670" y="130" width="320" height="118" rx="9"/>
+<text class="txb" x="686" y="160" text-anchor="start">What happened?</text>
+<text class="codeb" x="686" y="192" text-anchor="start">event=entry</text>
+<text class="sm" x="686" y="224" text-anchor="start">always the same few words</text>
+<rect class="boxb" x="10" y="262" width="320" height="118" rx="9"/>
+<text class="txb" x="26" y="292" text-anchor="start">What was the answer?</text>
+<text class="codeb" x="26" y="324" text-anchor="start">outcome=deny</text>
+<text class="sm" x="26" y="356" text-anchor="start">allow or deny</text>
+<rect class="box" x="340" y="262" width="320" height="118" rx="9"/>
+<text class="txb" x="356" y="292" text-anchor="start">Who?</text>
+<text class="codeb" x="356" y="324" text-anchor="start">subject=bob</text>
+<text class="sm" x="356" y="356" text-anchor="start">a name, never the card number</text>
+<rect class="boxb" x="670" y="262" width="320" height="118" rx="9"/>
+<text class="txb" x="686" y="292" text-anchor="start">Why?</text>
+<text class="codeb" x="686" y="324" text-anchor="start">reason=not_a_manager</text>
+<text class="sm" x="686" y="356" text-anchor="start">one short, fixed text</text>
+<rect class="boxo" x="10" y="402" width="980" height="54" rx="9"/>
+<text class="txb" x="28" y="435" text-anchor="start">The same names come back in many lines.</text>
+<text class="tx" x="345" y="435" text-anchor="start">So a program can search the log, count the lines and send an alert.</text>
+</svg>
