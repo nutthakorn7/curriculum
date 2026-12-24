@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 466" role="img" aria-label="A small cafe order app keeps orders, prices and a staff list. Six things reach it or leave it. Week 10, a request, show me order 7: is it your order? Week 11, bytes, a name for the label printer: does it fit in the box? Week 12, a package, code from other people: is it the right file? Week 13, cloud rights, the folder with menu photos: what may the app open? Week 14, AI text, a reply of the chat bot: is it only text? Week 15, a new version, a push to the pipeline: did every check run? At every door: who checks, and what happens when the check breaks?">
+<title>One small app, six doors</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .ttl  { fill:#111827; font-size:19px; font-weight:700; }
+  .sub  { fill:#6b7280; font-size:14px; }
+  .tx   { fill:#111827; font-size:15px; }
+  .txb  { fill:#111827; font-size:15px; font-weight:700; }
+  .sm   { fill:#6b7280; font-size:13.5px; }
+  .smb  { fill:#6b7280; font-size:13.5px; font-weight:700; }
+  .or   { fill:#E35205; font-size:15px; font-weight:700; }
+  .bl   { fill:#017BC4; font-size:15px; font-weight:700; }
+  .num  { fill:#E35205; font-size:15px; font-weight:800; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#111827; white-space:pre; }
+  .codeo{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#b9420a; white-space:pre; }
+  .codeb{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; fill:#005a91; white-space:pre; }
+  .box  { fill:#fafafa; stroke:#d1d5db; stroke-width:1.4; }
+  .boxb { fill:#f1f8fd; stroke:#017BC4; stroke-width:1.6; }
+  .boxo { fill:#fff1ea; stroke:#E35205; stroke-width:1.6; }
+  .boxg { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.4; }
+  .life { stroke:#9ca3af; stroke-width:1.4; stroke-dasharray:5 5; }
+  .arr  { stroke:#111827; stroke-width:1.8; fill:none; marker-end:url(#ah); }
+  .arrb { stroke:#017BC4; stroke-width:2; fill:none; marker-end:url(#ahb); }
+  .arro { stroke:#E35205; stroke-width:2; fill:none; marker-end:url(#aho); }
+</style>
+<defs>
+  <marker id="ah"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#017BC4"/></marker>
+  <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E35205"/></marker>
+</defs>
+<rect width="1000" height="466" fill="#ffffff"/>
+<text class="smb" x="10" y="28" text-anchor="start">WEEKS 10 TO 15: SIX WAYS TO REACH ONE SMALL APP</text>
+<rect class="box" x="10" y="44" width="290" height="100" rx="9"/>
+<text class="txb" x="26" y="74" text-anchor="start">Week 10 · a request</text>
+<text class="tx" x="26" y="102" text-anchor="start">“show me order 7”</text>
+<text class="or" x="26" y="130" text-anchor="start">Is it your order?</text>
+<path class="arr" d="M304,94 L396,94"/>
+<rect class="box" x="10" y="158" width="290" height="100" rx="9"/>
+<text class="txb" x="26" y="188" text-anchor="start">Week 11 · bytes</text>
+<text class="tx" x="26" y="216" text-anchor="start">a name for the label printer</text>
+<text class="or" x="26" y="244" text-anchor="start">Does it fit in the box?</text>
+<path class="arr" d="M304,208 L396,208"/>
+<rect class="box" x="10" y="272" width="290" height="100" rx="9"/>
+<text class="txb" x="26" y="302" text-anchor="start">Week 12 · a package</text>
+<text class="tx" x="26" y="330" text-anchor="start">code from other people</text>
+<text class="or" x="26" y="358" text-anchor="start">Is it the right file?</text>
+<path class="arr" d="M304,322 L396,322"/>
+<rect class="box" x="700" y="44" width="290" height="100" rx="9"/>
+<text class="txb" x="716" y="74" text-anchor="start">Week 13 · cloud rights</text>
+<text class="tx" x="716" y="102" text-anchor="start">the folder with menu photos</text>
+<text class="or" x="716" y="130" text-anchor="start">What may the app open?</text>
+<path class="arr" d="M604,94 L696,94"/>
+<rect class="box" x="700" y="158" width="290" height="100" rx="9"/>
+<text class="txb" x="716" y="188" text-anchor="start">Week 14 · AI text</text>
+<text class="tx" x="716" y="216" text-anchor="start">a reply of the chat bot</text>
+<text class="or" x="716" y="244" text-anchor="start">Is it only text?</text>
+<path class="arr" d="M696,208 L604,208"/>
+<rect class="box" x="700" y="272" width="290" height="100" rx="9"/>
+<text class="txb" x="716" y="302" text-anchor="start">Week 15 · a new version</text>
+<text class="tx" x="716" y="330" text-anchor="start">a push to the pipeline</text>
+<text class="or" x="716" y="358" text-anchor="start">Did every check run?</text>
+<path class="arr" d="M696,322 L604,322"/>
+<rect class="boxb" x="400" y="44" width="200" height="328" rx="12"/>
+<text class="bl" x="500" y="86" text-anchor="middle">Cafe order app</text>
+<rect class="boxg" x="430" y="120" width="140" height="54" rx="9"/>
+<text class="tx" x="500" y="153" text-anchor="middle">orders</text>
+<rect class="boxg" x="430" y="198" width="140" height="54" rx="9"/>
+<text class="tx" x="500" y="231" text-anchor="middle">prices</text>
+<rect class="boxg" x="430" y="276" width="140" height="54" rx="9"/>
+<text class="tx" x="500" y="309" text-anchor="middle">staff list</text>
+<rect class="boxo" x="10" y="396" width="980" height="60" rx="9"/>
+<text class="or" x="28" y="432" text-anchor="start">At every door: who checks? And what happens when the check breaks?</text>
+</svg>
