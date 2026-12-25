@@ -15,7 +15,7 @@
 **Evidence:** copy the commands and results from your own machine into the answer sheet, with your name and student ID. The secret `the vault code is 7731` is the same for everyone. **This week every student also commits the completed `alice_student.py` to branch `wk12` in their own GitHub fork and gives the commit link** (no separate marks; see [SUBMISSION.md](../../SUBMISSION.md), W12).
 
 ## ✅ This week — what to do
-1. **Before class** — Docker Desktop working, the lab ZIP downloaded or the fork cloned, and the image built (worksheet "ก่อนเริ่ม", `docker compose -f docker-compose.vulnerable.yml build`).
+1. **Before class** — Docker Desktop working, the lab ZIP downloaded, your own fork cloned (you need it for the commit), and the image built (worksheet "Before you start", `docker compose -f docker-compose.vulnerable.yml build`).
 2. **In class** — follow **Worksheet 12** step by step. Slides: `slides/week12.md`.
 3. **Assigned version** — Conventional answers four questions; AIR-Sec audits an AI-written HTTPS client, and writes the EiPE and the Prompt Problem.
 4. **Submit** — one PDF `Wk12_<StudentID>.pdf` at `learn.zcr.ai/submit` plus the GitHub commit link.
@@ -106,5 +106,5 @@ The common 60 points plus the assigned 40, as in the worksheet rubric, and the G
   what a TLS client must check, and common mistakes.
 - Python docs, `ssl` module — `create_default_context`, `check_hostname`, `CERT_NONE` vs.
   `CERT_REQUIRED` (the exact knobs `alice.py` toggles).
-- Trevor Perrin (ed.), *The Noise Protocol Framework* (noiseprotocol.org) — background for Q6
+- Trevor Perrin (ed.), *The Noise Protocol Framework* (noiseprotocol.org) — background for Q8
   (TLS vs. Noise).

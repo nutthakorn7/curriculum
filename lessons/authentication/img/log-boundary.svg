@@ -97,5 +97,5 @@
 
   <rect class="warnbox" x="40" y="440" width="920" height="65"/>
   <text class="warntext" x="500" y="462">⚠ not shown here: a leaked copy of the server's stored verifier is password-equivalent in THIS simplified demo —</text>
-  <text class="warntext" x="500" y="480">PAKE transcript security is not immunity to server compromise; OPAQUE prevents pre-computation. (Q4)</text>
+  <text class="warntext" x="500" y="480">PAKE transcript security is not immunity to server compromise; OPAQUE prevents pre-computation. (Q3)</text>
 </svg>

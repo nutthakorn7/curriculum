@@ -9,7 +9,7 @@ secrets combined in a KDF:
   * s_pqc comes from REAL ML-KEM-512 (NIST FIPS 203, via kyber-py) -- lattice-based, and its
     private decapsulation key is NEVER in the transcript.
 
-This is exactly the "hybrid mode" arrow in the Week 15 quantum-readiness picture: deploy classical
+This is "hybrid mode" (see the crypto-agility line in the Week 15 slides): deploy classical
 + PQC together so that breaking either one alone is not enough. An attacker who harvests this
 transcript and later factors the small RSA modulus recovers s_classical -- but the KDF also needs
 s_pqc, which requires the ML-KEM private key they do not have. KDF(s_classical || guess) != the

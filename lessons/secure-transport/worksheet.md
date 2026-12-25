@@ -53,7 +53,7 @@
 **Questions people often ask**
 
 - *Do I need to be good at maths?* No.
-- *Do I need to write programs?* You only fix **3 lines** of code, and the worksheet shows you the right lines (Step 7).
+- *Do I need to write programs?* You only fix **3 lines** of code, and the worksheet shows you the right lines (Step 8).
 - *If I make a mistake, will my computer break?* No. Everything is inside containers. If you get confused, type the three commands in Step 11 and start again.
 - *Can I skip understanding every line on the screen?* Yes. Only look at the lines the worksheet tells you to.
 - *The container names and numbers on my screen are not the same as the example. Is that wrong?* No. The secret message and the important lines (`MITM INTERCEPTED`, `CERT VERIFICATION FAILED`) must be the same.
@@ -64,11 +64,13 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| It has `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| It has `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` or `open docker-compose...yml: no such file` | The Terminal is not in the lab folder | Repeat Prep step 4 |
 | `NotImplementedError: TODO: build_client_context()` | You have not fixed `alice_student.py` yet, or you did not save the file | Do Step 8, then Save |
 | `IndentationError` or `SyntaxError` | The lines you typed are not indented correctly | Every line must be indented **4 spaces**, the same as the other lines in the function |
+| `AttributeError: 'NoneType' object has no attribute 'wrap_socket'` | The third line, `return ctx`, is missing | Add the line `return ctx` as in Step 8, then Save |
 | The result is still the old one even though you changed the file | You did not put `--build` in the command | Copy the command in Step 9 again, the whole line (it has `--build`) |
+| The third command of Step 9 (the real Bob) shows `CERT VERIFICATION FAILED` and `reason: certificate signature failure` | You did Step 9 a second time. The lab made new certificates, but Bob still uses his old one | Type `docker compose -f docker-compose.student-task.yml down -v`, then type all three commands of Step 9 again |
 | `network ... has active endpoints` when you run `down` | A container is still left over | Type the commands in Step 11 again |
 
 If you still cannot do it, ask a friend or your instructor.
@@ -77,7 +79,7 @@ If you still cannot do it, ask a friend or your instructor.
 
 ## Before you start: set up your computer (at home, once)
 
-If you already did Weeks 2–6 or 10–11, you have Docker and the ZIP file. Start at **Prep step 4**. But the ZIP must have the folder `week12-secure-transport`. If you cannot find it, download the ZIP again as in Prep step 2. This week you also need your own **GitHub fork** (see the W12 section of `SUBMISSION.md`)
+If you already did Weeks 2–6 or 10–11, you have Docker and the ZIP file. Start at **Prep step 4**. But the ZIP must have the folder `week12-secure-transport`. If you cannot find it, download the ZIP again as in Prep step 2. This week you also need your own **GitHub fork** (see the W12 section of `SUBMISSION.md`). `git` commands do not work in the ZIP folder. Copy your fixed `alice_student.py` into `labs/week12-secure-transport` in the folder you made with `git clone` of your fork, and commit it there (Step 12 of your answer sheet).
 
 #### Prep step 1 — Open Docker Desktop
 

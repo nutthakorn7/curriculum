@@ -64,7 +64,7 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` | The Terminal is not in the lab folder | Repeat Prep step 4 |
 | `service "vulnerable" is not running` | The lab is not started | Do Prep steps 5 and 6 |
 | `Bind for 0.0.0.0:8094 failed: port is already allocated` | Another program (or the lab from last time) is already using that port | Type `docker compose down`, then repeat Prep step 5 |

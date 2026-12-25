@@ -15,7 +15,7 @@
 **Evidence:** copy the commands and results from your own machine into the answer sheet, with your name and student ID. Signatures are random per run; the status codes (`200`, `409`, `403`), the totals (`100`, `200`) and the flag are the same for everyone. There is no personal flag this week.
 
 ## ✅ This week — what to do
-1. **Before class** — Docker Desktop working and the lab ZIP downloaded (worksheet "ก่อนเริ่ม"). Skim last week's recap (Week 10, hybrid encryption).
+1. **Before class** — Docker Desktop working and the lab ZIP downloaded (worksheet "Before you start"). Skim last week's recap (Week 10, hybrid encryption).
 2. **In class** — follow **Worksheet 11** step by step. Do the whole lab **without restarting** (a restart gives each bank a new key and a zero balance). Slides: `slides/week11.md`.
 3. **Assigned version** — Conventional answers the four questions in the worksheet; AIR-Sec audits the AI's dedup code, and writes the EiPE and the Prompt Problem.
 4. **Submit** — one PDF `Wk11_<StudentID>.pdf` at `learn.zcr.ai/submit` (see [SUBMISSION.md](../../SUBMISSION.md)).
@@ -97,8 +97,8 @@ simultaneously), reconsider migrating to `cryptography`'s own EC signing (`ec.ge
 and re-verifying `vulnerable_app.py`/`fixed_app.py`/`exploit.py`, a larger change than a version bump.
 
 ## References
-- Boneh & Shoup, *A Graduate Course in Applied Cryptography*, ch. 8 (digital signatures) & the
-  Schnorr / Fiat–Shamir treatment — free online.
+- Boneh & Shoup, *A Graduate Course in Applied Cryptography*, ch. 13 (digital signatures) and ch. 19
+  (Schnorr / Fiat–Shamir) — free online.
 - Bitcoin **BIP-62** (*Dealing with malleability*) and **BIP-146** (*Dealing with signature
   encoding malleability*) — historical low-S proposals, not a complete transaction-identity fix.
 - Decker and Wattenhofer, [Bitcoin Transaction Malleability and MtGox](https://arxiv.org/abs/1403.6676) (2014): distinguish the exchange's claim from the paper's measured evidence.
