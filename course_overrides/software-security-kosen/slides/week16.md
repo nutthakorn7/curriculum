@@ -302,6 +302,8 @@ Feedback stays formative. Optional scrimmage work uses remaining time only.
 
 Submit the project report + code + a recorded video of **at most 5 minutes** by 23:59 on learn.zcr.ai/submit (one report PDF per team, with the link to your final commit and the video link inside).
 
+Each member also fills in the private teammate form by 23:59 on the same day. The form link is in the Classroom Project post.
+
 For the video you can use the five parts of the peer preview: context · finding · fix and two tests · delivery · limits (Part 3 B of the checklist has times). Anyone with the link must be able to open it: test it in a private browser window.
 
 Project questions: Weeks 16 and 20. Week 19 is the separate 150-minute team practical (four stations, 100 points); no project questions take exam time.
