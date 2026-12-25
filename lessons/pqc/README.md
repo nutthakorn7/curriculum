@@ -28,8 +28,8 @@ keys, hash-based signatures (SPHINCS+/XMSS) · **Weakness:** one-time signing-ke
 
 ## ✅ This week — what to do
 1. **Before class** — Docker Desktop working (same Docker-first setup as `software-security`);
-   skim the earlier signature weeks ({{ ref('macs') }} MACs, {{ ref('key-exchanges') }} key exchange) — this week is where the
-   *quantum* threat to those primitives lands.
+   skim {{ ref('hash') }} (hashes), {{ ref('key-exchanges') }} (key exchange) and {{ ref('signatures-zkp') }} (signatures) — this week is where the
+   *quantum* threat to key exchange and signatures lands, and the lab's signature uses only a hash.
 2. **Concept preparation and brief explanation (within the 100-minute plan)** — why a large-scale quantum computer breaks RSA/ECC (Shor) but only
    dents AES/SHA (Grover); "harvest now, decrypt later"; the four PQC families; NIST's ML-KEM
    (Kyber) and ML-DSA (Dilithium); hash-based signatures and the one-time-key discipline;
@@ -37,7 +37,7 @@ keys, hash-based signatures (SPHINCS+/XMSS) · **Weakness:** one-time signing-ke
 3. **Practice and assigned-version work (core in class; extensions outside class)** — play the signature game below, forge an admin signature by exploiting a
    **reused Lamport one-time key**, capture your flag, then complete **Worksheet 15**
    (`worksheet.md`, shared practical plus the assigned Conventional written questions or AIR-Sec Audit-the-AI/EiPE/Prompt).
-   Kickoff: `docker compose up`.
+   Kickoff: `docker compose up -d`.
 4. **Submit** — shared-core evidence/reasoning plus your assigned 40-point version in the worksheet PDF via [SUBMISSION.md](../../SUBMISSION.md). Include the observed flag/log artifact where applicable. Supplied exploit/reference code does not require an unchanged GitHub commit.
 
 ## Objectives

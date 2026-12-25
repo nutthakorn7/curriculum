@@ -15,7 +15,7 @@
 **Evidence:** copy the commands and results from your own machine into the answer sheet, with your name and student ID. The secret `meet at pier 39 at midnight` is the same for everyone; the base64 text in the E2EE mode differs per run (fresh keys). There is no personal flag this week.
 
 ## ✅ This week — what to do
-1. **Before class** — Docker Desktop working, the lab ZIP downloaded, and the image built (worksheet "ก่อนเริ่ม", `docker compose -f docker-compose.vulnerable.yml build`). Skim the Week 10 recap on hybrid encryption.
+1. **Before class** — Docker Desktop working, the lab ZIP downloaded, and the image built (worksheet "Before you start", `docker compose -f docker-compose.vulnerable.yml build`). Skim the Week 10 recap on hybrid encryption.
 2. **In class** — follow **Worksheet 13** step by step. Slides: `slides/week13.md`.
 3. **Assigned version** — Conventional answers four questions; AIR-Sec audits an AI-written "secure chat backend", and writes the EiPE and the Prompt Problem.
 4. **Submit** — one PDF `Wk13_<StudentID>.pdf` at `learn.zcr.ai/submit` (see [SUBMISSION.md](../../SUBMISSION.md)).
@@ -94,7 +94,7 @@ The common 60 points plus the assigned 40, as in the worksheet rubric.
 - Unger et al., *SoK: Secure Messaging*, IEEE S&P 2015 — systematizes trust establishment,
   conversation security, and transport privacy for E2EE messengers (directly relevant to Q2–Q5).
 - Whitten & Tygar, *Why Johnny Can't Encrypt*, USENIX Security 1999 — the classic usability study
-  on why PGP failed to reach mass adoption (Q3).
+  on why PGP failed to reach mass adoption (Q4).
 - NIST SP 800-56B Rev. 2, *Recommendation for Pair-Wise Key-Establishment Using Integer
   Factorization Cryptography* — RSA-OAEP key transport, the wrapping scheme used in `common.py`.
 - https://en.wikipedia.org/wiki/End-to-end_encryption — overview and the TLS-termination /

@@ -63,12 +63,14 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` | The Terminal is not in the lab folder | Repeat Prep step 4 |
 | `Bind for 127.0.0.1:8100 failed: port is already allocated` | Another program on your computer already uses port 8100 (or 8101) | Close that program (or its container) and type Prep step 5 again |
-| `service "vulnerable" is not running` | The lab is not running (you typed Step 11, or the lab never started) | Type Prep step 5 again. You get new keys, so start again from Step 2 |
+| `service "vulnerable" is not running` | The lab is not running (you typed Step 11, or the lab never started) | Type Prep step 5 again, then do Prep step 6 (wait until the lab is ready). You get new keys, so start again from Step 2 |
+| `cannot reach http://localhost:8100` ... `Connection refused` | The lab is still starting | Wait 30 seconds, do Prep step 6 again, then type the same command again |
 | `sig_00000000.json not found` | You have not done Step 2 yet | Do Steps 2 and 4 first, then repeat |
-| Step 7 ends with `FAIL: first /sign unexpectedly refused by fixed app` | You typed Step 7 a second time, and the fixed server's one signature was already used | Type Step 11, then Prep step 5, and do Steps 2 to 7 again. Type Step 7 only once |
+| Step 5 shows `SHA256 matches ...: False`, or Step 6 ends with `the recovered key does not match the public key` | The lab was restarted, so the server has a new key and your saved signatures are old | Do Steps 2 and 4 again, then repeat |
+| Step 7 ends with `FAIL: first /sign unexpectedly refused by fixed app` | You typed Step 7 a second time, and the fixed server's one signature was already used | Type Step 11, then Prep steps 5 and 6, and do Steps 2 to 7 again. Type Step 7 only once |
 
 If you still cannot do it, ask a friend or your instructor.
 
@@ -248,11 +250,11 @@ both secret halves of key position 0 are now known
 
 **Means:** for position 0 you now hold **both** secret tokens, and each one hashes to its public-key entry. The two messages differ in every bit, so the same is true for **all 32 positions**: you hold the whole private key. (Optional: type the same command with `31` instead of `0`.)
 
-**✍️ Write in the answer sheet (Step 5):** copy the three lines above from your own screen
+**✍️ Write in the answer sheet (Step 5):** copy the three lines from `key position 0` to the second `SHA256 matches` line from your own screen
 
 #### Step 6 — Forge a signature on the admin message and get the flag
 
-**What to do:** The admin message is `0xA5A5C3C3`. The server **refused** to sign it for you, but now you can build the signature yourself, offline: for each bit, pick the token that the admin message needs. The helper does this and sends the result to the server.
+**What to do:** The admin message is `0xA5A5C3C3`. The server always **refuses** to sign this message, but now you can build the signature yourself, offline: for each bit, pick the token that the admin message needs. The helper does this and sends the result to the server.
 
 **Type:**
 
@@ -471,7 +473,7 @@ Submit **your prompt + the AI's answer + your check table with your own reasons*
 An instructor may ask any of these live, at random, to confirm you did the work yourself:
 
 1. "In Step 5, show me the two tokens for one key position and the two public-key entries they match. If you had signed only `00000000` and never `ffffffff`, which half would you be missing, and could you still forge the admin signature?"
-2. "In Step 6, the server refused to sign `0xA5A5C3C3` when you asked, so how is your forged signature on that exact message accepted? What did the server never do, and what did you do instead?"
+2. "The server always refuses to sign `0xA5A5C3C3`. So how is your forged signature on that exact message accepted in Step 6? What did the server never do, and what did you do instead?"
 3. "In Step 8, which lines only the fixed server has? Why does that, with no new maths, defeat the whole attack? The fixed server also refuses a repeat of the same message: does a repeat give away anything new, and why does this server still refuse it?"
 
 ---

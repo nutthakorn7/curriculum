@@ -15,7 +15,7 @@ message first -- so the key-reuse forgery is demonstrable on attacker-controllab
         sig[i] = sk[i][ m_i ]
   * Verify:  for each bit i, check  H(sig[i]) == pk[i][ m_i ]
 
-Why reuse is catastrophic (source Q6): signing message M reveals, per bit, the preimage for
+Why reuse is catastrophic (worksheet Q3): signing message M reveals, per bit, the preimage for
 that bit's VALUE. Signing the bitwise-complement ~M reveals the OTHER preimage per bit. Between
 the two signatures the attacker learns BOTH preimages for every position -- i.e. the entire
 private key -- and can forge a valid signature on ANY message, including the admin message.

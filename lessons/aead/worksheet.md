@@ -70,7 +70,7 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` | The Terminal is not in the lab folder | Repeat Prep step 4 |
 | `service "vulnerable" is not running` | The lab is not started | Do Prep steps 5 and 6 |
 | `Failed to connect` or `Connection reset by peer` | The server is not ready yet | Wait a moment, then repeat Prep step 6 |

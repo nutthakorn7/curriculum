@@ -67,7 +67,7 @@ python -m pip install -r requirements.txt  # once in your local Python environme
 curl localhost:8120/          # confirm it's up
 curl -s localhost:8120/capture   # this is the "harvested" transcript — inspect its fields
 ```
-On Windows, use `py` instead of `python`; on Mac, use `python3`.
+On Windows, use `py` instead of `python` and `curl.exe` instead of `curl`; on Mac, use `python3`.
 
 **Task 0 — See what a passive eavesdropper gets (15 min).** *Goal:* understand the capture.
 *Steps:* read `vulnerable_app.py`'s `_make_capture` and the `/capture` route. *Deliverable:* list

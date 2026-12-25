@@ -52,7 +52,7 @@
 **Questions people often ask**
 
 - *Do I need to be good at maths?* No. The script works out the twin signature for you.
-- *Do I need to write programs?* No. Copy the commands and paste them (except for the Prompt task of the AIR-Sec form).
+- *Do I need to write programs?* No. Copy the commands and paste them.
 - *If I make a mistake, will my computer break?* No. Everything is inside containers. If you get confused, type `docker compose down` and start again from Prep step 5 (the banks' withdrawn totals go back to 0).
 - *Can I skip understanding every number on the screen?* Yes. Only look at the lines the worksheet tells you to.
 - *My signature numbers are not the same as my friend's. Is that wrong?* No. The signatures are random every time. But the status codes (200 / 403 / 409), the totals and the flag must be the same, and you must always copy from your own computer.
@@ -63,12 +63,13 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` | The Terminal is not in the lab folder | Repeat Prep step 4 |
 | `service "vulnerable" is not running` | The lab is not started | Do Prep steps 5 and 6 |
 | `Cannot reach the ... bank` | The lab has not finished starting | Wait a moment, then repeat Prep step 6 |
 | `No signature saved yet` | You have not typed the `sign` command yet | Type the `sign` command of that bank first |
 | `bad signature` | The bank was started again, but the saved signature belongs to the old key | Type the `sign` command again |
+| In Step 5 or Step 7, the first `pay original` answers `409`, or its `total_withdrawn` is more than 100 | You typed the step a second time. The bank remembers the old payments | Type `docker compose down`, do Prep steps 5 and 6 again, then start again from Step 2 and copy the new results |
 | `can't open file '/lab/bank.py'` | The ZIP you downloaded is old and has no `bank.py` | Download a new ZIP as in Prep step 2 |
 
 If you still cannot do it, ask a friend or your instructor.

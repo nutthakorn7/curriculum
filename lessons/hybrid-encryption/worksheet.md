@@ -62,7 +62,7 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` | The Terminal is not in the lab folder | Repeat Prep step 4 |
 | `service "lab" is not running` | The lab is not started | Do Prep steps 5 and 6 |
 | `ModuleNotFoundError: No module named 'cryptography'` | The lab has not finished installing packages | Wait a moment, then repeat Prep step 6 |
@@ -373,7 +373,7 @@ A friend asked an AI to write hybrid encryption code, which is in `audit_the_ai/
 
 1. **Find what's wrong (7).** Copy the wrong line and write 1–2 sentences on why it is wrong.
 2. **Prove it (7).** Write a short script that sends two messages in one session, and show what someone who sees only the encrypted messages can do (include the script and the result).
-3. **Fix it (6).** Hand in `fixed_hybrid_encrypt.py` (the smallest change) and write 1–2 sentences on why the RSA/OAEP part does not need a fix.
+3. **Fix it (6).** Make the smallest change and save the file as `fixed_hybrid_encrypt.py`. Copy the lines you changed into your answer sheet and write 1–2 sentences on why the RSA/OAEP part does not need a fix.
 
 > Disclose any other AI use in the Part 1 table. This task counts toward the **Audit the AI** row.
 

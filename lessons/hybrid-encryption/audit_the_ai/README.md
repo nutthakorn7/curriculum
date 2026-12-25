@@ -5,7 +5,7 @@
 A teammate asked an AI assistant to implement **hybrid encryption** for a Bob-to-Alice
 messaging feature: RSA-OAEP wraps a freshly generated AES-256 session key, and AES-GCM
 encrypts the actual messages. The AI's answer is in [`broken_hybrid_encrypt.py`](broken_hybrid_encrypt.py).
-It looks clean, it runs, and the round trip (`python broken_hybrid_encrypt.py`) succeeds —
+It looks clean, it runs, and the round trip succeeds —
 Alice correctly decrypts everything Bob sends.
 
 **Your teammate wants to ship this to production. Don't let them yet.**
@@ -16,7 +16,7 @@ Alice correctly decrypts everything Bob sends.
    Is RSA-OAEP used (not raw/textbook RSA)? Is the AES key 256-bit and generated with a CSPRNG?
    Is AES-GCM used (authenticated, not plain CBC/ECB)? Is the auth tag actually checked on
    decrypt? — On all of these, this code is genuinely correct. Don't stop there.
-2. **Run it.** `python broken_hybrid_encrypt.py` — confirm the round trip works. A round trip
+2. **Run it.** `docker compose exec lab python audit_the_ai/broken_hybrid_encrypt.py` — confirm the round trip works. A round trip
    succeeding is *not* the same as the scheme being secure. Ask yourself: what would happen if
    Bob sent a *second* message in the same session?
 3. **Find the one planted bug.** It is not in the RSA/OAEP code. Look specifically at how the
@@ -50,9 +50,9 @@ Submit, as part of Worksheet 10:
 
 - The exact line(s) in `broken_hybrid_encrypt.py` where the bug lives, quoted.
 - Your proof script + its output (the demonstrated consequence).
-- 3–5 sentences: what the vulnerability is, the concrete attack it enables, and why the fix you
-  chose (not some other fix) is the right one.
-- `fixed_hybrid_encrypt.py` — the corrected implementation, still round-tripping correctly.
+- 1–2 sentences on why the line is wrong, and 1–2 sentences on why the RSA/OAEP part does not
+  need a fix.
+- The lines you changed in `fixed_hybrid_encrypt.py`; the fixed file must still round-trip correctly.
 
 ## Why this matters
 
@@ -68,7 +68,7 @@ else, and the failure is rarely in the primitive you already know to be suspicio
 ## References
 
 - NIST SP 800-38D, *Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode
-  (GCM) and GMAC* — §8.2, uniqueness requirement on the IV/nonce.
+  (GCM) and GMAC* — §8, uniqueness requirement on the IV/nonce.
 - https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 - Joux, *Authentication Failures in NIST version of GCM* (2006) — the original forbidden-attack
   writeup for nonce reuse in GCM.

@@ -63,8 +63,9 @@
 
 | Message on screen | Cause | Fix |
 |---|---|---|
-| `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
+| `failed to connect to the docker API`, `Cannot connect to the Docker daemon` or `error during connect` | Docker is not open | Open Docker Desktop and wait until it says Engine running |
 | `no configuration file provided: not found` or `open docker-compose...yml: no such file` | The Terminal is not in the lab folder | Repeat Prep step 4 |
+| There is no `SERVER SAW` line yet in the server's log | The client has not logged in yet | Wait 5–10 seconds, then type the `logs server` command again |
 | There is no `LOGIN OK` line yet in the client's log | The client has not finished yet | Wait 5–10 seconds, then type the `logs client` command again |
 | Results from the old mode are mixed in | You did not shut down the previous mode | Type the command in Step 11 and start again |
 
