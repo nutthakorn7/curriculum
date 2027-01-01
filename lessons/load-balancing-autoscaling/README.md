@@ -8,16 +8,17 @@ own words — **not** copied from any AWS Academy file. **Kind:** HYBRID (Part 1
 **Concepts:** load balancer + target group + auto-scaling group relationship, min/max/desired
 capacity, scaling triggers, unauthenticated/unthrottled endpoints as a cost and availability
 risk · **Analogous CWE:** CWE-400 (Uncontrolled Resource Consumption). This general pattern is
-sometimes called "Denial of Wallet" — an economic denial-of-service where the attacker's goal is
-to inflate the victim's cloud bill (and/or starve capacity) rather than to crash the service
-outright.
+sometimes called "Denial of Wallet". In the cloud, every extra instance is paid for, so keep the
+cost in mind while you run the lab. Worksheet Part 1 asks you to explain this attack in your own
+words.
 
 ## This lesson — what to do
 1. **Before Week 09 class** — make sure Docker Desktop works, study Cloud Foundations Module 10,
    and complete its Knowledge Check after learning. Open the assigned AWS load-balancing and
    auto-scaling lab so you are ready to run it during class.
-2. **Week 09 class** — complete the AWS lab in your Learner Lab sandbox first; that is where you
-   learn the actual ALB, target-group and ASG console workflow. Then start this local simulation
+2. **Week 09 class** — complete AWS Lab 6 first. It is the guided lab for this week, inside your
+   **AWS Academy Cloud Foundations** course. That is where you learn the actual ALB, target-group
+   and ASG console workflow. Then start this local simulation
    with the **Step-by-step** below (`docker compose up -d --build`). Its Flask counter stands in
    for an Auto Scaling Group's `current_instances`; it does not create real AWS capacity.
 3. **Submit by Mon 18 Jan 2027, 23:59** — finish at home (Week 10 has no class) and fill in the
@@ -28,11 +29,11 @@ outright.
 ## Objectives
 - Explain, in your own words, how a **load balancer**, its **target group(s)**, and an
   **Auto Scaling Group** work together to keep a fleet sized to demand.
-- Explain why an Auto Scaling Group's **min/max capacity** bounds exist — both as an
-  availability floor and as a **cost ceiling**.
-- Identify why a publicly reachable, unauthenticated, unthrottled "trigger load" endpoint is a
-  **security and cost** problem (CWE-400), not just a performance one — and why "just add rate
-  limiting" or "just add auth" alone is each individually insufficient.
+- Explain why an Auto Scaling Group's **min/max capacity** bounds exist, and what problem each
+  bound prevents.
+- Explain why a public endpoint with no login check and no call limit is a **security** problem
+  and a **cost** problem (CWE-400). Compare what an authentication check and a rate limit each
+  do.
 
 ## Signature exercise — "Generate Load"
 Two Flask targets simulate the same scaler; the only difference is what `POST /generate-load`
@@ -41,26 +42,22 @@ requires before it will accept a job:
 | Service | Port | Auth required? | Rate limit? | Anonymous caller can reach `current_instances = 6`? |
 |---|---|---|---|---|
 | `vulnerable_app.py` | `:8109` | No | No | **Yes — in ~40 calls** |
-| `fixed_app.py` | `:8110` | Yes (`X-Api-Key`) | Yes (per-key call cap) | **No — rejected at call 1 (401)**; even a correctly keyed caller reaches the cap well before the ~40 calls needed |
+| `fixed_app.py` | `:8110` | Yes (`X-Api-Key`) | Yes (per-key call cap) | **No — rejected at call 1 (401)** |
 
-**Why it's exciting:** you don't need to exploit a code bug — the endpoint does exactly what it
-was built to do. The vulnerability is that *nothing* gates who can call it or how often, so a
-trivial `for` loop from an anonymous script is enough to force expensive scaling events. This is
-the same shape as real "Denial of Wallet" incidents where a public, unauthenticated endpoint
-that triggers paid cloud resources (compute, storage, third-party API calls) gets hammered by a
-script and runs up a large bill before anyone notices.
+**Why this lab is interesting:** the endpoint has no code bug. It does what it was built to do.
+When you run the steps, watch two things: who is allowed to call the endpoint, and how many
+times. The worksheet asks you to explain the risk in your own words.
 
 1. **Baseline:** `GET /status` on either app shows `current_instances` starting at 2 (the
    simulated ASG's minimum), `load_units` at 0.
 2. **The attack:** loop `POST /generate-load` with no headers at all against the vulnerable app.
    Every 10 `load_units` triggers +1 instance (capped at the simulated ASG max of 6). By call
    ~40, `current_instances` hits 6 and the response includes the flag.
-3. **Confirm the fix:** the identical anonymous loop against the fixed app is rejected
-   immediately (`401 Unauthorized` — no `X-Api-Key` header). Even supplying the correct key only
-   buys a bounded number of calls before `429 Too Many Requests` — nowhere near enough to reach max capacity. That
-   empirically proves this needs **both** auth *and* a throttle: auth alone still lets a
-   legitimate-but-compromised or careless key hammer the endpoint; a throttle alone still lets
-   any anonymous caller through.
+3. **Confirm the fix:** send the same request with no key to the fixed app (step 6 of the
+   Step-by-step below) and write down the status code. Then do step 7 with the correct key and
+   write down what happens. The fixed app makes two separate checks before it accepts a job. When
+   you run the steps, note what each check stops. The worksheet asks you to explain, in your own
+   words, what could still happen with only one of the two checks.
 
 ## Step-by-step (copy these commands)
 **First, get this lab onto your computer.** You need your own copy of the course files. You download them once, then update them each
@@ -164,7 +161,8 @@ remember every call until they restart.
 Both apps keep their counters in memory. If you run the steps a second time, the vulnerable app
 returns the flag on the first call and the fixed app answers `429` straight away. To start again
 from the beginning, run `docker compose restart vulnerable fixed`. If a step doesn't match, check
-that Docker Desktop is running and that you are in this lab folder, then ask in class.
+that Docker Desktop is running and that you are in this lab folder, then write a private
+comment on Local 05 in Classroom.
 
 ## Optional self-check
 The Step-by-step above needs only Docker and `curl`. If you also want to run `exploit.py`, install
@@ -204,11 +202,9 @@ PASS: anonymous caller drove current_instances to 6 in 40 calls on the vulnerabl
 [*] call 1: anonymous POST /generate-load -> 401 {'error': 'Unauthorized', 'reason': 'missing or invalid X-Api-Key'}
 PASS: anonymous caller correctly REJECTED on the fixed app (401) after 1 call(s), no flag, fleet never reached max instances
 ```
-Exit code `0`. Additional negative-control check performed separately (not part of
-`exploit.py`'s asserted path, but worth demonstrating in class after students answer 2c): calling
-the fixed app **with** the correct `X-Api-Key` reaches its configured per-key cap and then returns
-`429 {"error": "TooManyRequests", ...}`. This
-is the defense-in-depth proof: the fix is auth **and** a throttle together, not either one alone.
+Exit code `0`. One more check, which `exploit.py` does not run: call the fixed app **with** the
+correct `X-Api-Key` until it answers `429`. You run this check yourself in step 7 of the
+Step-by-step.
 
 **Shared demonstration marker.** No personal `.env` or individual flag is required. Any
 `flag` printed by this simulation is a public example marker; it does not identify the student
@@ -217,12 +213,15 @@ vulnerable and fixed responses, and your own explanation of the security effect.
 may ask you to reproduce and explain the result live. Do not use real credentials in evidence.
 
 ## Deliverable
-The complete vulnerable/fixed response evidence + the exact request pattern (endpoint, headers-or-lack-thereof, approximate
-call count) that produced it + a one-paragraph explanation of why "no rate limit and no
-authentication" on a load-generating endpoint is a security problem even though the endpoint
-itself has no memory-safety bug or injection flaw — the vulnerability is entirely in what the
-endpoint *doesn't check* before doing expensive work. You may answer in Thai or English. Write
-your answers on the **Local05 Answer Sheet** copy in Classroom and click Turn in (no PDF needed).
+**C5R1 (Part 1):** your five short answers (questions 1–5). **C5R2 (Part 2):** the 2a lab
+evidence, plus your 2b and 2c answers. The 2a evidence is: the loop command you sent to the
+vulnerable app and the call number at which `current_instances` reached 6; the vulnerable
+response body and HTTP status code; the HTTP code and the error from the same request sent to the
+fixed app with no key; and, for the fixed app with the valid API key, how many calls were accepted
+before the first `429` and the message the `429` gave.
+You may answer in Thai or English. Write your answers on the
+**Local05 Answer Sheet** copy in Classroom and click Turn in (no PDF needed). Full tasks:
+`worksheet.md`.
 
 ## References
 - AWS Elastic Load Balancing documentation — *What is a target group?*, *Application Load

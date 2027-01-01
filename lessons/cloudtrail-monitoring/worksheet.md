@@ -9,7 +9,10 @@ EventBridge, metric filter) and terms such as aggregation key, password spray an
 English. Short, clear answers are enough: 2–4 sentences per question.
 
 **Weekly scope:** Week 17 has no class meeting. Module 6, Lab 6.1 and this worksheet are
-homework from Tue 23 Feb 2027. The lab's security-group monitoring example is different from this worksheet's failed-login case.
+homework from Tue 16 Feb 2027. If you can, finish Module 6 and Lab 6.1 before the class on Tue
+23 Feb 2027. Finish all AWS Academy Cloud Security Foundations modules and labs by Tue 2 Mar
+2027. The lab's security-group monitoring example is different from this worksheet's
+failed-login case.
 After the AWS lab, read the **Week 17 concept bridge** in `README.md` and complete only
 your room's Part. C5R2 answers Part 1 without Docker; C5R1 runs the local
 simulation for Part 2 on their own computer. Submit the Local09 Answer Sheet by the due date
@@ -42,7 +45,9 @@ Answer in your own words (no AI-resilience layer, no flag — graded on the writ
 ## Part 2 — AIR-Sec arm
 
 The Docker lab needs no personal `.env`. Any `FLAG{…}` shown is a shared demo marker. Grading
-uses your complete commands, before/after responses, explanation, and a live spot-check.
+uses your complete commands, before/after responses and explanation. Your teacher may also ask
+you to explain your work (a live spot-check), at a time that you and your teacher agree. Not
+every student is asked. If you are not asked, you lose no marks.
 
 ### 2a. The lab
 Do the lab with the **Step-by-step** section of `README.md` ("The Spray That Never Alerts").

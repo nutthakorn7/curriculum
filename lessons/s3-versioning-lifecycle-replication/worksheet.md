@@ -100,5 +100,5 @@ the variant, the error and its correction from 2a, plus the 2b answer. The viva 
 spot-check during lab time or office hours, not a written answer.
 
 - **Due:** Monday 4 January 2027, 23:59 (the due date on the Classroom assignment).
-- **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
+- **Late:** −10% of the score you earned for every 24 hours, or part of 24 hours, after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.

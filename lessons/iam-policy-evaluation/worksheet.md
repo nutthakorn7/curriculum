@@ -90,5 +90,5 @@ Write your answers on the **Local06 Answer Sheet** that Classroom copies for you
 and 2c answers. Room C5R2 fills in Part 1 only.
 
 - **Due:** Monday 1 February 2027, 23:59 (the due date on the Classroom assignment).
-- **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
+- **Late:** −10% of the score you earned for every 24 hours, or part of 24 hours, after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.

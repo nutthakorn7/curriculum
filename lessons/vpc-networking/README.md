@@ -159,7 +159,7 @@ nothing you send changes them, so you can repeat any step.
    ```
 
 If a step doesn't match, check that Docker Desktop is running and that you are in this lab folder,
-then ask in class.
+then write a private comment on Local 07 in Classroom.
 
 ## Run it
 ```bash
@@ -205,11 +205,15 @@ vulnerable and fixed responses, and your own explanation of the security effect.
 may ask you to reproduce and explain the result live. Do not use real credentials in evidence.
 
 ## Deliverable
-The complete vulnerable/fixed response evidence + the exact request (`source_ip`, `port`) that produced it + a one-paragraph
-explanation of why a visibly-present "deny all" rule at a higher rule number can still be
-completely unreachable — it's not that the deny rule is wrong, it's that a broader rule ahead
-of it already decided the outcome. You may answer in Thai or English. Write your answers on the
-**Local07 Answer Sheet** copy in Classroom and click Turn in (no PDF needed). Full tasks:
+- **C5R1 (Part 2):** the evidence for 2a and your answers to 2b and 2c. The 2a evidence is: the
+  whole `curl` command you sent to the vulnerable app (`:8113`), with the `source_ip` and `port`
+  it sent; the vulnerable response body and HTTP status code; the same request sent to the fixed
+  app (`:8114`) and the response you got; and the `GET /rules` output of both apps (step 3), with
+  the rule number that matched first in each case.
+- **C5R2 (Part 1):** your answers to questions 1–5.
+
+You may answer in Thai or English. Write your answers on the **Local07 Answer Sheet** copy in
+Classroom and click Turn in (no PDF needed). Due: Mon 15 Feb 2027, 23:59. Full tasks:
 `worksheet.md`.
 
 ## References
