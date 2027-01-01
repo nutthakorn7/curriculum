@@ -1,20 +1,22 @@
-# Week 17 — Reflection and review
+# Week 17 — Practice final and review
 
-**Software Security 2 (02005094) · Tuesday 2 March 2027, 09:05–11:50 (150 minutes) · Weeks 10–15, with first-half callbacks.** No new examinable content.
+**Software Security 2 (02005094) · Tuesday 2 March 2027, 09:05–11:50 (150 minutes) · Weeks 10–15.** No new examinable content.
 
 | Minutes | Activity |
 |---|---|
 | 0–30 | Cumulative review quiz on `learn.zcr.ai/quiz` (code given in class). Practice: [Quiz 2 practice questions](../../quizzes/quiz2.md) |
-| 30–50 | Six short recaps with one Security Jeopardy clue each; explain the reasoning |
-| 50–120 | Two practice checkpoints, 35 minutes each |
-| 120–145 | Three results, corrections, and how to write a full answer |
-| 145–150 | Save evidence and a personal revision list |
+| 30–35 | The practice paper is handed out. Read the first page |
+| 35–125 | **Practice final paper: 90 minutes**, on paper, closed book |
+| 125–148 | Mark your own paper with the printed answer outline, then write your revision list |
+| 148–150 | What happens next |
 
-The review quiz counts in the usual Quiz/participation category; there is no extra worksheet or exam mark this week. The real review quiz uses different questions from the practice page. The lowest one regular weekly quiz is dropped. The practice checkpoints and the games give no marks. Game points (the leaderboard, bonus points for solving a clue first, and team House points) are only for fun and do not count toward your grade.
+The practice paper has six questions, one for each of Weeks 10–15. In every question, part a asks you to explain (Basic), and part b asks you to write a small fix and test it (Technical). You may answer in English or Thai. These are the same kinds of task as in the final written exam; the real questions are different.
 
-**Before class:** make sure the Week 10 and Week 14 lab images still exist (`docker image ls | grep kosen-swsec`). If one is missing, go online, `cd` into that week's folder under `~/software-security/labs/` and run `docker compose build`.
+The review quiz counts in the usual Quiz/participation category. The real review quiz uses different questions from the practice page. The lowest one regular weekly quiz is dropped. The practice paper is not marked for the course: you mark it yourself, to see which weeks to revise.
 
-[Practice checkpoints, step by step](mock-ctf.md). They start from a fresh practice copy, so your own Week 10 and Week 14 work is not changed. The final practical uses fixed criteria for analysis, correction and evidence; a flag alone does not earn full marks.
+**Before class:** read the Week 17 slides; they have one revision page for each week. Bring a blue or black pen and your student ID card for the practice paper, and your laptop or phone for the quiz at 09:05. Docker is not needed in class.
+
+**Optional, at home:** [two practice checkpoints, step by step](mock-ctf.md), from Weeks 10 and 14. They start from a fresh practice copy, so your own Week 10 and Week 14 work is not changed, and they give no marks. You need the Week 10 and Week 14 lab images (`docker image ls | grep kosen-swsec`); if one is missing, go online, `cd` into that week's folder under `~/software-security/labs/` and run `docker compose build`. The six clues in the slides are also for your own revision.
 
 ## Revision map
 
