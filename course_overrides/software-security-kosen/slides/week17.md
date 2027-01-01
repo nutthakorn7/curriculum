@@ -11,8 +11,8 @@ style: |
   section.fit22 td, section.fit22 th { padding: 5px 10px; }
 ---
 
-# Week 17 · Pre-final review
-## Weeks 10–15, with first-half callbacks
+# Week 17 · Practice final
+## Weeks 10–15
 
 **Tuesday 2 March 2027, 09:05–11:50 (150 minutes).** No new examinable content.
 
@@ -23,14 +23,35 @@ style: |
 ## Today: 150 minutes
 
 - 0–30: review quiz on learn.zcr.ai/quiz (code given in class); it counts in the usual quiz marks
-- 30–50: six short recaps, one Jeopardy clue each, then the answers
-- 50–120: two practice checkpoints, 35 minutes each
-- 120–145: three results, corrections, and how to write a full answer
-- 145–150: save personal next steps
+- 30–35: the practice paper is handed out; read the first page
+- 35–125: **practice final paper, 90 minutes**, on paper, closed book
+- 125–148: mark your own paper with the answer outline, then write your revision list
+- 148–150: what happens next
 
-<!-- Preserve the whole session budget. Selected mocks, not the complete historical challenge bank. -->
+> Read the revision pages of this deck **before class**: one page for each week, with one clue.
 
-<!-- Path for 30-50: One small app 2 min, six recaps 2 min each, Answers 4 min, set up the practice copy 2 min. For each recap: read the table once, show the clue, 20 seconds alone, then one student gives the answer and the reason. Do not say the answer: it is on the answers page. The recaps use a small cafe app, not the lab files. -->
+<!-- Owner decision 1 Jan 2027: teaching ends in February; this class is a practice exam. The recap pages, the three result pages and the full-answer page are pre-reading now and are not shown in class. Keep the clock: the quiz closes at 09:35, papers out at 09:40, stop writing at 11:10, outlines out at 11:10, end 11:50. Collect nothing: students keep their paper. -->
+
+---
+
+<!-- _class: fit22 -->
+
+## 90-minute practice paper
+
+| | |
+|---|---|
+| Questions | six questions, one for each week, Weeks 10–15 |
+| Part a · Basic | explain: what is wrong, and which check is missing |
+| Part b · Technical | write a small fix and test it |
+| Time | 90 minutes: about 14 minutes for each question. If you are slower, do part a of all six questions first |
+| Allowed | pen only. No notes, phone, computer or AI |
+| Language | English or Thai |
+
+- The paper is **not marked for the course**. You mark it yourself
+- The real final questions are different
+- Optional, at home: two practice checkpoints from Weeks 10 and 14 (practice guide, link on the last page)
+
+<!-- Read this page at 09:35 while the papers go out, 2 min. A test means one input and the result the student expects. Students write on the paper itself, in the box under each part. -->
 
 ---
 
@@ -184,27 +205,6 @@ style: |
 
 ---
 
-<!-- _class: fit22 -->
-
-## 70-minute practice: evidence and control
-
-First make a fresh practice copy in `~/practice17` (steps in the practice guide, link on the last page). Your own Week 10 and Week 14 work is not changed.
-
-| | Checkpoint 1, from Week 10 | Checkpoint 2, from Week 14 |
-|---|---|---|
-| Time | 35 minutes | 35 minutes |
-| Your job | who may read which orders, and which fields a client may set | remove the secret, then HTML-escape the model's output |
-| Check before your edit | `FAILED (failures=3, errors=1)` | `FAILED (errors=4)` |
-| Check after a correct edit | `OK` | `OK` |
-
-- For each: root cause → your fix → one allowed and one denied example → the command and its output → one limit
-- Debrief: Week 11 bytes and characters, Week 12 trusted signing key, Week 15 deny on lookup error
-- Practice and game points give no marks
-
-<!-- Both checks were run on 24 December 2026 with the untouched starters, checkpoint 1 on a local Python with Flask and checkpoint 2 in a plain Python image, not in the class images. The first results were the same as in the guide. OK before any edit: the student is in the wrong folder. FAILED (errors=5) in checkpoint 1: Python without Flask, so the class image was not used. -->
-
----
-
 <!-- _class: pic -->
 
 ## Result: the same text, bytes and characters
@@ -272,9 +272,23 @@ Only staff may give a refund. We asked two versions of a small program, first wi
 - Say what the code does. The name of the bug alone is not an explanation
 - Read the question first, and write the parts that it asks for
 
-> Take one checkpoint from today. Write these four parts in 5 minutes, by hand.
+> In the practice paper, part b asks for a fix and a proof that it works.
 
-<!-- FOUNDATION, debrief, 10 min: 3 to explain, 5 to write, 2 to compare with a neighbour. Source: the Week 18 page says that marks come from what is wrong, how to fix it, which checks prove the fix, and what the fix still cannot prove. The cafe price is the Week 16 example. -->
+<!-- Pre-reading. Source: the Week 18 page says that marks come from what is wrong, how to fix it, which checks prove the fix, and what the fix still cannot prove. The cafe price is the Week 16 example. -->
+
+---
+
+## After the paper: mark your own answers
+
+1. Take the printed **answer outline**. It shows the idea for each part, and the points
+2. Give yourself the points when your answer has the **same idea**. The words can differ
+3. Add up your points for each question
+4. Circle the two weakest questions. These weeks go on top of your revision list
+5. Ask now about any answer that you do not understand
+
+> A code answer is right when it makes the same decision: who is allowed, who is refused.
+
+<!-- 11:10-11:48. Hand out the outline only after every pen is down. Walk around; the most common gaps become the two or three points to say aloud at 11:40. The paper and the outline stay with the student. -->
 
 ---
 
@@ -301,7 +315,7 @@ Only staff may give a refund. We asked two versions of a small program, first wi
 
 ## Before the examination
 
-- Look at your clue answers and your checkpoints. Write the two weakest weeks on top of your revision sheet.
+- Look at your practice paper. Write the two weakest weeks on top of your revision sheet.
 - Do the Week 18 practice paper with a clock: about 12 minutes for each question, then 10 minutes to check.
 - Both exams are on paper: practise writing your Week 10–15 fixes **by hand**.
 - Read the official notice: date, time, room and allowed aids.
