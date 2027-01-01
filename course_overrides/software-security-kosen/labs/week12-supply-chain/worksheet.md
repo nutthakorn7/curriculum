@@ -8,7 +8,7 @@
 
 ## Class and assessment contract
 
-**Class: Tuesday 26 January 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the checker image before class (see below). In class you do the five **core tasks** in Part 3; everything under "Optional extension" is extra practice and adds no points.
+**Class: Tuesday 26 January 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the checker image and pull the Python image before class (see below). In class you do the five **core tasks** in Part 3; everything under "Optional extension" is extra practice and adds no points.
 
 **Common practical 60 points + one assigned 40-point section.** This week odd student IDs do **Conventional** (Part 2 written questions 20 + Part 4 reflection 20) and even student IDs do **AIR-Sec** (Audit-the-AI 20 + Explain-in-Plain-English 10 + Prompt Problem 10); the mapping swaps every week. Each version totals 100. Each of the twelve individual teaching worksheets contributes `score / 100 × 2.5` course points.
 
@@ -53,10 +53,11 @@ Answer in 2–4 sentences each. Everyone should read these to prepare; only Conv
 
 **Prerequisites:** Docker and `python3` on your machine. On Windows, type every command in the Ubuntu app. The signature checker runs in a small Docker image with OpenSSL, so nothing else is needed.
 
-**Before class — build the checker image once, while online:**
+**Before class — while online, build the checker image once and pull the Python image for core task 5:**
 ```bash
 cd ~/software-security/labs/week12-supply-chain
 docker build -f Dockerfile.student -t softsec-student-checks:local .
+docker pull python:3.9-slim
 ```
 
 Type every command below in this lab folder (`cd ~/software-security/labs/week12-supply-chain`).
@@ -65,7 +66,7 @@ Type every command below in this lab folder (`cd ~/software-security/labs/week12
 ```bash
 cat requirements.txt
 ```
-You should see nine pinned packages, each deliberately an old version. Open `sca-core.snapshot.json` in a text editor. It is a real pip-audit 2.10.1 run your instructor captured ahead of time (57 advisories across 5 packages): label it as supplied evidence, not your own scan. Pick three findings and record package, current version, advisory/CVE id and fixed version. *Deliverable:* the package list + your 3-row table + which OWASP/CWE this maps to (A03, CWE-1104/1395).
+You should see nine pinned packages, each deliberately an old version. Open `sca-core.snapshot.json` in a text editor. It is a real pip-audit 2.10.1 run your instructor captured ahead of time (57 entries across 5 packages, 31 different advisories, because some are listed twice): label it as supplied evidence, not your own scan. Pick three findings with different ids and record package, current version, advisory/CVE id and fixed version. *Deliverable:* the package list + your 3-row table + which OWASP/CWE this maps to (A03, CWE-1104/1395).
 
 **Core task 2 — Resolver case (15 min).** Run the bounded resolver model three ways:
 ```bash
@@ -204,7 +205,7 @@ idea.
 
 ## Part 4 — Reflection
 
-1. **Mapping:** table — finding | tool (`sca_scan.sh` / `sign.sh`) | OWASP 2025 id | CWE | fix.
+1. **Mapping:** table — finding | tool or evidence you used in the core tasks | OWASP 2025 id | CWE | fix.
 2. **Real breach:** analyze the **XZ Utils backdoor (CVE-2024-3094)**. Which OWASP/CWE applies, and would an SBOM + signing + provenance gate have caught a maliciously-modified upstream dependency? (Compare with SolarWinds or Log4Shell if useful.)
 3. **Best mitigation + SLSA self-assessment:** one paragraph — which SLSA level your defenses reach and why, and the single highest-leverage control for your team.
 
