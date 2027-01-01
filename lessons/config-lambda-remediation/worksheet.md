@@ -3,7 +3,8 @@
 This lesson is **Block 2** per `course-plan.md`'s block table. **C5R2 does Part 1** (Conventional)
 and **C5R1 does Part 2** (AIR-Sec). Complete only the Part for your room.
 
-**When:** AWS Lab 7.1 is in the last class, Tue 2 Mar 2027. This worksheet is homework after it.
+**When:** AWS Lab 7.1 is in the last teaching class, Tue 23 Feb 2027. This worksheet is homework
+after it.
 
 **Language:** you may answer in Thai or English. Keep AWS names (AWS Config, Lambda, security
 group, COMPLIANT / NON_COMPLIANT) in English. Short, clear answers are enough: 2–4 sentences per
@@ -24,10 +25,11 @@ Answer in your own words (no AI-resilience layer, no flag — graded on the writ
    difference between **allowlist** thinking ("deny by default, allow specific things") and
    **denylist** thinking ("allow by default, deny specific things") for security group rules?
    Which is usually safer, and why?
-4. **Worse than crashing.** In the vulnerable version the condition is inverted: it keeps the
-   *disallowed* rules and removes the *allowed* ones. Why is this kind of bug more dangerous than a
-   remediation function that crashes or does nothing? Think about what a monitoring dashboard or
-   an on-call engineer would see in each case.
+4. **Worse than crashing.** The vulnerable version of this function has a logic error. It runs
+   with no error and reports success, but the security group is still not safe afterwards. Why is
+   this kind of bug more dangerous than a remediation function that crashes or does nothing? Think
+   about what a monitoring dashboard shows in each case, and what the on-call engineer (the
+   engineer who gets the alerts) sees.
 5. **What could go wrong?** Give one real result of an inbound rule for SSH (port 22) or RDP (port
    3389) open to `0.0.0.0/0` on a production security group. You may name a real incident you know
    of, or explain what an attacker would do next.
@@ -73,7 +75,7 @@ being *enforced*, or something else?
 ### 2c. EiPE (Explain-in-Plain-English)
 In 3–4 short sentences that someone without IT knowledge (a parent, say) could follow: why did a
 remediation function that runs without any errors, and reports "success", still leave the
-network exposed? And why is that scarier than the automation simply failing loudly?
+network exposed? And why is that more dangerous than automation that stops with a clear error?
 
 ## Submit
 Write your answers on the **Local10 Answer Sheet** that Classroom copies for you, then click

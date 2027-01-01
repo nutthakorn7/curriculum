@@ -11,13 +11,16 @@ when a key is disabled/deleted · **Analogous CWE:** CWE-320 (Key Management Err
 category — this lesson is about correct KMS use, not a coding bug).
 
 ## ✅ This lesson — what to do
-1. **Week 15 (100-minute class)** — study AWS Academy Cloud Security Foundations Module 5 and
-   complete Lab 5.1 (*Encrypting Data at Rest by Using AWS KMS*) in the scheduled 75-minute lab.
-   Record the S3 SSE-KMS, CloudTrail KMS-event and EBS/key-access observations requested by the
-   current LMS instructions. Preview Local 08; do not answer or submit its worksheet this week.
-2. **Week 16 (100-minute class)** — use the Week 15 observations in the local conceptual workshop.
-   Complete only your assigned Part of the worksheet; the 45–60-minute analysis portion needs no
-   Docker, local target, or AWS console.
+1. **Week 15 (100-minute class, Tue 16 Feb 2027)** — study AWS Academy Cloud Security Foundations
+   Module 5 and complete Lab 5.1 (*Encrypting Data at Rest by Using AWS KMS*) in the scheduled
+   75-minute lab. Record the S3 SSE-KMS, CloudTrail KMS-event and EBS/key-access observations
+   requested by the current LMS instructions. Keep your notes: you need them for Local 08.
+2. **Week 16 (homework from Tue 16 Feb 2027; there is no Week 16 class)** — the Week 16 post in
+   Classroom has two slide files. Read `Week16_Cloud_Course_Bridge.pdf` (the bridge deck) first.
+   Then use pages 3 and 4 of the Week 16 Workshop Supplement to check your steps (page 3: the
+   upload; page 4: the later read). After that, use your Week 15 notes and complete only your
+   assigned Part of the worksheet. The 45–60-minute analysis needs no Docker, local target, or
+   AWS console.
 3. **Submit by Mon 1 Mar 2027, 23:59** — fill in your Classroom **Local08 Answer Sheet** copy and
    click Turn in. See [SUBMISSION.md](../../SUBMISSION.md).
 

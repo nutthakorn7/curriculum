@@ -76,9 +76,9 @@ narrow, specific rule go, compared with a broad, catch-all one?
 
 ## Submit
 Write your answers on the **Local07 Answer Sheet** that Classroom copies for you, then click
-**Turn in** on Local 07 (no PDF needed). AIR-Sec-arm students fill in Part 2: the 2a lab evidence
-plus the 2b and 2c answers. Conventional-arm students fill in Part 1 only.
+**Turn in** on Local 07 (no PDF needed). Room C5R1 fills in Part 2: the 2a lab evidence plus the 2b
+and 2c answers. Room C5R2 fills in Part 1 only.
 
 - **Due:** Monday 15 February 2027, 23:59 (the due date on the Classroom assignment).
-- **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
+- **Late:** −10% of the score you earned for every 24 hours, or part of 24 hours, after the due time, down to 0 after
   10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.

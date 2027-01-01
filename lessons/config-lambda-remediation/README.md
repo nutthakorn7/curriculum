@@ -10,16 +10,19 @@ automation, security-group inbound-rule hygiene · **Analogous CWE:** CWE-697 (I
 CWE-284 (Improper Access Control).
 
 ## This lesson — what to do
-1. **Week 18 class (100 min)** — open Cloud Security Foundations Module 7 before class, then
-   complete Lab 7.1 (*Remediating an Incident by Using AWS Config and Lambda*) in the scheduled
-   75-minute Learner Lab block. Use it to learn the AWS console UI: Config rules, compliance
+1. **Week 18 class (100 min, Tue 23 Feb 2027)** — open Cloud Security Foundations Module 7 before
+   class, then complete Lab 7.1 (*Remediating an Incident by Using AWS Config and Lambda*) in the
+   scheduled 75-minute lab block. Lab 7.1 is a guided lab inside the AWS Academy course Cloud
+   Security Foundations, in Module 7. Use it to learn the AWS console UI: Config rules, compliance
    timeline, Lambda console, and CloudWatch Logs. Keep before/after security-group observations.
 2. **After that class (45–60 min outside class)** — C5R2 answers worksheet Part 1 and does not need
    Docker. C5R1 does worksheet Part 2: run a local, from-scratch simulation of the same
    remediation idea. A tiny Flask API stands in for a security group and a remediation function
    you can inspect without an AWS account. Follow **Step-by-step** below (kickoff:
    `docker compose up -d --build`).
-3. **Submit** — worksheet evidence and explanation → see [SUBMISSION.md](../../SUBMISSION.md).
+3. **Submit by Mon 8 Mar 2027, 23:59** — fill in your Classroom **Local10 Answer Sheet** copy and
+   click Turn in. Submissions close at that time; there is no late work. See
+   [SUBMISSION.md](../../SUBMISSION.md).
 
 ## Objectives
 - Explain, at a high level, how AWS Config flags a resource NON_COMPLIANT and how a Lambda-based
@@ -138,7 +141,8 @@ vulnerable app gives the flag only after its remediation has run.
 
 You can repeat steps 3–6 at any time: `/reset` puts the starting rules back. If a step doesn't
 match, check that Docker Desktop is running and that you are in this lab folder. Still stuck? Ask in
-a private comment on Local 10 before Mon 8 Mar 2027, 23:59. There is no class after Tue 2 Mar.
+a private comment on Local 10 before Mon 8 Mar 2027, 23:59. Tue 23 Feb 2027 is the last teaching
+class. Tue 2 Mar 2027 is a mock exam in the normal class time; details will follow.
 
 ## Run it
 ```bash

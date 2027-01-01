@@ -7,9 +7,10 @@ Local 01–05.)
 **Language:** you may answer in Thai or English. Keep AWS names (S3, KMS, SSE-KMS, data key,
 `GenerateDataKey`) in English. Short, clear answers are enough: 2–4 sentences per question.
 
-**When:** in Week 15 you do AWS Academy Module 5 and Lab 5.1. Keep your lab notes and read this
-page, but do not answer yet. You start Local 08 in the Week 16 class, after we go through the ideas
-together. Submit in the Week 16 Classroom assignment.
+**When:** in the Week 15 class (Tue 16 Feb 2027) you do AWS Academy Module 5 and Lab 5.1. Keep your
+lab notes. There is no Week 16 class. Local 08 is homework from Tue 16 Feb 2027. Read the two
+Week 16 slide files in Classroom first (`README.md` names them), then answer. Submit in the
+Local 08 assignment in Classroom. Due: Mon 1 Mar 2027, 23:59.
 
 **Scenario assumption:** use per-object SSE-KMS without S3 Bucket Keys. S3 does not retain a
 plaintext data key between object requests. This keeps the key-state questions focused on the
@@ -81,16 +82,20 @@ disabling a KMS key make old data unreadable (until the key is turned back on), 
 encrypted objects are still in the bucket? Why does disabling one database user account *not* make
 the database's data unreadable? And how is *deleting* the key different from disabling it?
 
-### 2c. Viva prompt (spot-check, in class)
+### 2c. Viva prompt (oral spot-check)
 Be ready to answer without notes: "If S3 kept the plaintext data key after encrypting, why would
-that defeat the *whole point* of envelope encryption?"
+that defeat the *whole point* of envelope encryption?" Your teacher may ask you this in the class
+on Tue 23 Feb 2027 (during lab time), or at another time that you and your teacher agree. Not
+every student is asked. If you are not asked, you lose no marks. You do not write an answer for 2c.
 
 ## Submit
 Write your answers on the **Local08 Answer Sheet** that Classroom copies for you, then click
 **Turn in** on Local 08 (no PDF needed). AIR-Sec-arm students fill in Part 2: the variant, the
-error and its correction from 2a, plus the 2b answer. The viva (2c) is a live spot-check during
-lab time or office hours, not a written answer. Conventional-arm students fill in Part 1 only.
+error and its correction from 2a, plus the 2b answer. The viva (2c) is oral, not a written
+answer: see 2c above for when your teacher may ask. Conventional-arm students fill in Part 1
+only.
 
 - **Due:** Monday 1 March 2027, 23:59 (the due date on the Classroom assignment).
-- **Late:** −10% of the score you earned for every 24 hours after the due time, down to 0 after
-  10 days. Late work is marked only after a short viva. Full rules in SUBMISSION.md.
+- **Late:** −10% of the score you earned for every 24 hours, or part of 24 hours, after the due
+  time, down to 0 after 10 days. Late work is marked only after a short viva. Full rules in
+  SUBMISSION.md.

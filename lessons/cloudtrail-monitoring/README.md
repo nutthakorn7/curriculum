@@ -11,8 +11,11 @@ thresholds, password-spray vs. classic brute-force threat patterns · **Analogou
 CWE-778 (Insufficient Logging) adjacent / detective-control logic error.
 
 ## This lesson — what to do
-1. **Homework from Tue 23 Feb 2027 (there is no Week 17 class meeting)** — use AWS Academy
-   Module 6 slides and complete Lab 6.1 in your own Learner Lab (about 75 minutes).
+1. **Homework from Tue 16 Feb 2027 (there is no Week 17 class meeting)** — use AWS Academy
+   Module 6 slides and complete Lab 6.1 (about 75 minutes). Lab 6.1 is a guided lab inside the
+   AWS Academy course Cloud Security Foundations, in Module 6. If you can, finish Module 6 and
+   Lab 6.1 before the class on Tue 23 Feb 2027. Finish all AWS Academy Cloud Security
+   Foundations modules and labs by Tue 2 Mar 2027.
    Record the event, rule, metric/alarm and notification evidence requested by the LMS. The
    AWS lab is assessed in AWS Academy, not in the Local 09 Answer Sheet.
 2. **After the AWS lab (45–60 min for Local 09)** — read the concept bridge below, then
@@ -188,7 +191,7 @@ when its alert fires; the vulnerable app never gives one.
 To start again from zero, run `docker compose restart vulnerable fixed` (the counters live in each
 app's memory, so a restart resets them). If a step doesn't match, check that Docker Desktop is
 running and that you are in this lab folder. Still stuck? Ask in a private comment on Local 09, or
-in the last class on Tue 2 Mar 2027.
+in the last teaching class on Tue 23 Feb 2027.
 
 ## Run it
 ```bash

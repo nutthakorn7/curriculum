@@ -35,8 +35,9 @@ Control), CWE-668 (Exposure of Resource to Wrong Sphere).
 
 An Allow statement needs its `Principal`, `Action`, `Resource` and any `Condition` to match.
 `Principal: "*"` names everyone, but a condition can narrow who actually receives that Allow.
-For example, `StringEquals` on `aws:PrincipalTag/team` does not match an anonymous request with
-no principal tag; it may match multiple authenticated principals that carry the named tag.
+For example, `IpAddress` on `aws:SourceIp` with the value `203.0.113.0/24` matches only a
+request that comes from a public IP address in that range; a request from any other address does
+not receive that Allow.
 An applicable explicit Deny overrides an Allow. S3 Block Public Access may reject or ignore
 public bucket-policy access even when a policy appears to allow it. Our local policy engine
 does not model Conditions, explicit Deny or Block Public Access.
@@ -178,7 +179,7 @@ works only on the app that gave it to you, and only until that app restarts.
    ```
 
 If a step doesn't match, check that Docker Desktop is running and that you are in this lab folder,
-then ask in class.
+then write a private comment on Local 06 in Classroom.
 
 ## Run it
 ```bash

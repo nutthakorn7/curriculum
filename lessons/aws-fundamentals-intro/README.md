@@ -11,7 +11,7 @@ Authentication) — as categories describing the *misconceptions* this lesson co
 coding bug in any artifact.
 
 ## ✅ This lesson — what to do
-1. **Before class** — complete the real AWS Academy Modules 1–3 in your Learner Lab sandbox
+1. **Before class** — complete the real AWS Academy Modules 1–3 in your AWS Academy course
    (intro to cloud concepts, security fundamentals, and the IAM Knowledge Checks).
 2. **This add-on (45–60 min, no Docker)** — an Audit-the-AI exercise on the Shared Responsibility
    Model and basic IAM hygiene, personalized per student.
