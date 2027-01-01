@@ -105,7 +105,7 @@ The tasks below are the original, longer version of this lab: the full Semgrep/T
 > Tasks 3–5 wait on Actions runs and the Red/Blue results, so they are homework.
 >
 
-![Two panels: the CI gate in security-ci.yml, where a MEDIUM DS-0001 finding slips past the HIGH,CRITICAL threshold and the build goes green, and the /admin handler, where one except branch returns 200 with the flag while the other returns 403 and logs it.](img/fail-closed.svg)
+![Two panels: the CI gate in security-ci.yml, where a MEDIUM DS-0001 finding slips past the HIGH,CRITICAL threshold and the build goes green, and the /admin handler, where the insecure version turns a lookup error into 200 with the flag while the secure version finds no user, returns 403 and logs it.](img/fail-closed.svg)
 
 **Learning goals:** wire tool-specific security CI gates (Semgrep selected rules, Trivy HIGH/CRITICAL, Gitleaks detected secrets), observe structured security logging + fail-closed handling locally, then play Break-the-Build.
 

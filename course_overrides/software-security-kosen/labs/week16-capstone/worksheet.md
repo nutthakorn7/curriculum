@@ -8,7 +8,7 @@
 > **Aligned to:** All prior weeks + OWASP Top 10 (2025) — https://owasp.org/Top10/2025/ ; CWE mapping required throughout.
 > **Optional extra:** a practice scrimmage previewing Week 19 ([scrimmage.md](scrimmage.md)), plus cross-team peer review. The scrimmage gives no marks and needs no flags.
 
-> ⚠️ **Ethics note:** This is a **project studio**, not an exploit lab. Demo your attack → root cause → fix **only** against your own term-project application (see `project/README.md` in the repo root) or the provided practice-CTF targets. The final team practical is in **Week 19**. Submit the project report/code and recorded video (at most 5 minutes) before Week 19; project clarification takes place in Weeks 16 and 20. This worksheet is formative and is not a thirteenth graded Lab.
+> ⚠️ **Ethics note:** This is a **project studio**, not an exploit lab. Demo your attack → root cause → fix **only** against your own term-project application (see `project/README.md` in the repo root) or the provided practice-CTF targets. The final team practical is in **Week 19**. Submit the project report/code and recorded video (at most 5 minutes) by **Sunday 28 February 2027, 23:59**; project clarification takes place in Weeks 16 and 20. This worksheet is formative and is not a thirteenth graded Lab.
 
 ---
 

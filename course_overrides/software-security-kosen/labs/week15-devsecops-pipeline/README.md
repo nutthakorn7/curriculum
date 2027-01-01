@@ -14,7 +14,7 @@ Your instructor may ask you to show or repeat any step. This only checks that th
 
 ## ✅ This week — what to do
 1. **Before class** — Docker Desktop working (Week 1 *Lab 0*); while online run `cd ~/software-security/labs/week15-devsecops-pipeline` then `docker compose build`. Skim last week's recap.
-2. **Slides, then class** — read `slides/week15.md` and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
+2. **Slides, then class** — read the [slides](https://learn.zcr.ai/learn/software-security-kosen/week15-devsecops-pipeline/slides) and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
 3. **Lab (in class)** — start both services with `docker compose up --no-build --pull never` (insecure fails OPEN on `:8090`, secure fails CLOSED and logs on `:8091`) and do the four core tasks in the worksheet's Part 3 on your own machine. Then do the written section for your student ID this week (odd: AIR-Sec 20/10/10; even: Conventional 40), after class if needed. The GitHub pipeline and Red/Blue game are optional.
 4. **Submit by Monday 22 February 2027, 23:59** — worksheet PDF → `learn.zcr.ai/submit` · code → GitHub (commit link to `student_task.py` on branch `wk15`) · weekly quiz → `learn.zcr.ai/quiz`. (How: [SUBMISSION.md](../../SUBMISSION.md).)
 5. **Project** — apply this week's lesson to your [NoteVault project](../../project/README.md) where it fits.

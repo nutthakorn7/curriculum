@@ -2,7 +2,7 @@
 
 ## Class and assessment contract
 
-**Class: Tuesday 26 January 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the checker image before class. In class you do the five core tasks in the worksheet's Part 3; the optional extension adds no points.
+**Class: Tuesday 26 January 2027, 09:05–11:50 (150 minutes)** = quiz/review 10 + explanation/demo 15 + supervised practical 100 + debrief 20 + evidence/exit 5. Build the checker image and pull the Python image before class. In class you do the five core tasks in the worksheet's Part 3; the optional extension adds no points.
 
 **Common practical 60 points + one assigned 40-point section.** This week odd student IDs do **Conventional** (Part 2 written questions 20 + Part 4 reflection 20) and even student IDs do **AIR-Sec** (Audit-the-AI 20 + Explain-in-Plain-English 10 + Prompt Problem 10); the mapping swaps every week. Each version totals 100. There is no flag this week. Each of the twelve individual teaching worksheets contributes `score / 100 × 2.5` course points.
 
@@ -18,10 +18,11 @@ Your instructor may ask you to show or repeat any step. This only checks that th
 
 ## Before class and the core commands
 
-Build the checker image once, while online:
+While online, build the checker image once and pull the Python image for core task 5:
 ```bash
 cd ~/software-security/labs/week12-supply-chain
 docker build -f Dockerfile.student -t softsec-student-checks:local .
+docker pull python:3.9-slim
 ```
 
 In class, in this lab folder, the core uses these offline commands (the worksheet's Part 3 says what to look for in each):
@@ -34,8 +35,8 @@ docker run --rm --network none -v "$PWD:/work:ro" -w /work softsec-student-check
 The last command runs the signature checker: it fails before you complete `trusted_key()` in `student_task.py` and passes after. `sca-core.snapshot.json` is a supplied pip-audit result to read, not a scan you run.
 
 ## ✅ This week — what to do
-1. **Before class** — Docker Desktop working (Week 1 *Lab 0*); while online, build the checker image (above). Skim last week's recap.
-2. **Slides, then class** — read `slides/week12.md` and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
+1. **Before class** — Docker Desktop working (Week 1 *Lab 0*); while online, build the checker image and pull the Python image (above). Skim last week's recap.
+2. **Slides, then class** — read the [slides](https://learn.zcr.ai/learn/software-security-kosen/week12-supply-chain/slides) and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
 3. **Lab (in class)** — do the five core tasks in the worksheet's Part 3: supplied SCA results (20 min), resolver case (15), SBOM (20), your key-pin control (30) and hash/index control (15). Then do the written section for your student ID this week (odd: Conventional 40; even: AIR-Sec 20/10/10), after class if needed. `bash sca_scan.sh` and `sign.sh` are optional extensions.
 4. **Submit by Monday 1 February 2027, 23:59** — worksheet PDF → `learn.zcr.ai/submit` · code → GitHub (commit link to `student_task.py` on branch `wk12`) · weekly quiz → `learn.zcr.ai/quiz`. (How: [SUBMISSION.md](../../SUBMISSION.md).)
 5. **Project** — apply this week's lesson to your [NoteVault project](../../project/README.md) where it fits.

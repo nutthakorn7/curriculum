@@ -24,7 +24,7 @@ In class, the core uses the offline Trivy scan, a manual IAM review, `docker his
 
 ## ✅ This week — what to do
 1. **Before class** — Docker Desktop working (Week 1 *Lab 0*); while online, pull Trivy and build the insecure image (above). Skim last week's recap.
-2. **Slides, then class** — read `slides/week13.md` and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
+2. **Slides, then class** — read the [slides](https://learn.zcr.ai/learn/software-security-kosen/week13-cloud-container/slides) and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
 3. **Lab (in class)** — do the four core tasks in the worksheet's Part 3: scan (20 min), manual review (20), your least-privilege policy (35), allow/deny explanation (25). Then do the written section for your student ID this week (odd: AIR-Sec 20/10/10; even: Conventional 40), after class if needed.
 4. **Submit by Monday 8 February 2027, 23:59** — worksheet PDF → `learn.zcr.ai/submit` · code → GitHub (commit link to `student_task.py` on branch `wk13`) · weekly quiz → `learn.zcr.ai/quiz`. (How: [SUBMISSION.md](../../SUBMISSION.md).)
 5. **Project** — apply this week's lesson to your [NoteVault project](../../project/README.md) where it fits.

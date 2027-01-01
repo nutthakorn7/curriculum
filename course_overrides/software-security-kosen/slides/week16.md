@@ -233,7 +233,7 @@ We signed `cafe.tar` with a test key and checked it three times:
 | `cafe.tar` | from somebody else | `Verification failure` | 1 |
 
 - One "OK" is not enough. Show also that the check can say **no**
-- We used `openssl` here. Your project needs **Cosign**: the same idea, other commands (Week 12, `sign.sh`)
+- We used `openssl` here. Your project needs **Cosign**: see "Sign your release" on the project page
 - In the report: the exact Cosign check command and its answer
 
 <!-- EVIDENCE, help page, about 2 min at a team. Real run on 24 December 2026 with a throwaway key; the same three answers came from OpenSSL 4.1.0 on a Mac and 3.5.10 in the python:3.12-slim image. Cosign was not run for this slide. sign.sh signs with a browser login (keyless). A team that cannot use the login may sign with a Cosign key pair of its own and show the exact check command. -->
@@ -256,7 +256,7 @@ Your pipeline is a list of checks. For the report, collect the links and lines b
 
 - Red must come from a finding. A step that crashed is not a finding
 - Change the code to get green. Do not remove the check or make it weaker
-- No pipeline yet? Start from `security-ci.yml` in the Week 15 lab folder
+- No pipeline yet? First read "CI in your repository" on the project page
 
 <!-- FOUNDATION, help page, about 2 min at a team. Copy security-ci.yml to .github/workflows/ in the team's own repository; README-pipeline.md in the same folder explains it. Run links in a private repository open only for members, so add a screenshot of both runs to the report. -->
 

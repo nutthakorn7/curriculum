@@ -5,10 +5,11 @@
 **OWASP 2025:** A02 Security Misconfiguration · **CWE:** CWE-732, CWE-16, CWE-250, CWE-526 (plus CWE-798, which OWASP files under A07)
 
 `Dockerfile.insecure` and `Dockerfile.hardened` are both already written — this
-lab is read-and-compare, not edit-and-rerun. Run `./scan.sh` once: its table
+lab is read-and-compare, not edit-and-rerun. Run the offline scan from core task 1
+of the [worksheet](worksheet.md) once: its table
 lists each file's finding count on its own row (`Dockerfile.insecure` has
 findings, `Dockerfile.hardened` is `0`) — that row-to-row comparison **is**
-"the findings disappearing." Re-running `./scan.sh` again scans the same
+"the findings disappearing." Running the scan again reads the same
 unchanged folder and gives the identical table; it is not a before/after step.
 
 ## Container image (`Dockerfile.insecure` → `Dockerfile.hardened`)
@@ -41,5 +42,5 @@ minimum, under the right conditions. The cloud provider secures *of* the
 cloud; you secure what you put *in* it.
 
 ## Deliverable
-Before/after `scan.sh` output (finding counts) + the diffed policy and
-Dockerfile, with one sentence per fix on why it reduces risk.
+What to hand in is in the [worksheet](worksheet.md), Part 3. This page is a
+reference list, not an extra task.
